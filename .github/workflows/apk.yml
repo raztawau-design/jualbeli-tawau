@@ -1,0 +1,24 @@
+name: Bina APK
+on: { push: { branches: [android-app] } }
+permissions: { contents: write }
+jobs:
+  bina:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0" > /dev/null || true
+      - run: gradle --no-daemon assembleRelease
+      - name: Simpan hasil (belum ditandatangani)
+        run: |
+          mkdir /tmp/o && cp app/build/outputs/apk/release/*.apk /tmp/o/unsigned.apk
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          "$BT/zipalign" -p -f 4 /tmp/o/unsigned.apk /tmp/o/aligned.apk && rm /tmp/o/unsigned.apk
+          "$BT/aapt" dump badging /tmp/o/aligned.apk > /tmp/o/badging.txt
+          cp "$BT/lib/apksigner.jar" /tmp/o/
+          cd /tmp/o && git init -q && git checkout -q -b android-hasil && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Hasil binaan"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" android-hasil

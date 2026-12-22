@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="hitam">#0c0b09</color>
+  <style name="Tema" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/hitam</item><item name="android:statusBarColor">@color/hitam</item><item name="android:navigationBarColor">@color/hitam</item></style>
+  <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://raztawau-design.github.io\"}}]</string>
+</resources>
