@@ -3373,7 +3373,7 @@ function ensure(s){
   if(s.blob&&s.blob.type.startsWith('video')){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=true;v.preload='auto';v.src=URL.createObjectURL(s.blob);v.load();
    await new Promise(r=>{v.onloadeddata=r;v.onerror=r;setTimeout(r,4000)});try{v.currentTime=.01}catch{}return e.v={v}}
   if(s.blob){const u=URL.createObjectURL(s.blob),i=await img(u),c=cover(mk(),i,i.naturalWidth,i.naturalHeight);URL.revokeObjectURL(u);return e.v={L:[c]}}
-  if(is3()&&s.d3)return e.v=window.R3?.ready()?{d3:1}:null;
+  if(is3()&&s.d3)return e.v=window.R3?.ready()||P.style==='r2'?{d3:1}:null;
   if(s.svg){const L=[];for(const q of layers(s.svg)){if(!q){L.push(null);continue}const i=await img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(q));const c=mk();const x=c.getContext('2d');if(P.style==='paper'&&L.length){x.shadowColor='#00000066';x.shadowBlur=16;x.shadowOffsetX=5;x.shadowOffsetY=9}x.drawImage(i,0,0,c.width,c.height);L.push(c)}return e.v={L}}
  }catch{}return e.v=null})();
  mem.set(s,e);while(mem.size>4)drop(mem.keys().next().value);return e.p}
