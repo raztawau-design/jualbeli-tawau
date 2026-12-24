@@ -665,7 +665,7 @@ asap(c,W,H,u,M){for(let i=0;i<18;i++){const t=(h(i)+u*(.14+h(i,2)*.1))%1;blob(c,
 gegar(c,W,H,u,M){goyang(c,W,H,Math.sin(u*47)*M*.013,Math.cos(u*39)*M*.013)}};
 /* gelap yang menutup perlahan dari tepi, dengan bintik filem lama */
 const malamkan=(c,W,H,a)=>{c.save();c.globalCompositeOperation='multiply';c.globalAlpha=a;c.fillStyle='#38457f';c.fillRect(0,0,W,H);c.restore()};
-F.gelap=(c,W,H,u,M)=>{const b=.5+.5*Math.sin(u*1.7);malamkan(c,W,H,.8);vig(c,W,H,.86+.1*b,'2,3,12',.2-.05*b+Math.max(0,.12-u*.02));c.fillStyle='rgba(200,205,230,.05)';const k=Math.floor(u*12);for(let i=0;i<26;i++){const x=Math.abs(Math.sin(i*91.7+k*7.3))%1,y=Math.abs(Math.sin(i*37.1+k*3.9))%1;c.fillRect(x*W,y*H,M*.004,M*.004*(1+i%3))}};
+F.gelap=(c,W,H,u,M)=>{const b=.5+.5*Math.sin(u*1.7);malamkan(c,W,H,.5);vig(c,W,H,.74+.1*b,'2,3,12',.2-.05*b+Math.max(0,.12-u*.02));c.fillStyle='rgba(200,205,230,.05)';const k=Math.floor(u*12);for(let i=0;i<26;i++){const x=Math.abs(Math.sin(i*91.7+k*7.3))%1,y=Math.abs(Math.sin(i*37.1+k*3.9))%1;c.fillRect(x*W,y*H,M*.004,M*.004*(1+i%3))}};
 /* gelap sekejap, kemudian muncul mendadak: gambar membesar, bergegar dan merah di tepi */
 F.kejut=(c,W,H,u,M)=>{if(u<.32){c.fillStyle='#020208';c.fillRect(0,0,W,H);return}const t=u-.32,z=1+.42*Math.exp(-t*2.6)+.03*Math.sin(t*3),g=Math.exp(-t*2.2)*M*.03;c.drawImage(c.canvas,-W*(z-1)/2+Math.sin(t*71)*g,-H*(z-1)*.36+Math.cos(t*63)*g,W*z,H*z);malamkan(c,W,H,.62);vig(c,W,H,.95,'46,0,6',.2);if(t<.12){c.fillStyle=`rgba(255,240,235,${.55*(1-t/.12)})`;c.fillRect(0,0,W,H)}};
 const pilih=[...new Set(Object.values(L).map(x=>x[0]))];
