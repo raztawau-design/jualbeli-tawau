@@ -4091,7 +4091,7 @@ const K3=['k3','clay','low','r2'],is3=()=>K3.includes(P.style),fam=k=>STY[k]?.[1
 const art=s=>s.blob||(is3()?s.d3:s.svg&&(s.sv||'k2')===fam(P.style));
 const blank=(o={})=>({id:uid(),title:'Video baharu',ratio:'9:16',style:'k3',palette:['#ffb35c','#e4573d'],cast:'',cap:'bold',sub:'1',mood:'ceria',post:'',at:Date.now(),scenes:[],...o});
 let sty='k3';
-let P=blank(),t=0,playing=false,recd=null,open=-1,gen=null,sample=null,dl=null,ready=false;
+let dipulih=false;/* suntingan terakhir dibuka dahulu, barulah gambar hidup dilukis */let P=blank(),t=0,playing=false,recd=null,open=-1,gen=null,sample=null,dl=null,ready=false;
 /* ---------- simpanan ---------- */
 const dbp=new Promise(r=>{try{const q=indexedDB.open('razai',1);q.onupgradeneeded=()=>q.result.createObjectStore('p',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
 const idb=async(m,a,w)=>{const d=await dbp;if(!d)return null;return new Promise(r=>{try{const q=d.transaction('p',w?'readwrite':'readonly').objectStore('p')[m](a);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}})};
@@ -4593,7 +4593,7 @@ Reply with only JSON: {"title":string,"post":string (caption for social media wi
 const KA=window.WATAK||{},KN={cat:'Kucing',dog:'Anjing',rabbit:'Arnab',bear:'Beruang',fox:'Musang',mouse:'Tikus',panda:'Panda',cow:'Lembu',monkey:'Monyet',chick:'Anak ayam',frog:'Katak',dino:'Dinosaur',monster:'Raksasa comel',robot:'Robot',elephant:'Gajah',lion:'Singa',person:'Orang biasa',...Object.fromEntries(Object.entries(KA).map(([k,v])=>[k,v.n]))};
 const KND=()=>R3.KINDS.filter(k=>BULAT.ada(k)===(sty==='r2'));
 const GRP=[...BULAT.GR,'Mata bulat','Cantik','Realistik','Ciptaan saya','Budak','Dewasa','Wira','Orang','Seram','Kelakar','Stikman','Haiwan','Gambar saya'],grp=k=>KA[k]?.g||(k==='person'?'Orang':'Haiwan'),pt={};
-const hidupW=(im,k)=>{if(KA[k]||k.length<12)HIDUP.tukar(im,150,172,(x,u)=>{const r=R3.potret(k,110,u);if(r)potong(x,r,k)})};HIDUP.sibuk(()=>playing||!!recd||!!gen);
+const hidupW=(im,k)=>{if(KA[k]||k.length<12)HIDUP.tukar(im,150,172,(x,u)=>{const r=R3.potret(k,110,u);if(r)potong(x,r,k)})};HIDUP.sibuk(()=>!dipulih||playing||!!recd||!!gen);setTimeout(()=>dipulih=true,8000);
 const potong=(x,r,k)=>KA[k]?.a?.kotak?x.drawImage(r,r.width*.13,r.height*.09,r.width*.74,r.height*.74,0,0,150,172):x.drawImage(r,0,0,150,172);
 function face3(k){if(!pt[k]){const c=document.createElement('canvas');c.width=150;c.height=172;const r=window.R3?.potret(k);if(r)potong(c.getContext('2d'),r,k);pt[k]=c.toDataURL('image/jpeg',.8)}return pt[k]}
 let gg='Mata bulat',MY={id:'__watak',list:[],at:0};
@@ -4996,9 +4996,9 @@ $('newp').onclick=()=>{load(blank({style:sty}));$('dlg').close();$('idea').value
 const keep=()=>{try{localStorage.razform=JSON.stringify([...['idea','len','kind','lang','vnew'].map(i=>$(i).value),sty])}catch{}};['idea','len','kind','lang','vnew'].forEach(i=>$(i).addEventListener('input',keep));
 try{JSON.parse(localStorage.razform||'[]').forEach((v,i)=>{if(i===5){if(STY[v])P.style=sty=v}else if(i===4&&STY[v])P.style=sty=v;else if(v){const q=['idea','len','kind','lang','vnew'][i];$(q).value=v}})}catch{}
 $('make').disabled=true;load(P);
-(async()=>{await loadMine();let id;try{id=localStorage.razlast}catch{}
+(async()=>{try{await loadMine();let id;try{id=localStorage.razlast}catch{}
  let baru=false;try{baru=!!window.CERITA&&localStorage.razcerita!==CERITA.id}catch{}
- if(baru&&!id&&!playing&&!gen&&!P.scenes.length){CERITA.at=Date.now();load(CERITA);persist();try{localStorage.razcerita=CERITA.id}catch{}note($('status'),'Cerita sedih awak sudah siap. Tekan Main untuk tonton, kemudian Simpan video.');$('res').scrollIntoView();return}const p=await RW.pulih(id&&await idb('get',id));if(p?.scenes?.length&&!playing&&!gen&&!P.scenes.length){load(p);RW.balik();simpanP(P);note($('status'),'Suntingan terakhir awak dibuka semula'+(p.at?' ('+RW.jam(p.at)+')':'')+'.')}document.fonts?.ready.then(still)})();
+ if(baru&&!id&&!playing&&!gen&&!P.scenes.length){CERITA.at=Date.now();load(CERITA);persist();try{localStorage.razcerita=CERITA.id}catch{}note($('status'),'Cerita sedih awak sudah siap. Tekan Main untuk tonton, kemudian Simpan video.');$('res').scrollIntoView();return}const p=await RW.pulih(id&&await idb('get',id));if(p?.scenes?.length&&!playing&&!gen&&!P.scenes.length){load(p);RW.balik();simpanP(P);note($('status'),'Suntingan terakhir awak dibuka semula'+(p.at?' ('+RW.jam(p.at)+')':'')+'.')}document.fonts?.ready.then(still)}finally{dipulih=true}})();
 const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
 use('tts').then(async x=>{T=x;if(!x)return;langs=await(x.languages?.()??Promise.resolve(null)).catch(()=>null);x.onLine(({id})=>onLine(id));fillV()});
 use('downloads').then(d=>{dl=d;if(file)$('save').hidden=!d});
