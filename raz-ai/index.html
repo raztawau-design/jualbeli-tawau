@@ -2642,6 +2642,396 @@ return{pasang}})();
 
 </script>
 <script>
+/* Acuan watak setiap gaya: setiap gaya ada bentuk badan, kepala, mata dan pakaian sendiri. Semua reka bentuk asal Raz Ai. */
+window.ACUAN=(()=>{
+const D=Math.PI/180,K='#1c1620',W='#ffffff',cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+/* hip tinggi pinggul; k kaki [lebar,jenis,jarak]; t tangan [bahu x, bahu y, panjang, lebar, jenis]; l paksi leher; c pusat kepala dari leher; h saiz kepala; j jenis kepala; m muka {e mata, s saiz, x jarak, y tinggi, b mulut}; hd hidung; b badan */
+const T={
+puppet:{hip:.5,k:[.17,'t',.15],t:[.36,1.06,.3,.15,'t'],l:1.12,c:.42,h:[1.16,.9,.98],j:'s',m:{e:'pingpong',s:1.15,x:.2,y:.62,b:1.7,by:-.18},hd:['sphere',.2,.2,.24,.1],b:(s,p)=>[['capsule',[0,.86,0],[.74,.8,.58],s],['torus',[0,1.16,0],[.52,.5,.5],'+',{r:[90,0,0]}],['capsule',[0,.58,0],[.6,.3,.5],p]]},
+telur:{hip:.74,k:[.15,'t',.12],t:[.3,1.28,.29,.13,'t'],l:1.42,c:.5,h:[.82,1.16,.8],j:'s',m:{e:'titik',s:.9,x:.17,y:.02,b:.8,by:-.32},hd:['capsule',.13,.3,.16,-.08],b:(s,p,a)=>!a.perempuan?[['cyl',[0,1.42,0],[.18,.26,.18],'k'],['capsule',[0,1.1,0],[.6,.78,.42],s],['capsule',[0,.8,0],[.56,.28,.4],p]]:[['cyl',[0,1.42,0],[.18,.26,.18],'k'],['cone',[0,1.06,0],[.86,1.1,.56],s],['capsule',[0,1.26,0],[.62,.24,.36],s],['cyl',[0,.74,0],[.56,.2,.44],p]]},
+pasak:{hip:.3,k:[.2,'t',.16],t:[.42,.92,.22,.14,'t'],l:1.12,c:.42,h:[.94,.94,.94],j:'s',m:{e:'titik',s:.85,x:.2,y:0,b:.85,by:-.3},b:(s,p)=>[['cyl',[0,.74,0],[.82,.72,.82],s],['sphere',[0,1.08,0],[.82,.42,.82],s],['cyl',[0,.42,0],[.86,.16,.86],p],['cyl',[0,.84,0],[.835,.08,.835],'+']]},
+kacang:{hip:.32,k:[.2,'t',.2],t:[.52,.96,.22,.17,'t'],l:.34,c:.88,h:[1.12,1.76,1.0],j:'c',satu:1,m:{e:'besar',s:1.05,x:.2,y:.28,b:1.1,by:.0},b:()=>[],bj:[-.42,.92]},
+jangkung:{hip:1.16,k:[.15,'t',.12],t:[.25,1.8,.42,.125,'t'],l:1.96,c:.34,h:[.62,.74,.64],j:'s',m:{e:'besar',s:.68,x:.14,y:.05,b:.75,by:-.33},hd:['sphere',.12,.12,.14,-.1],sz:.82,b:(s,p)=>[['cyl',[0,1.94,0],[.13,.24,.13],'k'],['capsule',[0,1.58,0],[.46,.8,.3],s],['capsule',[0,1.78,0],[.56,.2,.28],s],['capsule',[0,1.2,0],[.4,.26,.28],p]]},
+pin:{hip:.34,k:[.13,'t',.1],t:[.3,.98,.24,.12,'t'],l:1.0,c:.62,h:[1.24,1.24,1.16],j:'s',m:{e:'titik',s:1.15,x:.24,y:.02,b:1.05,by:-.28},b:(s,p)=>[['cone',[0,.78,0],[1.0,1.15,.94],s,{r:[180,0,0]}],['cyl',[0,1.24,0],[1.02,.12,.96],'+'],['sphere',[0,.34,0],[.26,.2,.26],p]]},
+voksel:{hip:.42,k:[.28,'b',.17],t:[.5,1.12,.24,.22,'b'],l:1.18,c:.42,h:[.9,.8,.84],j:'b',m:{e:'pixel',s:1,x:.2,y:.02,b:.9,by:-.26,k:1},b:(s,p)=>[['box',[0,.86,0],[.74,.66,.5],s],['box',[0,.52,0],[.72,.2,.48],p],['box',[0,.95,.26],[.2,.2,.04],'+']]},
+tv:{sz:.74,hip:.34,k:[.17,'t',.14],t:[.32,.84,.22,.14,'t'],l:.92,c:.72,h:[1.7,1.36,.9],j:'r',m:{e:'segi',s:1.7,x:.36,y:.08,b:1.7,by:-.38},b:(s,p)=>[['box',[0,.68,0],[.56,.5,.36],s],['box',[0,.42,0],[.54,.16,.34],p]]},
+syiling:{hip:.6,k:[.12,'t',.12],t:[.26,1.12,.27,.12,'t'],l:1.2,c:.62,h:[1.3,1.3,.34],j:'d',m:{e:'anime',s:1.25,x:.27,y:.02,b:.95,by:-.32},b:(s,p,a)=>!a.perempuan?[['capsule',[0,.98,0],[.58,.7,.42],s],['capsule',[0,.7,0],[.54,.26,.4],p],['cyl',[0,.8,0],[.57,.06,.42],'+']]:[['cone',[0,.92,0],[.94,.95,.62],s],['cyl',[0,.52,0],[.86,.1,.58],'+'],['sphere',[0,1.2,0],[.36,.26,.3],s]]},
+emoji:{hip:.32,k:[.15,'t',.12],t:[.26,.72,.2,.12,'t'],l:.78,c:.72,h:[1.5,1.46,1.42],j:'s',m:{e:'bujur',s:1.5,x:.24,y:.08,b:1.75,by:-.26},b:(s,p)=>[['capsule',[0,.62,0],[.5,.44,.4],s],['capsule',[0,.42,0],[.48,.16,.38],p]]},
+labu:{hip:.16,k:[.2,'t',.2],t:[.48,.98,.24,.15,'t'],l:1.2,c:.36,h:[.86,.82,.84],j:'s',m:{e:'titik',s:.75,x:.17,y:-.04,b:.7,by:-.28},b:(s,p,a)=>[['sphere',[0,.66,0],[1.3,1.24,1.2],s],['sphere',[0,.72,.14],[.86,.94,1.0],a.apron||'+'],...[-.22,.22,0].map((x,i)=>['sphere',[x,i>1?.92:.7,.62],[.13,.13,.06],i>1?'#ffd23f':'#e8604a'])]},
+gagah:{hip:1.04,k:[.22,'b',.15],t:[.46,1.72,.36,.19,'b'],l:1.86,c:.36,h:[.56,.72,.6],j:'b',m:{e:'sepet',s:.62,x:.21,y:.08,b:.7,by:-.29,k:1},hd:['box',.09,.22,.1,-.04],sz:.86,b:(s,p)=>[['box',[0,1.86,0],[.26,.16,.26],'k'],['box',[0,1.62,0],[.94,.42,.46],s],['box',[0,1.3,0],[.74,.36,.4],s],['box',[0,1.08,0],[.68,.14,.38],p]]},
+lonjong:{hip:.92,k:[.11,'t',.09],t:[.24,1.42,.36,.1,'t'],l:1.54,c:.56,h:[.62,1.28,.62],j:'c',m:{e:'ngantuk',s:.95,x:.17,y:.14,b:.7,by:-.36},hd:['cone',.17,.17,.5,-.02],sz:.92,b:(s,p,a)=>!a.perempuan?[['cyl',[0,1.52,0],[.12,.2,.12],'k'],['capsule',[0,1.18,0],[.48,.74,.34],s],['cyl',[0,.86,0],[.5,.42,.36],s],['cyl',[0,.7,0],[.52,.07,.38],'+']]:[['cyl',[0,1.52,0],[.12,.2,.12],'k'],['cone',[0,1.1,0],[.78,1.04,.6],s],['cyl',[0,.66,0],[.74,.16,.56],s],['capsule',[0,1.38,0],[.46,.18,.3],s]]},
+pahlawan:{hip:.56,k:[.24,'b',.14],t:[.47,1.2,.27,.21,'b'],l:1.26,c:.38,h:[.72,.72,.72],j:'b',m:{e:'pixel',s:.8,x:.22,y:-.08,b:.8,by:-.36,k:1},b:(s,p)=>[['box',[0,.96,0],[.72,.62,.44],s],['box',[0,1.2,0],[1.06,.2,.54],'#aab4c0',{h:.6}],['box',[0,.64,0],[.76,.12,.48],'#6a4630'],['box',[0,.64,.25],[.18,.16,.04],'#ffd23f',{h:.7}],['box',[0,.54,0],[.7,.14,.42],p]]},
+anime:{hip:.48,k:[.15,'t',.12],t:[.24,.98,.25,.12,'t'],l:1.08,c:.5,h:[1.16,1.04,1.06],j:'s',m:{e:'anime',s:1.55,x:.27,y:-.14,b:.65,by:-.52},b:(s,p)=>[['capsule',[0,.84,0],[.44,.62,.34],s],['capsule',[0,.56,0],[.42,.2,.34],p]]},
+hud:{hip:.3,k:[.26,'t',.18],t:[.42,.82,.2,.2,'t'],l:.9,c:.5,h:[1.42,1.06,1.16],j:'s',m:{e:'pangkah',s:1.05,x:.26,y:-.08,b:.6,by:-.34},b:(s,p)=>[['sphere',[0,.64,0],[.9,.86,.74],s],['sphere',[0,.6,.2],[.6,.6,.46],'+']],tudungkepala:1},
+mochi:{hip:.2,k:[.2,'t',.24],t:[.62,.62,.17,.17,'t'],l:.22,c:.66,h:[1.6,1.3,1.34],j:'s',satu:1,m:{e:'senyum',s:1.15,x:.27,y:.14,b:.85,by:-.1},b:()=>[],bj:[-.36,1.02]},
+kain:{hip:.62,k:[.17,'t',.15],t:[.36,1.2,.28,.16,'t'],l:1.3,c:.44,h:[.94,.96,.7],j:'s',m:{e:'butang',s:1.05,x:.21,y:.06,b:.95,by:-.3,jahit:1},hd:['cone',.14,.14,.14,-.08],b:(s,p)=>[['capsule',[0,1.0,0],[.64,.84,.48],s],['capsule',[0,.7,0],[.68,.3,.52],p],...[0,1,2].map(i=>['cyl',[0,.92+i*.16,0],[.665,.06,.5],'+'])]}
+};
+/* rambut dan kepala: kedudukan dalam nisbah separuh saiz kepala, jadi muat pada semua bentuk */
+const R={
+botak:()=>[],
+pendek:(c,b)=>b?[['box',[0,.96,-.03],[2.12,.36,2.12]],['box',[0,.3,-.92],[2.12,1.3,.3]],['box',[-1.02,.45,-.3],[.12,1,1.4]],['box',[1.02,.45,-.3],[.12,1,1.4]]]:[['sphere',[0,.2,-.16],[2.12,1.98,2.04]]],
+sikat:(c,b)=>[...R.pendek(c,b),b?['box',[-.35,.86,.98],[1.3,.4,.2]]:['sphere',[-.34,.72,.52],[1.35,.62,.9],0,{r:[0,0,16]}]],
+jambul:(c,b)=>[...R.pendek(c,b),b?['box',[0,1.35,.55],[1,.6,.8]]:['sphere',[0,1.02,.4],[.95,.72,.9],0,{r:[-20,0,0]}]],
+pacak:(c,b)=>[...R.pendek(c,b),...[-.75,-.4,0,.4,.75].map((x,i)=>['cone',[x,1.12-Math.abs(x)*.42,.12],[.62,1.05,.62],0,{r:[8,0,-x*52]}]),...[-.5,0,.5].map(x=>['cone',[x,.72,.72],[.5,.62,.34],0,{r:[160,0,x*-20]}]),...[-.6,0,.6].map(x=>['cone',[x,.8,-.7],[.7,1,.7],0,{r:[-50,0,-x*40]}])],
+keriting:(c,b)=>[...R.pendek(c,b),...Array.from({length:14},(_,i)=>{const g=i*2.4,r=.95-.03*i;return['sphere',[Math.sin(g)*r*.9,.42+(i/14)*.75,Math.cos(g)*r*.6-.22],[.72,.66,.72]]})],
+mangkuk:(c,b)=>b?[['box',[0,.9,0],[2.2,.5,2.2]],['box',[0,.2,-.95],[2.2,1.4,.35]],['box',[-1.06,.3,-.1],[.14,1,2]],['box',[1.06,.3,-.1],[.14,1,2]]]:[['sphere',[0,.3,-.1],[2.2,1.86,2.14]],['capsule',[0,.62,.66],[1.6,.42,.5]]],
+bob:(c,b)=>[...R.mangkuk(c,b),...[-1,1].map(s=>[b?'box':'sphere',[s*.94,-.18,-.2],b?[.3,1.3,1.5]:[.5,1.5,1.4]])],
+panjang:(c,b)=>[...R.sikat(c,b),...[-1,1].map(s=>[b?'box':'capsule',[s*.94,-.45,-.28],b?[.34,2,1.1]:[.42,2.1,.9]]),[b?'box':'capsule',[0,-.6,-.86],[1.8,2.4,.56]]],
+ekor:(c,b)=>[...R.sikat(c,b),['sphere',[0,.62,-1.12],[.4,.4,.4],'+'],[b?'box':'capsule',[0,-.1,-1.38],[.62,1.6,.56],0,{r:[-14,0,0]}]],
+dua:(c,b)=>[...R.mangkuk(c,b),...[-1,1].flatMap(s=>[['sphere',[s*1.08,.42,-.2],[.3,.3,.3],'+'],[b?'box':'sphere',[s*1.32,-.12,-.2],[.56,1.15,.56],0,{r:[0,0,s*14]}]])],
+sanggul:(c,b)=>[...R.sikat(c,b),[b?'box':'sphere',[0,1.2,-.35],[.86,.8,.86]],['torus',[0,1.0,-.32],[.7,.7,.7],'+',{r:[75,0,0]}]],
+afro:()=>[['sphere',[0,.5,-.24],[2.75,2.3,2.4]]],
+tudung:(c,b)=>b?[['box',[0,1,-.02],[2.24,.36,2.2]],['box',[0,-.1,-.96],[2.24,2.2,.4]],...[-1,1].map(s=>['box',[s*1.02,-.1,.02],[.24,2.2,2.1]]),['box',[0,-1.12,.1],[2.3,.5,2.2]]]:[['sphere',[0,.16,-.2],[2.26,2.1,2.12]],['torus',[0,-.06,.42],[1.86,2.1,3.2]],['sphere',[0,-1.0,.4],[1.5,.7,1.1]],...[-1,1].map(s=>['capsule',[s*.9,-.22,.1],[.42,1.5,1.0]]),['sphere',[0,-1.02,.06],[1.86,.86,1.6]],['sphere',[0,-.86,-.5],[2.0,1.4,1.2]]],
+songkok:(c,b)=>[...R.pendek('',b).map(q=>[q[0],q[1],q[2],'#2a2024',q[4]]),[b?'box':'cyl',[0,.92,-.02],[1.86,.72,1.86],c||'#1d1d26']],
+kopiah:(c,b)=>[[b?'box':'dome',[0,b?.95:.5,-.05],[2.08,b?.5:1.36,2.04],c||W]],
+topi:(c,b)=>[...R.pendek('',b).map(q=>[q[0],q[1],q[2],'#3a2a26',q[4]]),[b?'box':'dome',[0,b?1:.42,-.04],[2.2,b?.6:1.62,2.2],c],[b?'box':'sphere',[0,b?.78:.55,1.18],[1.5,.16,1.1],c]],
+caping:c=>[['cone',[0,1.16,0],[3.3,1.05,3.3],c||'#e0bb70'],['torus',[0,.72,0],[3.1,3.1,.5],'#c09a50',{r:[90,0,0]}]],
+serban:c=>[['sphere',[0,.78,-.05],[2.26,1.04,2.24],c],['torus',[0,.62,-.02],[2.0,2.0,1.6],c,{r:[82,0,0]}],['sphere',[0,.86,1],[.3,.36,.2],'#ffd23f',{h:.7}]],
+chef:c=>[['cyl',[0,.92,0],[1.7,.5,1.7],W],['sphere',[-.4,1.42,0],[1.2,.9,1.2],W],['sphere',[.42,1.42,0],[1.2,.9,1.2],W],['sphere',[0,1.6,0],[1.2,.9,1.2],W]],
+keras:(c,b)=>[[b?'box':'dome',[0,b?.95:.42,0],[2.26,b?.6:1.6,2.26],c||'#ffc61a',{h:.6}],[b?'box':'cyl',[0,.6,.1],[2.5,.12,2.6],c||'#ffc61a']],
+helmet:(c,b)=>!b?[['dome',[0,.2,-.06],[2.3,2.0,2.3],c,{h:.5}],['torus',[0,.24,-.03],[2.16,2.2,1.4],'+',{r:[90,0,0]}]]:[['box',[0,.84,0],[2.24,.7,2.24],c,{h:.6}],['box',[0,-.1,-1],[2.24,1.9,.3],c,{h:.6}],...[-1,1].map(s=>['box',[s*1.04,-.1,-.05],[.22,1.7,1.9],c,{h:.6}]),['box',[0,.1,1.08],[.26,.95,.14],c,{h:.6}]],
+tanduk:(c,b)=>[...R.helmet(c,b),...[-1,1].map(s=>['cone',[s*1.3,1.15,0],[.5,1.2,.5],'#f3e6cc',{r:[0,0,-s*34]}])],
+sihir:c=>[['cyl',[0,.78,0],[3.1,.12,3.1],c],['cone',[0,1.9,-.1],[1.9,2.3,1.9],c],['cyl',[0,.98,0],[1.86,.26,1.86],'#ffd23f']],
+mahkota:(c,b)=>[...R.pendek(c,b),['cyl',[0,1.0,0],[1.5,.3,1.5],'#ffcf3f',{h:.8}],...[-.6,-.2,.2,.6].map(x=>['cone',[x,1.3,.45],[.34,.5,.3],'#ffcf3f',{h:.8}])],
+beanie:(c,b)=>[b?['box',[0,.98,-.03],[2.16,.66,2.16],c]:['dome',[0,.36,-.06],[2.2,1.8,2.2],c],b?['box',[0,.68,0],[2.24,.2,2.24],'+']:['torus',[0,.42,-.03],[2.05,2.05,1.5],'+',{r:[90,0,0]}],['sphere',[0,1.32,-.06],[.5,.5,.5],'+']],
+sepana:()=>[['cyl',[0,1.2,0],[.1,.7,.1],'#8a94a8'],['sphere',[0,1.6,0],[.36,.36,.36],'#ff5a5f',{g:.6}]],
+daun:c=>[['capsule',[-.3,1.15,0],[.42,.9,.2],c||'#5fae4a',{r:[0,0,38]}],['capsule',[.3,1.15,0],[.42,.9,.2],c||'#6fc05a',{r:[0,0,-38]}]],
+tarung:c=>[...R.pacak(c),...[-1,1].map(s=>['cone',[s*.92,.55,-.3],[.7,1.5,.6],0,{r:[-20,0,-s*62]}])],
+arnab:c=>[...[-1,1].map(s=>['capsule',[s*.42,1.5,-.1],[.42,1.5,.3],c,{r:[0,0,-s*8]}]),...[-1,1].map(s=>['capsule',[s*.42,1.5,.04],[.22,1.1,.2],'#ffc2cf',{r:[0,0,-s*8]}])],
+kucing:c=>[-1,1].flatMap(s=>[['cone',[s*.62,1.0,-.05],[.72,.86,.4],c,{r:[0,0,-s*16]}],['cone',[s*.62,.96,.06],[.42,.56,.3],'#ffc2cf',{r:[0,0,-s*16]}]]),
+beruang:c=>[-1,1].flatMap(s=>[['sphere',[s*.7,.86,-.05],[.62,.76,.5],c],['sphere',[s*.7,.86,.14],[.36,.44,.3],'#ffe0c0']]),
+katak:c=>[-1,1].flatMap(s=>[['sphere',[s*.5,.98,.2],[.58,.7,.6],c],['sphere',[s*.5,1.02,.5],[.3,.4,.2],K]]),
+naga:c=>[...[-1,1].map(s=>['cone',[s*.5,1.14,-.1],[.34,.8,.34],'#ffd98a',{r:[0,0,-s*20]}]),...[0,1,2].map(i=>['cone',[0,1.0-i*.32,-.35-i*.32],[.4,.6,.5],'+',{r:[-24-i*26,0,0]}])],
+panda:()=>[-1,1].map(s=>['sphere',[s*.7,.86,-.05],[.62,.76,.5],'#26222a']),
+rusa:c=>[-1,1].flatMap(s=>[['cyl',[s*.42,1.3,-.1],[.12,.9,.12],'#7a5230',{r:[0,0,-s*18]}],['cyl',[s*.66,1.45,-.1],[.1,.5,.1],'#7a5230',{r:[0,0,-s*62]}],['sphere',[s*.95,.55,-.1],[.5,.26,.2],c]]),
+unggas:c=>[...[-.2,0,.2].map((x,i)=>['capsule',[x,1.18+(i===1?.12:0),-.05],[.2,.6,.2],'#ff5a4a',{r:[0,0,-x*90]}])]
+};
+let X=null;
+const pasang=h=>{X=h;const{add,chain,mul,T:TR,RX,RY,RZ,Z,mixh,LIB,item,tiub}=h;
+return(M,a,{A,G,tw,hx,hy,hz,mouth,brow,sit,po,u,i,cls,sedih})=>{const t=T[a.acu],col=a.color,sh=a.shirt,pt=a.pants,ac=a.aks||{},pl=a.pl||mixh(sh,W,.45),hip=t.hip,ko=a.shoes||mixh(pt,'#000000',.4),
+ cv=c=>c==='+'?pl:c==='k'?col:c;
+ /* kaki */
+ for(const s of[-1,1]){const q=G[s<0?'l':'r'],L1=hip*.5,L2=Math.max(.02,hip*.5-.07),lw=t.k[0],g=chain(M,TR(s*t.k[2],hip,0),RX(q.x)),g3=chain(g,TR(0,-L1,0),RX(q.k),TR(0,-L2,0),RX(sit?0:-(q.x+q.k)*.75)),lg=a.kakic||pt;
+  if(t.k[1]==='b'){add('box',g,[0,-L1*.5,0],[lw,L1*1.04,lw*1.05],lg);const g2=chain(g,TR(0,-L1,0),RX(q.k));add('box',g2,[0,-L2*.5,0],[lw*.98,L2*1.06,lw*1.02],lg);add('box',g3,[0,-.01,.06],[lw*1.1,.14,lw*1.5],ko)}
+  else{if(hip>.3)tiub(g,RX(q.k),RX(q.k/2),L1,L2,lw*1.1,lg,null,.5);add('sphere',g3,[0,-.005,.07],[lw*1.35,.17,Math.max(.3,lw*2.1)],ko)}}
+ /* badan */
+ const B=chain(M,RY(tw)),bl=a.sfat||(a.perempuan&&a.acu==='gagah'?.82:1);for(const q of t.b(sh,ac.gaun?sh:pt,a))add(q[0],B,[q[1][0]*bl,q[1][1],q[1][2]*bl],[q[2][0]*bl,q[2][1],q[2][2]*bl],cv(q[3]),q[4]);
+ const by=t.t[1],bx=t.t[0],lb=bx*2*.8,dz=t.satu?t.h[2]*.47:(t.b(sh,pt,a)[t.b(sh,pt,a).findIndex(q=>q[3]===sh)]?.[2][2]||.5)*.5*bl;
+ if(!t.satu){
+  if(ac.gaun){add('cone',B,[0,hip*.62+.12,0],[lb*1.7+.2,hip*1.05+.3,lb*1.3+.2],sh);add('cyl',B,[0,Math.max(.1,hip*.2),0],[lb*1.55+.2,.07,lb*1.2+.2],pl)}
+  if(ac.jubah){add('box',B,[0,by-.36,-dz-.07],[lb*1.25,Math.min(1.15,by*.72),.06],ac.jubah,{r:[7,0,0]});add('sphere',B,[0,by+.04,dz*.8],[.13,.13,.08],'#ffd23f',{h:.6})}
+  if(ac.tie){add('box',B,[0,by-.06,dz*.98],[.1,.09,.07],ac.tie);add('box',B,[0,by-.25,dz*1.04],[.13,.34,.05],ac.tie)}
+  if(ac.riben){for(const s of[-1,1])add('sphere',B,[s*.1,by+.02,dz*1.02],[.2,.15,.1],ac.riben,{r:[0,0,s*18]});add('sphere',B,[0,by+.02,dz*1.08],[.09,.09,.08],mixh(ac.riben,'#000000',.2))}
+  if(ac.skaf){add('torus',B,[0,by+.07,0],[lb*.95,lb*.85,lb*1.4],ac.skaf,{r:[88,0,0]});add('box',B,[lb*.26,by-.18,dz*1.04],[.14,.42,.07],ac.skaf)}
+  if(ac.apron){add('box',B,[0,by-.36,dz*1.03],[lb*.72,.62,.05],ac.apron);add('box',B,[0,by-.46,dz*1.03+.03],[lb*.36,.18,.03],mixh(ac.apron,'#000000',.15))}
+  if(ac.beg){add('box',B,[0,by-.24,-dz-.16],[lb*.9,.62,.3],ac.beg);for(const s of[-1,1])add('box',B,[s*lb*.34,by-.16,dz*.98],[.08,.46,.05],ac.beg)}
+  if(ac.kot){for(const s of[-1,1]){add('box',B,[s*lb*.34,by-.3,dz*.98],[lb*.42,.76,.07],ac.kot,{r:[0,s*10,0]})}add('box',B,[0,by-.3,-dz*.98],[lb*1.1,.8,.06],ac.kot)}
+  if(ac.dungari){add('box',B,[0,by-.34,dz],[lb*.66,.36,.06],pt);for(const s of[-1,1]){add('box',B,[s*lb*.25,by-.1,dz*.98],[.08,.26,.05],pt);add('sphere',B,[s*lb*.25,by-.2,dz*1.05+.02],[.07,.07,.04],'#ffd23f')}}
+  if(ac.lencana)add('sphere',B,[-lb*.24,by-.16,dz*1.02],[.15,.15,.06],ac.lencana,{h:.6});
+  if(ac.sampin){add('cyl',B,[0,hip+.04,0],[lb*1.12+.1,.32,dz*2.3],ac.sampin);for(const y of[-.06,.06])add('cyl',B,[0,hip+.04+y,0],[lb*1.13+.1,.03,dz*2.32],'#ffd98a')}
+  if(ac.butang)for(const y of[-.12,-.28,-.44])add('sphere',B,[0,by+y,dz*1.03],[.075,.075,.05],ac.butang);
+ }
+ /* tangan */
+ for(const s of[-1,1]){const q=A[s<0?'l':'r'],U=t.t[2],F=U*.95,aw=t.t[3],g=chain(M,RY(tw),TR(s*bx*bl,by,0),RZ(s*q.z),RX(q.x)),g2=chain(g,TR(0,-U,0),RZ(s*q.ez),RX(-q.ex)),hd=chain(g2,TR(0,-F,0),RX(-(q.h||0)),RZ(s*(q.h||0)*.35)),ar=t.satu?col:ac.kot||sh;
+  if(t.t[4]==='b'){add('box',g,[0,-U*.46,0],[aw,U*1.12,aw],ar);add('box',g2,[0,-F*.42,0],[aw*.94,F,aw*.94],ac.pendek?col:ar);add('box',hd,[0,-.02,0],[aw*.92,.15,aw*.92],col)}
+  else{add('sphere',g,[0,0,0],[aw*1.25,aw*1.2,aw*1.2],ar);tiub(g,chain(RZ(s*q.ez),RX(-q.ex)),chain(RZ(s*q.ez/2),RX(-q.ex/2)),U,F,aw*1.05,ac.pendek?col:ar,null,.4);add('sphere',hd,[0,-.05,0],[aw*1.15,.18,aw*1.05],col);add('sphere',hd,[-s*aw*.5,-.03,.03],[aw*.45,.1,aw*.45],col);if(po==='point'&&s>0)add('capsule',hd,[0,-.16,0],[.055,.16,.055],col)}
+  if(s>0&&LIB[a.item]){const e=chain(hd,TR(0,-.12,.08),RX(q.x*-1+q.ex),Z(.4,.4,.4));item(e,LIB[a.item](null))}}
+ /* kepala */
+ const f=t.satu?.35:1,[w,hh,d]=[t.h[0]*(a.kl||1),t.h[1]*(a.kt||1),t.h[2]],hw=w/2,hv=hh/2,hd2=d/2,H=chain(M,TR(0,t.l,0),RY(hy*f+(t.satu?tw:0)),RX(hx*f),RZ(hz*f),TR(0,t.c+(hv-t.h[1]/2),0)),j=t.j,bx2=j==='b'||j==='r';
+ const zf=(x,y)=>j==='b'||j==='d'||j==='r'?hd2:j==='c'?hd2*Math.sqrt(Math.max(.05,1-(x/hw)**2-(Math.max(0,Math.abs(y)-(hv-hw))/hw)**2)):hd2*Math.sqrt(Math.max(.05,1-(x/hw)**2-(y/hv)**2));
+ const yw=x=>j==='b'||j==='d'||j==='r'?0:Math.asin(cl(x/hw,-.9,.9))/D*.8,pc=y=>j==='s'?-Math.asin(cl(y/hv,-.8,.8))/D*.5:0;
+ if(j==='d'){add('cyl',H,[0,0,0],[w,d,hh],col,{r:[90,0,0]});add('torus',H,[0,0,0],[w*.96,hh*.96,d*2.2],mixh(col,'#000000',.12))}
+ else if(j==='r'){add('box',H,[0,0,0],[w*.94,hh,d*.98],col);add('box',H,[0,0,0],[w,hh*.9,d*.96],col);add('box',H,[0,0,0],[w*.97,hh*.96,d],col)}
+ else add({s:'sphere',c:'capsule',b:'box'}[j],H,[0,0,0],[w,hh,d],col);
+ if(t.satu){/* baju menutup bahagian bawah badan */const[y0]=t.bj,cy=y0*hv;add(j==='c'?'capsule':'sphere',H,[0,cy-hv*.1,0],[w*(j==='c'?1.045:1.02),hh*.62,d*(j==='c'?1.045:1.02)],sh);add('cyl',H,[0,cy-hv*.32,0],[w*(j==='c'?1.05:.99),hh*.07,d*(j==='c'?1.05:.99)],pl);
+  if(ac.tie)add('box',H,[0,cy+hv*.02,hd2*1.02],[.12,.3,.08],ac.tie);if(ac.riben)for(const s of[-1,1])add('sphere',H,[s*.12,cy+hv*.2,hd2*1.0],[.22,.16,.12],ac.riben);if(ac.skaf)add('torus',H,[0,cy+hv*.24,0],[w*.92,d*.92,.5],ac.skaf,{r:[90,0,0]});if(ac.lencana)add('sphere',H,[-hw*.4,cy,hd2*.94],[.16,.16,.08],ac.lencana);if(ac.butang)for(const y of[.05,-.12])add('sphere',H,[0,cy+hv*y,hd2*1.02],[.09,.09,.06],ac.butang);if(ac.beg)add('box',H,[0,cy+.1,-hd2-.1],[w*.62,.55,.26],ac.beg);if(ac.jubah)add('box',H,[0,cy,-hd2-.04],[w*.86,hh*.6,.06],ac.jubah);if(ac.apron)add('sphere',H,[0,cy-.06,hd2*.62],[w*.6,hh*.42,d*.5],ac.apron)}
+ if(t.tudungkepala){const c=a.hoodc||sh;add('sphere',H,[0,.02,-.06],[w*1.1,hh*1.1,d*1.02],c);add('sphere',H,[0,-hv*.02,.09],[w*.9,hh*.86,d*.93],col)}
+ const zz2=t.tudungkepala?.045:0,ra=R[a.rb||'botak'](a.hairColor,bx2),hc=a.hairColor||'#2a2024',kp=j==='c'&&!/^(tudung|panjang|bob)$/.test(a.rb)?[hw,Math.min(hv,hw*1.12),hd2,hv-Math.min(hv,hw*1.12)]:j==='d'?[hw,hv,hd2*1.4,0]:[hw,hv,hd2,0];
+ for(const q of ra)add(q[0],H,[q[1][0]*kp[0],q[1][1]*kp[1]+kp[3],q[1][2]*kp[2]+(j==='d'&&!bx2?-.09:0)],[q[2][0]*kp[0],q[2][1]*kp[1],q[2][2]*kp[2]],q[3]&&q[3]!=='+'?q[3]:q[3]==='+'?(a.rc||'#ff6b8a'):hc,q[4]);
+ const nr=!/^(tudung|afro|bob|mangkuk|arnab|kucing|beruang|katak|naga|panda|rusa|unggas|helmet|tanduk)$/.test(a.rb||'');
+ if(nr&&!t.satu&&j!=='d'&&!t.tudungkepala)for(const s of[-1,1])add(bx2?'box':'sphere',H,[s*hw*1.0,-.02,-.02],bx2?[.09,hh*.24,d*.2]:[w*.13,hh*.24,d*.2],col);
+ /* muka */
+ const m=t.m,E=m.s,my=m.y*hv,ex=m.x*w,buka=1-cls*.92,sq=m.k;
+ for(const s of[-1,1]){const x=s*ex,z=zf(x,my)+zz2,Q=chain(H,TR(x,my,z),RY(yw(x)*D),RX(pc(my)*D)),r=.2*E,gx=Math.sin(Math.floor(u/1.7+i*.37)*7.3+i)*.02*E,ic=a.eye||'#5a3422';
+  switch(a.mata||m.e){
+  case'titik':add('sphere',Q,[0,0,0],[r*.72,r*1.0*buka,.09],K,{h:.8});if(cls<.5)add('sphere',Q,[r*.14,r*.24,.045],[r*.24,r*.24,.03],W,{g:1});break;
+  case'bujur':add('sphere',Q,[0,0,0],[r*.72,r*1.35*buka,.1],K,{h:.8});if(cls<.5){add('sphere',Q,[r*.12,r*.34,.05],[r*.28,r*.34,.03],W,{g:1});add('sphere',Q,[-r*.12,-r*.3,.05],[r*.15,r*.16,.03],W,{g:1})}break;
+  case'besar':case'ngantuk':{add('sphere',Q,[0,0,0],[r*1.25,r*1.4*buka,.12],W,{g:.1});if(cls<.6){add('sphere',Q,[gx,-r*.06,.05],[r*.74,r*.84,.05],ic,{h:.5});add('sphere',Q,[gx,-r*.06,.062],[r*.44,r*.5,.04],K,{h:.8});add('sphere',Q,[gx+r*.16,r*.14,.08],[r*.24,r*.24,.03],W,{g:1})}if((a.mata||m.e)==='ngantuk')add('sphere',Q,[0,r*.42,.02],[r*1.36,r*.84,.15],mixh(col,'#6a3a4a',.25));break}
+  case'pingpong':add('sphere',Q,[-s*.02,.03,-.02],[r*1.5,r*1.5*Math.max(.3,buka),r*1.3],W,{h:.5});add('sphere',Q,[-s*.03+gx,.02,r*.6],[r*.5,r*.56*buka,.06],K);break;
+  case'anime':{add('sphere',Q,[0,0,-.01],[r*1.12,r*1.5*buka,.09],W,{g:.12});if(cls<.6){const c=a.eye||'#3f7ae0';add('sphere',Q,[gx*.6,-r*.05,.03],[r*.88,r*1.26,.05],mixh(c,'#000000',.35));add('sphere',Q,[gx*.6,-r*.26,.042],[r*.7,r*.74,.04],c,{g:.35});add('sphere',Q,[gx*.6,-r*.02,.05],[r*.38,r*.56,.035],K);add('sphere',Q,[r*.18,r*.34,.068],[r*.32,r*.36,.03],W,{g:1});add('sphere',Q,[-r*.18,-r*.36,.066],[r*.17,r*.17,.03],W,{g:1})}add('capsule',Q,[0,r*.78*buka,.03],[r*1.2,r*.22,.07],K,{r:[0,0,-s*7]});if(a.perempuan)add('capsule',Q,[s*r*.62,r*.72*buka,.02],[r*.4,r*.13,.05],K,{r:[0,0,s*34]});break}
+  case'pixel':add('box',Q,[0,0,0],[r*1.0,r*.9*buka,.03],W);if(cls<.6)add('box',Q,[-s*r*.2,-.0,.012],[r*.52,r*.9,.03],a.eye||K);break;
+  case'segi':add('box',Q,[0,0,0],[r*.98,r*1.1*buka,.04],W,{g:.15});if(cls<.6){add('box',Q,[gx,-r*.06,.02],[r*.56,r*.72,.04],K);add('box',Q,[gx+r*.12,r*.14,.036],[r*.2,r*.2,.03],W,{g:1})}break;
+  case'sepet':add('box',Q,[0,0,0],[r*1.05,r*.55*buka,.03],W);if(cls<.6)add('box',Q,[gx,0,.012],[r*.42,r*.55,.03],a.eye||K);break;
+  case'butang':add('cyl',Q,[0,0,.01],[r*1.05,.05,r*1.05],a.eye||'#2a2a38',{r:[90,0,0],h:.6});add('torus',Q,[0,0,.03],[r*.98,r*.98,.12],mixh(a.eye||'#2a2a38',W,.3));for(const[p,q]of[[-1,-1],[1,1],[-1,1],[1,-1]])add('sphere',Q,[p*r*.17,q*r*.17,.04],[r*.17,r*.17,.03],W);break;
+  case'senyum':po==='sad'||po==='cry'||po==='scared'?add('sphere',Q,[0,0,0],[r*.62,r*.86*buka,.07],K,{h:.8}):add('senyum',Q,[0,r*.1,.012],[r*1.35,-r*.6,.05],K);break;
+  case'pangkah':for(const g of[-45,45])add('capsule',Q,[0,0,.012],[r*1.05,r*.27,.05],a.eye||K,{r:[0,0,g]});break;
+  }
+  if(a.perempuan&&!/anime|senyum|pangkah|butang/.test(a.mata||m.e)&&cls<.6)for(const n of[0,1])add(sq?'box':'capsule',Q,[s*r*(.5+n*.14),r*(.52-n*.22),.03],[r*.42,r*.11,.03],K,{r:[0,0,s*(38-n*22)]});
+  const ky=my+(m.e==='pingpong'?r*1.12:m.e==='anime'?r*1.2:m.e==='bujur'?r*1.05:r*.98)+(mouth>.25?.02:0);
+  if(nr&&!/^(topi|keras|songkok|kopiah|beanie|chef|sihir)$/.test(a.rb||'')||brow||sedih||a.kening)add(sq?'box':'capsule',chain(H,TR(x,Math.min(ky,hv*.72),zf(x,Math.min(ky,hv*.72))+zz2+.012),RY(yw(x)*D)),[0,0,0],[r*1.05,.045*Math.max(.8,E),.045],a.um==='t'?'#d8d4d0':mixh(hc.length===7?hc:'#2a2024','#1a1010',.3),{r:[0,0,sedih?-s*20:brow?s*24:-s*6]});
+  if(!sq&&!/pangkah/.test(m.e)){const cx=s*(ex+r*.55),cy=my-r*1.15;add('sphere',chain(H,TR(cx,cy,zf(cx,cy)+zz2-.02),RY(yw(cx)*D)),[0,0,0],[r*.85,r*.5,.06],mixh(col,'#ff5a6a',.42))}
+  if(ac.cermin){const cm=ac.cermin;add('torus',Q,[0,0,.07],[r*1.75,r*1.75,.5],cm);if(s>0)add('box',chain(H,TR(0,my+.01,zf(0,my)+.08+zz2)),[0,0,0],[Math.max(.04,ex*2-r*1.6),.035,.035],cm)}
+  if(ac.hitam)add(sq?'box':'sphere',Q,[0,.01,.06],[r*1.6,r*1.1,.08],'#15151d',{h:.9});
+  if(po==='cry')for(let n=0;n<2;n++){const v=(u*.8+n*.5+(s>0?.25:0))%1;add('sphere',H,[x*(1+v*.2),my-r*.6-v*hh*.4,zf(x,my-r*.6-v*hh*.3)+zz2+.03],[.08,.12*(1-v*.3),.06],'#8fd6ff',{h:1,g:.35})}}
+ if(ac.hitam)add('box',H,[0,my+.05,zf(0,my)+.06],[ex*2,.05,.04],'#15151d');
+ if(t.hd){const[sp,x1,y1,z1,oy]=t.hd,ny=oy*hv;add(sp,H,[0,ny,zf(0,ny)+z1*(sp==='cone'?.42:.12)],[x1*(a.hdg||1),y1*(a.hdg||1),z1],mixh(col,'#d0503a',a.um==='t'?.3:.2),sp==='cone'?{r:[90,0,0]}:undefined)}
+ const uy=m.by*hv,uz=zf(0,uy)+zz2,Q=chain(H,TR(0,uy,uz+(t.hd?.01:0)),RX(pc(uy)*D)),mb=m.b*.24;
+ if(ac.misai&&!t.satu||ac.misai)for(const s of[-1,1])add(sq?'box':'sphere',Q,[s*mb*.36,mb*.42,.04],[mb*.86,mb*.34,.09],ac.misai,{r:[0,0,-s*14]});
+ if(ac.janggut){const jy=-hv*.72;add(sq?'box':'sphere',H,[0,jy,hd2*.5],[w*.7,hh*.5,d*.62],ac.janggut);if(ac.misai==null)ac.misai=undefined}
+ if(ac.paruh)add('cone',Q,[0,mb*.4,.1],[mb*.7,.3,mb*.4],ac.paruh,{r:[90,0,0]});
+ if(mouth>.15){const mo=(mouth-.1)*.62*m.b;add(sq?'box':'sphere',Q,[0,-mo*.2,ac.janggut?.08:.005],[mb*(1+mouth*.5),mo,.06],'#6e1a26');if(mouth>.2)add('box',Q,[0,mo*.1,(ac.janggut?.08:0)+.03],[mb*.62,mo*.2,.03],W);if(!sq)add('sphere',Q,[0,-mo*.42,(ac.janggut?.08:0)+.022],[mb*.6,mo*.4,.035],'#f0707f')}
+ else if(sq)add('box',Q,[0,0,.005],[mb*1.05,.045,.03],mixh(col,'#3a1010',.6));else add('senyum',Q,[0,0,ac.janggut?.09:.012],[mb*1.15,mouth<0?-.07:.07*Math.max(1,m.b*.8),.036],a.perempuan?'#c23a55':'#7a2f2a');
+ if(m.jahit)for(const s of[-1,1])add('box',Q,[s*mb*.62,.02,.01],[.02,.09,.03],'#7a2f2a');
+ if(ac.fon){add('torus',H,[0,hv*.12,-.02],[w*1.16,hh*1.12,.6],ac.fon);for(const s of[-1,1])add('sphere',H,[s*hw*1.08,0,0],[.2,hh*.36,d*.36],ac.fon,{h:.5})}
+ if(ac.bunga){add('sphere',H,[hw*.62,hv*.72,hd2*.5],[.13,.13,.1],'#ffd23f');for(let n=0;n<5;n++)add('sphere',H,[hw*.62+Math.cos(n*1.257)*.12,hv*.72+Math.sin(n*1.257)*.12,hd2*.48],[.14,.14,.08],ac.bunga)}
+ if(ac.jeruk)for(const s of[-1,1])for(const y of[0,.07])add('sphere',H,[s*(ex+.1+y),my-.2*E-y*.4,zf(ex+.12,my-.2*E)+.02],[.035,.035,.02],mixh(col,'#7a3a20',.5));
+ if(ac.anting)for(const s of[-1,1])add('sphere',H,[s*hw*1.05,-hv*.3,.04],[.1,.1,.1],ac.anting,{h:.8});
+}};
+return{T,R,pasang}})();
+/* Pelakon sendiri untuk setiap gaya baharu. Baris: nama | jantina umur | kulit | rambut,warna | baju | seluar | tambahan | huraian */
+(()=>{const S=['#f6cfa6','#e6ae7c','#c98a5a','#94603c','#fbe0c6'],A=window.WATAKGX={},W=window.WATAK;
+const H={h:'#22181c',c:'#5a3422',p:'#8a4a26',m:'#b8452e',k:'#e0a53a',u:'#d8d6d6',b:'#3f6fd0',j:'#ff7ab0',g:'#3f9a6a',v:'#7a4fd0'},
+aks=t=>{const o={};for(const x of t.split(' ').filter(Boolean)){const[a,b]=x.split('=');o[a]=b||1}return o};
+const F=(gaya,kum,ac,rupa,teks,lebih={})=>{A[gaya]=teks.trim().split('\n').map((l,i)=>{const[n,j,k,r,bj,sl,ak,d,mt,ex]=l.split('|').map(x=>x.trim()),[rb,rc]=r.split(','),id='w'+gaya+(i+1),ek=ex?JSON.parse(ex):{};
+ W[id]={n,g:kum,gx:gaya,d:rupa+': '+d,a:{kind:'person',acu:ac,hipp:ACUAN.T[ac].hip,color:S[k]||k,rb,hairColor:H[rc]||rc||({daun:'#5fae4a',caping:'#e0bb70',kopiah:'#ffffff',songkok:'#1d1d26',keras:'#ffc61a',panda:'#26222a'})[rb]||H.h,shirt:bj,pants:sl,aks:aks(ak),...(j[0]==='p'?{perempuan:1}:{}),...(j[1]?{um:j[1]}:{}),...(mt?{mata:mt}:{}),sz:(ACUAN.T[ac].sz||1)*(j[1]==='b'?.84:j[1]==='t'?.95:1),...lebih,...ek}};return id})};
+F('podcast','Podcast Blok','puppet','felt hand puppet with ping pong ball eyes and a wide mouth',`
+Hos Benang|l|#5fb8a8|pacak,#ff8a3d|#ffd35f|#3a4a7a|fon=#d9363e|podcast host with orange spiky yarn hair
+Cik Felt|p|#f29ab4|bob,#7a4fd0|#3f8ad0|#2a3a5a|cermin=#ffd23f|curious interviewer with a purple bob and yellow glasses
+Pak Bulu|lt|#8fae5a|botak|#8a4a3a|#4a3a2a|misai=#f2efe6 tie=#d9363e|grumpy green uncle with a huge white moustache
+Neng Suara|p|#e8a05a|tudung,#36b5a2|#f7e0b0|#7a5a8a|bunga=#ff7ab0|singer in a teal tudung
+Abang Gebu|l|#6f8ad8|afro,#2a2a5a|#ff6a4d|#22305a|fon=#ffd23f|blue DJ with a giant afro
+Opah Kapas|pt|#d8b48a|sanggul,u|#b05a8a|#5a3a5a|cermin=#3a3a4a skaf=#ffd98a|storytelling grandmother with a silver bun
+Adik Jahit|lb|#f0c04a|jambul,m|#4fb06a|#2f5f8a|dungari|cheeky yellow boy in dungarees
+Kak Kain|p|#b98ad8|dua,j|#ffe08a|#d9508a|riben=#ff5a7a|purple girl with pink pigtails
+Doktor Stoking|l|#c4c9d4|topi,#d9433a|#f4f6fa|#5a6a8a|kot=#ffffff tie=#36b5a2|grey sock doctor in a white coat
+Mek Manik|p|#e87a5a|ekor,h|#4a3f8a|#2a2540|anting=#ffd23f skaf=#5fd0c0|red news reader with a long ponytail`);
+F('podduo','Podcast Berdua','telur','smooth clay figure with a tall egg head, tiny dot eyes and a long nose',`
+Encik Lonjong|l|0|sikat,c|#3f5a7a|#22303f|fon=#22222a kot=#5a7a9a|calm host in a blue blazer
+Puan Sari|p|1|sanggul,h|#d9604a|#4a2a3a|cermin=#7a2a2a anting=#ffd23f|elegant host with round red glasses
+Tuan Kopi|l|2|botak|#7a5234|#3a2a22|janggut=#3a2218|bald bearded coffee shop owner
+Cik Teh|p|4|bob,m|#8fc0a0|#3f5a4a|fon=#ffffff|redhead tea lover with headphones
+Pakar Kewangan|l|0|pendek,h|#f2f4f8|#2a3040|tie=#2f8a5a cermin=#1c1c22|finance expert with a green tie
+Ustazah Hana|p|1|tudung,#c98aa8|#8a5a7a|#5a3a55||gentle religious teacher in a pink tudung
+Pak Misai|lt|2|songkok|#d8c49a|#5a4a34|misai=#e8e6e2 butang=#8a5a2a|old village head with a white moustache
+Rapper Jay|l|3|beanie,#ffb52f|#26262e|#4a4a58|hitam lencana=#ffd23f|rapper with dark glasses and a yellow beanie
+Penulis Mia|p|0|panjang,p|#f0d9b0|#8a6a4a|skaf=#d9604a|novelist with long brown hair and a scarf
+Jurulatih Din|l|2|kopiah,#ffffff|#2f9ad0|#ffffff|lencana=#ffd23f|sports coach in a blue shirt`);
+F('kota','Kota Mainan','pasak','painted wooden peg doll with a round ball head',`
+Pak Posmen|l|0|topi,#2f5fb0|#2f5fb0|#1f3f7a|beg=#a8703f|postman peg doll with a letter bag
+Cik Bomba|p|1|keras,#e8402a|#e8a02a|#3a3a44|lencana=#ffffff|firefighter peg doll with a red helmet
+Tukang Roti|l|4|chef|#ffffff|#c98a5a|apron=#ffd9a0 misai=#5a3422|baker peg doll with a tall white hat
+Cikgu Pasak|p|0|tudung,#5fa8e0|#ffc6d6|#5fa8e0|cermin=#3a3a4a|teacher peg doll in a blue tudung
+Pemandu Bas|l|3|sikat,h|#36b56a|#2a4a3a|tie=#ffd23f|bus driver peg doll in green
+Doktor Kayu|p|1|bob,h|#f6fafc|#6ad0c0|lencana=#ff5a5f|doctor peg doll in white
+Pekebun Mat|lt|2|caping,#e0bb70|#7ab04a|#6a4a2a|janggut=#eeeae2|old gardener peg doll with a cone hat
+Adik Belon|pb|0|dua,m|#ffd23f|#ff7a5a|riben=#ff5a8a|little girl peg doll with red pigtails
+Pilot Ali|l|2|topi,#22304a|#e8edf4|#22304a|tie=#22304a|pilot peg doll with a navy cap
+Budak Skuter|lb|0|jambul,k|#ff8a3d|#3f6fd0|beg=#3fae6a|blond scooter boy peg doll`);
+F('kotaria','Kota Sibuk','kacang','one piece bean shaped person, head and body in one smooth bean',`
+Bob Kacang|l|0|topi,#ffd23f|#ff6a4d|#3a4a6a||cheerful bean man with a yellow cap
+Kak Buncis|p|1|ekor,h|#58c070|#2f5a3a|riben=#ffffff|sporty bean woman with a ponytail
+Uncle Gajus|lt|2|songkok|#f0e4c8|#8a5a34|misai=#ece8e0|old bean uncle with a songkok
+Mak Peria|p|1|tudung,#d9433a|#ffb84a|#8a2a2a|apron=#ffffff|bean street hawker in a red tudung
+Adik Pis|lb|4|daun|#7ad06a|#3f8a4a||tiny pea boy with a leaf on his head
+Abang Rider|l|2|keras,#2fb07a|#2fb07a|#22222a|beg=#2fb07a|bean food rider with a green helmet
+Cik Lobak|p|4|panjang,#ff8a3d|#6a8af0|#3a4a9a|cermin=#22222a|bean office lady with orange hair
+Pak Polis Bean|l|1|topi,#24406a|#3f6fb0|#24406a|lencana=#ffd23f|bean policeman
+Si Badam|l|3|afro,#2a1a16|#d05ad0|#4a2a5a|skaf=#ffd23f|dancing bean man with a big afro
+Nenek Kundur|pt|0|sanggul,u|#8ac0d0|#4a6a7a|cermin=#8a4a6a|bean grandmother with a silver bun`);
+F('harian','Cerita Harian','jangkung','slim lanky animated film character with very long legs and a small head',`
+Rizwan|l|1|sikat,c|#e8edf2|#3a4a6a|beg=#8a5a34|lanky office worker with a brown bag
+Suhana|p|0|panjang,h|#e07a5f|#f2e6d4||tall woman with long black hair and a coral blouse
+Cikgu Azman|l|2|pendek,h|#7fa8c9|#4a4034|tie=#8a2a3a cermin=#2a2a30|thin teacher with glasses and a tie
+Kak Balqis|p|1|tudung,#e8c46a|#5a7a5a|#3a4a3a|gaun|graceful woman in a mustard tudung and long dress
+Encik Lim|lt|4|botak|#b0b8a0|#6a5a44|misai=#d8d4cc|thin old neighbour with a grey moustache
+Priya|p|3|ekor,h|#c94f8a|#ffffff|anting=#ffd23f|tall jogger with a ponytail
+Haikal|l|2|keriting,h|#ffc84a|#3f6a8a|fon=#ffffff|curly haired student with headphones
+Adik Lin|pb|4|bob,h|#8fd0e8|#e8f0f4|beg=#ff7a8a|skinny schoolgirl with a pink backpack
+Pak Jemi|lt|2|kopiah,#ffffff|#e8dcc0|#7a3f4a|sampin=#7a3f4a janggut=#f0ece4|slim grandfather in a checked sarong
+Adik Fakri|lb|1|pacak,h|#6ac07a|#4a5a8a||skinny playful boy with spiky hair`);
+F('peta','Peta Bergerak','pin','map pin shaped traveller with a big round head on a pointed body',`
+Pin Merah|l|#ff6a5a|topi,#c93a30|#e8402f|#8a2a22|beg=#ffd23f|red pin tour guide
+Pin Biru|p|#7ac4ff|tudung,#2f6fd0|#2f7fe0|#1f4a8a|cermin=#ffffff|blue pin navigator in a tudung
+Pin Hijau|l|#8fdc7a|daun|#3fae5a|#2a6a3a|beg=#a8703f|green pin forest ranger
+Pin Kuning|p|#ffdf6a|dua,#d97a2a|#ffb52f|#b06a1a|riben=#ff5a7a|yellow pin girl with pigtails
+Pin Ungu|l|#c4a0f0|sihir,#5a3a9a|#7a4fd0|#4a2f8a|janggut=#f0ecfa|purple pin wizard explorer
+Pin Jingga|l|#ffb070|caping|#ff8a2f|#a8501a|misai=#6a3a1a|orange pin farmer
+Pin Putih|p|#f7f3ec|sanggul,u|#d0dae4|#8a96a8|cermin=#5a6a8a|white pin grandmother
+Pin Hitam|l|#6a6a80|beanie,#ffd23f|#2f2f3e|#1a1a24|hitam|black pin secret agent
+Pin Kelabu|l|#c0ccd4|keras,#ffc61a|#7a8a98|#4a5662|lencana=#ff6a4d|grey pin engineer
+Pin Merah Jambu|pb|#ffa8c8|mahkota,#e0508a|#ff6fa8|#b03a70||pink pin princess`);
+F('voxel','Blok Hangat','voksel','chunky cube block person made of simple square blocks',`
+Petani Kubus|l|2|topi,#d9b060|#6aa04a|#5a4a34|dungari|cube farmer in dungarees
+Ibu Kubus|p|0|sanggul,c|#e8806a|#7a4a5a|apron=#fff0d0|cube mother with a cream apron
+Atuk Kubus|lt|1|kopiah,#ffffff|#c9b890|#6a4a3a|janggut=#f4f0e8|cube grandfather with a square white beard
+Budak Kubus|lb|0|jambul,p|#ffb52f|#3f6fb0||cube boy with brown hair
+Gadis Kubus|pb|1|dua,h|#ff8fa8|#a84a6a|riben=#ffffff|cube girl with pigtails
+Nelayan Kubus|l|2|beanie,#3f7a9a|#e0e8ec|#2f4a5a|misai=#2a1c18|cube fisherman with a woolly hat
+Cik Tudung Kubus|p|0|tudung,#7ab0a0|#e8d0a0|#5a8a7a|gaun|cube woman in a green tudung
+Pembina Kubus|l|1|keras,#ff9a2f|#ffcf4a|#4a5a6a|lencana=#e8402a|cube builder with an orange helmet
+Peniaga Kubus|l|3|songkok|#b0503a|#3a2a24|apron=#e8c070|cube market trader
+Kakak Kubus|p|4|panjang,m|#5a8ad0|#f0f0f0|skaf=#ffd98a|cube big sister with long red hair`);
+F('kotakbesar','Kepala Kotak','tv','character with a giant rounded box head like a television and a tiny body',`
+Kotak Zul|l|0|jambul,h|#36b5a2|#2a4a5a|tie=#ffd23f|big box headed salesman
+Kotak Ina|p|4|bob,#6a3aa0|#ff8fb8|#8a3a6a|anting=#ffd23f|big box headed girl with a purple bob
+Kotak Man|l|2|pendek,h|#ff7a3d|#4a3a34|misai=#22181c|big box headed uncle with a black moustache
+Kotak Nek|pt|1|sanggul,u|#8a6ac0|#4a3a6a|cermin=#d9363e|big box headed grandmother with red glasses
+Kotak Pit|lb|0|pacak,k|#4fa0f0|#2a4a8a||small box headed boy with blond spikes
+Kotak Siti|p|1|tudung,#ff9a6a|#f7e6c8|#b0603a||big box headed woman in a peach tudung
+Kotak Bos|l|4|sikat,#4a4a54|#2a2f3a|#1a1d26|tie=#d9363e cermin=#22222a|big box headed boss in a dark suit
+Kotak Rock|l|3|mangkuk,#e0304a|#22222a|#3a3a48|fon=#e0304a|big box headed drummer with red hair
+Kotak Chef|p|2|chef|#ffffff|#4a4a58|skaf=#3fae6a|big box headed cook
+Kotak Tok|lt|2|kopiah,#ffffff|#5a9a6a|#3a5a44|janggut=#f2eee6|big box headed grandfather`);
+F('lirik','Muzik Berlirik','syiling','flat round coin shaped head, huge sparkling eyes, and a cone body like a stage costume',`
+Vokalis Nada|p|0|panjang,j|#7a4fe0|#4a2a9a|bunga=#ffd23f|pop singer with long pink hair|| {"eye":"#d04fb0"}
+Gitaris Riff|l|1|pacak,b|#26263a|#16161f|skaf=#ff4f6a|guitarist with blue spikes|| {"eye":"#2f8fe0"}
+Drummer Tum|l|2|afro,#ff8a2f|#ffd23f|#8a5a1a|fon=#22222a|drummer with an orange afro|| {"eye":"#c06a1a"}
+Pemuzik Biola|p|4|sanggul,k|#e8f0ff|#8aa0d0|riben=#5a7ad0|violinist with a golden bun|| {"eye":"#4f9ad0"}
+DJ Malam|l|3|beanie,#2fe0b0|#3a2f6a|#22204a|hitam fon=#2fe0b0|night DJ with neon green headphones
+Rapper Kecil|lb|1|topi,#ff4f6a|#ff8a9a|#5a2a3a|lencana=#ffd23f|little rapper with a red cap|| {"eye":"#8a4a2a"}
+Penyanyi Nasyid|p|1|tudung,#7fd8c8|#3f9a8a|#2a6a60|bunga=#ffffff|nasheed singer in a mint tudung|| {"eye":"#2f8a6a"}
+Pemain Piano|l|0|sikat,#e8e8f4|#1c1c28|#101018|tie=#ffffff|pianist with silver hair and a black suit|| {"eye":"#7a7a9a"}
+Penari Bintang|p|2|dua,v|#ff6fc0|#b03a8a|anting=#ffd23f|dancer with violet twin tails|| {"eye":"#8a4fd0"}
+Tok Gambus|lt|2|songkok|#c89a5a|#7a5a34|janggut=#f0ece4|old gambus player`);
+F('layar','Skrin Aplikasi','emoji','glossy ball headed emoji person with a very small body',`
+Emo Ceria|l|#ffd23f|botak|#ff6a4d|#8a3a2a|riben=#3f6fd0|yellow ball head, always cheerful
+Emo Cinta|p|#ff9ab8|tudung,#ff4f7a|#ffd0dc|#c03a5a||pink ball head in a red tudung, loves everybody
+Emo Marah|l|#ff6a4a|pacak,#8a1a1a|#3a3a4a|#22222e||red ball head with a hot temper
+Emo Sejuk|l|#6ac8ff|beanie,#ffffff|#2f6fd0|#1f4a8a|skaf=#ffffff|blue ball head who is always cold
+Emo Viral|p|#c48aff|ekor,#ff6fd0|#22222e|#4a4a5a|fon=#ff6fd0|purple ball head influencer
+Emo Bijak|l|#ffb86a|sikat,#6a3a1a|#4a8a6a|#2a4a3a|cermin=#22222a tie=#ffd23f|orange ball head who knows everything
+Emo Loya|l|#9ad85a|botak|#7a5a9a|#4a3a5a||green ball head who feels queasy
+Emo Kaya|l|#ffe48a|mahkota,#c98a1a|#8a2a5a|#5a1a3a|hitam|gold ball head with a crown and dark glasses
+Emo Nangis|pb|#a8dcff|dua,#3f7ad0|#ffffff|#6a9ad0||pale blue little crybaby
+Emo Opah|pt|#f2d8b8|sanggul,u|#6a8a5a|#3a4a34|cermin=#8a5a2a|cream ball head grandmother who loves sending messages`);
+F('figurbulat','Figur Bulat Hangat','labu','round wobbly gourd shaped doll, like a hand painted nesting doll',`
+Ayah Labu|l|1|songkok|#a8503a|#5a2a22|misai=#2a1a16|round father doll with a songkok|| {"pl":"#f0c070"}
+Ibu Labu|p|0|tudung,#e8a04a|#8a3f4a|#5a2a34|bunga=#ffffff|round mother doll in an orange tudung|| {"pl":"#f7dca8"}
+Tok Labu|lt|2|serban,#f7f3ea|#6a7a4a|#3f4a2e|janggut=#f4f0e8|round grandfather doll with a white turban|| {"pl":"#dcd8a0"}
+Nenek Labu|pt|1|sanggul,u|#b0705a|#6a4034|cermin=#6a3a2a|round grandmother doll|| {"pl":"#ffd9b8"}
+Along Labu|l|0|sikat,c|#3f7a7a|#264a4a||eldest brother doll in teal|| {"pl":"#bfe0c8"}
+Angah Labu|p|0|bob,m|#d9863a|#8a4a1a|riben=#8a2f2a|middle sister doll with a red bob|| {"pl":"#ffe6b0"}
+Achik Labu|lb|1|mangkuk,h|#d0a040|#7a5a1a||small boy doll with a bowl haircut|| {"pl":"#fff0c0"}
+Adik Labu|pb|4|dua,p|#d87a8a|#8a3f4e|riben=#ffffff|tiny girl doll with pigtails|| {"pl":"#ffe0e4","sfat":0.95}
+Pak Cik Labu|l|3|botak|#7a5a8a|#4a3458|janggut=#1f1512|bald bearded uncle doll|| {"pl":"#d8c0e4"}
+Jiran Labu|p|2|panjang,h|#5a7ab0|#34486a|bunga=#ff8a5a|neighbour doll with long hair|| {"pl":"#cfe0f4"}`);
+F('bloksinema','Blok Sinematik','gagah','tall broad shouldered block hero with a square jaw, like an action film lead',`
+Ejen Karan|l|2|sikat,h|#2f3440|#1f232c|kot=#3f4656 tie=#8a2030|secret agent in a dark suit
+Komander Sofia|p|1|panjang,m|#4a5a3f|#2f3a2a|lencana=#ffd23f|army commander with a red ponytail
+Detektif Halim|l|1|topi,#6a5238|#b8996a|#4a3a2a|kot=#a8855a misai=#2a1c16|detective in a long tan coat
+Pilot Zahra|p|0|tudung,#33506e|#5f86a8|#2f4356|lencana=#ffffff|pilot in a navy tudung
+Kapten Ombak|l|4|beanie,#22304a|#e4e8ec|#22304a|janggut=#8a6a4a|bearded sea captain
+Doktor Arman|l|0|pendek,c|#7ac0c8|#4a6a72|kot=#ffffff cermin=#22222a|surgeon in a white coat
+Penunggang Hitam|l|2|helmet,#26262e|#34343e|#1c1c24|jubah=#8a1f2a|mystery biker with a black helmet
+Wartawan Lina|p|1|bob,h|#e0c060|#3a3a44|skaf=#c04a3a|news reporter with a red scarf
+Inspektor Raju|l|3|topi,#1f3050|#4a74a8|#1f3050|lencana=#ffd23f misai=#1a1210|police inspector with a moustache
+Jurutera Mei|p|4|keras,#ffb52f|#e88a3a|#3a4450|dungari cermin=#3a3a44|site engineer with a yellow helmet`);
+F('figursenja','Figur Senja','lonjong','stop motion puppet with a very long face, a pointed nose, sleepy eyes and thin legs',`
+Tuan Senja|l|4|sihir,#4a3a5a|#6a5a7a|#33293f|skaf=#e0a05a|lamp lighter with a tall pointed hat
+Cik Rembulan|p|4|panjang,#3a3a6a|#7a8ac8|#3a3f6a|gaun bunga=#ffe8a0|dreamy night singer with long blue hair
+Tukang Jam|lt|0|botak|#8a6a4a|#4a3828|cermin=#c9a04a misai=#e4e0d8|old clock maker with gold glasses
+Puan Payung|p|0|sanggul,c|#a85a6a|#5a2f3a|gaun skaf=#f0d0a0|lady with a brown bun and burgundy dress
+Pelukis Jalanan|l|1|beanie,#c0503a|#e0d6c4|#5a5a6a|apron=#8ab0b8|street painter in a red beret
+Pemain Biola Tua|lt|2|songkok|#4a4a5a|#2a2a34|janggut=#e8e4dc|old violin player
+Penjual Bunga|p|1|tudung,#9a7ab0|#d8b8a0|#7a5a6a|apron=#f4ead8 bunga=#ff8a8a|flower seller in a lilac tudung
+Budak Layang|lb|0|jambul,p|#e0a83a|#5a6a8a|skaf=#d9604a|thin boy who flies kites
+Penyair Hujan|l|3|panjang,h|#3f5a5a|#263838|kot=#58787a|poet with long black hair
+Gadis Lilin|pb|4|dua,m|#f0dcb0|#a8804a|riben=#d9604a|match seller girl with red pigtails`);
+F('duniablok','Dunia Blok Gua','pahlawan','square block adventurer with armour, gauntlets and a big belt buckle',`
+Kesatria Besi|l|1|helmet,#aab4c0|#5a7ab0|#33425a|jubah=#c0303a|knight in a steel helmet
+Pahlawan Tanduk|l|2|tanduk,#7a8490|#8a5a3a|#4a3424|janggut=#c06a2a|warrior with a horned helmet
+Ahli Sihir Batu|lt|4|sihir,#5a3aa0|#6a4ab8|#3a2a6a|janggut=#f0f0f8|cave wizard with a purple hat
+Pemanah Rimba|p|0|ekor,p|#4a8a4a|#5a4430|beg=#8a5a34|forest archer with a ponytail
+Pelombong|l|3|keras,#ffb52f|#a86a3a|#3a4a6a|beg=#6a5a4a|miner with a lamp helmet
+Puteri Gua|p|1|mahkota,m|#d04a7a|#7a2a4a|jubah=#ffd98a|cave princess with a crown
+Tukang Besi|l|2|botak|#5a5a64|#33333c|janggut=#22181c apron=#8a5030|strong blacksmith
+Penjaga Kristal|p|#9ad8e8|bob,#3fd0e8|#2f7a9a|#1f4a5a|lencana=#9ff0ff|crystal guardian with blue skin
+Budak Obor|lb|0|pacak,m|#e8a03a|#5a4a3a||torch bearer boy with red spikes
+Goblin Baik|l|#8ac05a|beanie,#8a3a2a|#6a5238|#3f3224|beg=#c9a04a|friendly green goblin trader`);
+F('chibitoon','Chibi Aura','anime','anime chibi hero with a big head, spiky hair and very large colourful eyes',`
+Raiden Kecil|l|0|tarung,#e8dcff|#3a3f8a|#ffffff|jubah=#ffd23f|lightning fighter with pale violet spikes|| {"eye":"#d0a01f"}
+Akari Api|p|4|dua,#ff5a3d|#ffffff|#d9363e|riben=#ffb52f|fire girl with red twin tails|| {"eye":"#ff7a2f"}
+Ryuu Bayang|l|4|pacak,#3a2f5a|#22222e|#3a3a4a|skaf=#8a4fd0|shadow ninja with a purple scarf|| {"eye":"#a04fe0"}
+Hana Angin|p|0|panjang,#6ad8b0|#e8fff4|#3f9a7a|bunga=#ffffff|wind healer with long mint hair|| {"eye":"#2fb080"}
+Taufan Biru|l|2|pacak,#3f8af0|#f4f8ff|#22408a|jubah=#22408a|storm swordsman with blue hair|| {"eye":"#4fd0ff"}
+Laila Cahaya|p|1|tudung,#fff0c0|#f0b84a|#ffffff|lencana=#ffffff|light warrior in a cream tudung|| {"eye":"#d09a1f"}
+Budak Naga|lb|1|tanduk,#d9433a|#3fae6a|#22603a||dragon boy with a horned hood|| {"eye":"#e0402f"}
+Miko Bintang|pb|4|sanggul,#f08ad0|#8a6af0|#ffffff|riben=#ffd23f|star mage with a pink bun|| {"eye":"#d04fc0"}
+Guru Awan|lt|0|serban,#ffffff|#ff9a3d|#7a4a2a|janggut=#ffffff misai=#ffffff|old cloud master with a white beard|| {"eye":"#6a6a7a"}
+Jin Perak|l|0|mangkuk,#dfe4f0|#4a5a7a|#2a3448|skaf=#ff4f6a|silver haired rival|| {"eye":"#e03a4f"}`);
+F('vinyl','Bandar Vinyl','hud','designer vinyl toy with a wide head inside an animal ear hood and crossed eyes',`
+Vinyl Arnab|p|4|arnab,#ff9ac0|#ff9ac0|#d05a8a||pink rabbit hood toy|| {"pl":"#ffe4ee"}
+Vinyl Kucing|l|0|kucing,#ff9a3d|#ff9a3d|#b0581a||orange cat hood toy|| {"pl":"#ffe8c8"}
+Vinyl Beruang|l|2|beruang,#8a5a3a|#8a5a3a|#4a3020|riben=#d9363e|brown bear hood toy|| {"pl":"#e8c8a0"}
+Vinyl Katak|l|1|katak,#5fc05a|#5fc05a|#2f7a3a||green frog hood toy|pingpong| {"pl":"#e0f4b8"}
+Vinyl Naga|p|0|naga,#3fb0b8|#3fb0b8|#1f6a72||teal dragon hood toy|| {"pl":"#ffd98a"}
+Vinyl Panda|l|4|panda|#f6f6f8|#26222a||panda hood toy|| {"pl":"#26222a"}
+Vinyl Rusa|p|1|rusa,#c98a4a|#c98a4a|#7a4a24|skaf=#3f8a5a|deer hood toy with antlers|titik| {"pl":"#fff0d8"}
+Vinyl Ayam|lb|0|unggas|#ffd23f|#ff8a2f|paruh=#ff8a2f|yellow chicken hood toy|titik| {"pl":"#fff4c0"}
+Vinyl Emas|l|#e8b84a|kucing,#ffd98a|#22222a|#101016|lencana=#ffd23f|black and gold limited edition toy|| {"pl":"#ffd23f","eye":"#5a3a10"}
+Vinyl Hantu|p|#dfe8f4|arnab,#8a7ad0|#8a7ad0|#4a3f8a||lilac ghost rabbit toy|| {"pl":"#e8e4ff","eye":"#4a3f8a"}`);
+F('chibihangat','Chibi Hangat','mochi','soft round mochi person, head and body in one squishy ball with smiling closed eyes',`
+Mochi Atuk|lt|1|kopiah,#ffffff|#a8b87a|#5a6a3f|janggut=#fbf8f0|round grandpa mochi with a white beard
+Mochi Nenek|pt|0|sanggul,u|#d89ab0|#8a4a62|cermin=#8a5a3a|round grandma mochi with glasses
+Mochi Ayah|l|2|pendek,h|#6a9ac0|#34506a|misai=#2a1c16|round father mochi with a moustache
+Mochi Ibu|p|1|tudung,#ffc6a0|#ff9a7a|#a85a44||round mother mochi in a peach tudung
+Mochi Abang|l|0|jambul,p|#ffd06a|#a8803a||round brother mochi with brown hair
+Mochi Kakak|p|4|bob,c|#a8d8c0|#5a8a74|bunga=#ff8a9a|round sister mochi with a flower
+Mochi Adik|lb|4|daun|#c8e8a0|#7aa05a||tiny baby mochi with a sprout
+Mochi Comel|pb|0|dua,m|#ffb8d0|#b0607e|riben=#ff5a8a|tiny mochi girl with red pigtails
+Mochi Chef|l|1|chef|#ffffff|#8a8a98|skaf=#ff7a5a|round cook mochi
+Mochi Beruang|l|3|beruang,#7a4a34|#e8c8a0|#6a4a34||round mochi in a bear hat`);
+F('rumahan','Figur Rumah','kain','hand sewn rag doll with button eyes, yarn hair and stitched mouth',`
+Ayah Perca|l|1|sikat,c|#5a7aa0|#3f4a5a|misai=#5a3422|rag doll father with a brown moustache|| {"pl":"#e8e0d0","eye":"#3a2a22"}
+Ibu Perca|p|0|tudung,#d98a7a|#f0d8b8|#8a5a5a|gaun|rag doll mother in a rose tudung|| {"pl":"#d98a7a","eye":"#5a3a4a"}
+Along Perca|l|2|keriting,h|#8a9a5a|#5a4a3a||rag doll teen with curly wool hair|| {"pl":"#f0e8c0","eye":"#2a2a30"}
+Kakak Perca|p|1|panjang,m|#7ab8b0|#4a6a70|riben=#ffffff|rag doll big sister with long red yarn hair|| {"pl":"#ffffff","eye":"#2f5a5a"}
+Adik Perca|pb|4|dua,k|#ff9a8a|#b05a5a|gaun|rag doll little girl with yellow pigtails|| {"pl":"#ffe8d0","eye":"#8a3a3a"}
+Abang Kecil Perca|lb|0|mangkuk,p|#ffc65a|#4a6aa0|dungari|rag doll boy in dungarees|| {"pl":"#fff4d0","eye":"#2a3a5a"}
+Tok Perca|lt|2|songkok|#c8b8a0|#7a5a6a|sampin=#7a3f52 janggut=#f2eee4|rag doll grandfather|| {"pl":"#a89880","eye":"#3a3030"}
+Opah Perca|pt|1|sanggul,u|#a87aa0|#5a3f5a|apron=#fff0dc cermin=#6a4a3a|rag doll grandmother with an apron|| {"pl":"#e8d0e4","eye":"#4a3a4a"}
+Pak Su Perca|l|3|beanie,#d9604a|#4a5a6a|#2a3440|skaf=#ffd98a|rag doll uncle in a woolly hat|| {"pl":"#a8b8c8","eye":"#22222a"}
+Mak Su Perca|p|0|ekor,h|#d8b04a|#6a4a34|apron=#a8d0c0|rag doll aunt with a ponytail|| {"pl":"#fff0c0","eye":"#4a3422"}`);
+/* mainan atas meja dan barang bercakap: bentuk badan penuh sendiri */
+const B=(gaya,kum,rupa,L)=>{A[gaya]=L.map(([n,d,obj,fy,fz,fs,ax,arm,leg,o={}],i)=>{const id='w'+gaya+(i+1);W[id]={n,g:kum,gx:gaya,d:rupa+': '+d,a:{kind:'person',obj,fy,fz,fs,ax,arm,leg,...o}};return id})};
+const w='#ffffff',c2=['cyl','box','sphere','cone','capsule','torus','dome'];
+B('meja','Meja Mainan','toy standing on a table',[
+['Robot Kunci','wind up tin robot with a key on its back',[['box',[0,.88,0],[.92,.8,.66],'#4fa8d8',{h:.5}],['box',[0,1.62,0],[1.06,.72,.78],'#7ac4e8',{h:.5}],['box',[0,.95,.34],[.56,.36,.05],'#22405a'],...[-.16,0,.16].map((x,i)=>['sphere',[x,.95,.38],[.11,.11,.07],['#ff5a5f','#ffd23f','#5ce08a'][i],{g:.5}]),['cyl',[0,2.12,0],[.06,.34,.06],'#8a96a4'],['sphere',[0,2.32,0],[.18,.18,.18],'#ff5a4d',{g:.6}],['cyl',[0,1,-.46],[.09,.3,.09],'#ffd23f',{r:[90,0,0]}],['box',[0,1,-.62],[.5,.24,.08],'#ffd23f',{h:.6}]],1.62,.45,.86,.52,'#4fa8d8','#3a4a5a'],
+['Askar Kayu','wooden toy soldier with a tall black hat',[['cyl',[0,.92,0],[.72,.86,.62],'#d9363e'],['cyl',[0,.56,0],[.74,.16,.64],w],['sphere',[0,1.5,0],[.78,.76,.74],'#f3c79b'],['cyl',[0,2.04,0],[.82,.66,.8],'#1f1f28'],['cyl',[0,1.76,0],[.86,.08,.84],'#ffd23f'],['box',[0,1.02,.31],[.5,.08,.05],'#ffd23f'],['box',[0,.86,.31],[.5,.08,.05],'#ffd23f'],...[-.42,.42].map(x=>['cyl',[x,1.28,0],[.28,.1,.28],'#ffd23f'])],1.48,.33,.66,.44,'#d9363e','#22304a'],
+['Teddy Bulu','soft honey teddy bear with a red bow',[['sphere',[0,.86,0],[1.02,.98,.88],'#c98a4a'],['sphere',[0,.84,.2],[.66,.7,.56],'#f0cf9a'],['sphere',[0,1.6,0],[1.06,.94,.92],'#c98a4a'],...[-.42,.42].flatMap(x=>[['sphere',[x,2.0,0],[.38,.38,.24],'#c98a4a'],['sphere',[x,2.0,.08],[.22,.22,.16],'#f0cf9a']]),['sphere',[0,1.44,.36],[.44,.32,.3],'#f7dfb4'],['sphere',[0,1.54,.52],[.14,.1,.1],'#2a1a16'],...[-.17,.17].map(x=>['sphere',[x,1.2,.38],[.28,.2,.12],'#d9363e'])],1.64,.4,.72,.46,'#c98a4a','#b0743a'],
+['Itik Getah','yellow rubber duck',[['sphere',[0,.86,-.06],[1.24,.94,1.3],'#ffd83d',{h:.5}],['cone',[0,1.06,-.72],[.4,.6,.36],'#ffd83d',{r:[-60,0,0]}],['sphere',[0,1.62,.06],[.98,.94,.92],'#ffd83d',{h:.5}],['sphere',[0,1.42,.56],[.5,.16,.42],'#ff8a2f',{h:.5}],['cone',[0,2.14,.02],[.2,.36,.2],'#ffc61a',{r:[-20,0,0]}]],1.78,.5,.74,.56,'#ffc61a','#ff8a2f'],
+['Kotak Kejutan','jack in the box clown on a spring',[['box',[0,.62,0],[1.1,.8,1.0],'#7a4fd0'],['box',[0,.62,.51],[.66,.5,.03],'#ffd23f'],['box',[0,1.08,-.5],[1.1,.06,.9],'#ff5a7a',{r:[-70,0,0]}],...[0,1,2,3].map(i=>['torus',[0,1.06+i*.1,0],[.5,.5,.5],'#c4ccd8',{r:[90,0,0]}]),['sphere',[0,1.78,0],[.86,.82,.8],'#fff0dc'],...[-.42,.42].map(x=>['sphere',[x,1.9,-.02],[.4,.42,.4],'#ff7a2f']),['cone',[0,2.36,0],[.5,.6,.5],'#36b5a2'],['sphere',[0,2.68,0],[.18,.18,.18],'#ffd23f'],['sphere',[0,1.74,.42],[.2,.2,.2],'#ff3b4e']],1.8,.34,.7,.56,'#ff5a7a','#4a2f8a'],
+['Roket Cilik','red and white toy rocket',[['capsule',[0,1.2,0],[.92,1.7,.9],'#f7f8fb',{h:.4}],['cone',[0,2.14,0],[.78,.7,.76],'#e8402a',{h:.4}],...[0,120,240].map(g=>['box',[Math.sin(g*Math.PI/180)*.5,.58,Math.cos(g*Math.PI/180)*-.44],[.1,.6,.46],'#e8402a',{r:[0,g,0]}]),['cyl',[0,.78,0],[.94,.12,.92],'#3f7ad0'],['cyl',[0,.4,0],[.52,.18,.52],'#5a6474']],1.36,.42,.76,.48,'#e8402a','#5a6474'],
+['Dino Plastik','green plastic dinosaur with orange spikes',[['sphere',[0,.86,-.04],[.98,1.04,.96],'#5fb85a'],['sphere',[0,.82,.16],[.62,.76,.68],'#d8f0a8'],['sphere',[0,1.6,.1],[.96,.84,1.0],'#5fb85a'],['cone',[0,.62,-.76],[.42,1.0,.42],'#5fb85a',{r:[-112,0,0]}],...[0,1,2,3].map(i=>['cone',[0,2.06-i*.3,-.16-i*.13],[.2,.34,.22],'#ff8a2f',{r:[-24-i*18,0,0]}])],1.68,.5,.72,.46,'#5fb85a','#4a9a48'],
+['Boneka Balet','ballerina doll with a pink tutu',[['capsule',[0,1.0,0],[.46,.7,.38],'#ff9ac0'],['cone',[0,.76,0],[1.36,.34,1.3],'#ffc6dc'],['cyl',[0,.66,0],[1.4,.05,1.34],w],['sphere',[0,1.62,0],[.84,.84,.8],'#ffe0c4'],['sphere',[0,1.72,-.1],[.9,.84,.8],'#6a3a24'],['sphere',[0,2.18,-.06],[.42,.4,.4],'#6a3a24'],['torus',[0,2.0,-.04],[.4,.4,.4],'#ff6fa8',{r:[90,0,0]}]],1.56,.33,.7,.28,'#ffe0c4','#ff9ac0',{perempuan:1}],
+['Kereta Merah','little red toy car standing upright',[['box',[0,1.06,0],[1.12,1.3,.7],'#e8402a',{h:.5}],['sphere',[0,1.66,0],[1.1,.8,.7],'#e8402a',{h:.5}],['box',[0,1.72,.3],[.8,.36,.12],'#bfe6ff',{h:.8}],...[[-.58,.7],[.58,.7],[-.58,1.42],[.58,1.42]].map(([x,y])=>['cyl',[x,y,0],[.4,.2,.4],'#22222a',{r:[0,0,90]}]),...[-.34,.34].map(x=>['sphere',[x,.66,.36],[.22,.22,.12],'#ffe89a',{g:.6}])],1.2,.35,.82,.6,'#c0301f','#22222a'],
+['Celengan Bintik','spotted pink piggy bank',[['sphere',[0,1.06,0],[1.4,1.28,1.24],'#ff9ab8',{h:.5}],...[[-.4,.7,.42],[.46,.8,.36],[.36,1.5,.3],[-.5,1.4,.2]].map(([x,y,z])=>['sphere',[x,y,z],[.26,.26,.16],'#ff6f98']),...[-.4,.4].map(x=>['cone',[x,1.74,.06],[.32,.4,.16],'#ff7aa2',{r:[0,0,-x*40]}]),['cyl',[0,1.1,.64],[.42,.14,.32],'#ff7aa2',{r:[90,0,0]}],...[-.08,.08].map(x=>['sphere',[x,1.1,.72],[.07,.12,.04],'#8a2f4e']),['box',[0,1.7,-.02],[.4,.04,.08],'#5a2036']],1.32,.56,.8,.6,'#ff7aa2','#ff7aa2']]);
+B('mejasolo','Mainan Bercakap','talking household object with arms and legs',[
+['Cawan Kopi','coffee mug with steam',[['cyl',[0,1.06,0],[1.24,1.3,1.2],'#e8604a',{h:.4}],['cyl',[0,1.7,0],[1.1,.06,1.06],'#4a2a1a'],['torus',[.78,1.1,0],[.7,.8,.8],'#e8604a'],['cyl',[0,.52,0],[1.26,.14,1.22],'#fff0dc'],...[-.2,.2].map(x=>['sphere',[x,2.0,0],[.14,.42,.1],w,{g:.4}])],1.14,.62,.82,.6,'#e8604a','#8a3a2a'],
+['Lampu Meja','desk lamp with a glowing head',[['cyl',[0,.52,0],[.96,.16,.9],'#2f7a8a'],['cyl',[0,.92,0],[.14,.8,.14],'#c4ccd8',{h:.6}],['cone',[0,1.66,0],[1.4,1.0,1.36],'#36a5b2'],['sphere',[0,1.42,.1],[1.16,.86,1.1],'#fff0a8',{g:.45}]],1.42,.6,.74,.2,'#c4ccd8','#2f7a8a'],
+['Jam Loceng','ringing alarm clock with two bells',[['cyl',[0,1.12,0],[1.36,.6,1.36],'#ffb52f',{r:[90,0,0],h:.5}],['cyl',[0,1.12,.3],[1.14,.06,1.14],'#fffaf0',{r:[90,0,0]}],...Array.from({length:12},(_,i)=>['sphere',[Math.sin(i*Math.PI/6)*.48,1.12+Math.cos(i*Math.PI/6)*.48,.35],[.06,.06,.03],'#5a4030']),...[-.4,.4].map(x=>['dome',[x,1.8,0],[.5,.46,.5],'#ff7a2f',{r:[0,0,-x*60],h:.6}]),['cyl',[0,1.96,0],[.08,.3,.08],'#8a5a34']],1.14,.33,.78,.66,'#ff7a2f','#8a5a34'],
+['Pasu Bunga','flower pot with a sunflower on top',[['cone',[0,.66,0],[1.5,2.0,1.44],'#c8643a',{r:[180,0,0]}],['cyl',[0,1.4,0],[1.36,.24,1.3],'#d97a4a'],['cyl',[0,1.5,0],[1.14,.08,1.1],'#4a3020'],['cyl',[0,1.8,0],[.1,.6,.1],'#4a9a4a'],...Array.from({length:8},(_,i)=>['sphere',[Math.sin(i*.785)*.28,2.24+Math.cos(i*.785)*.28,0],[.28,.28,.12],'#ffd23f']),['sphere',[0,2.24,.04],[.34,.34,.18],'#7a4a24']],.98,.5,.7,.5,'#c8643a','#8a4426'],
+['Buku Cerita','blue story book with gold corners',[['box',[0,1.14,0],[1.24,1.56,.4],'#3f5fc0'],['box',[.05,1.14,0],[1.2,1.46,.32],'#fff6e0'],['box',[0,1.14,.2],[1.24,1.56,.05],'#3f5fc0'],['box',[-.58,1.14,.02],[.1,1.56,.44],'#2a3f8a'],...[[-.5,1.8],[.5,1.8],[-.5,.48],[.5,.48]].map(([x,y])=>['box',[x,y,.24],[.2,.2,.03],'#ffd23f']),['box',[.34,2.0,.02],[.16,.4,.04],'#d9363e']],1.2,.24,.92,.6,'#2a3f8a','#2a3f8a'],
+['Pensel Tajam','yellow pencil with a pink eraser shoe',[['cyl',[0,1.12,0],[.72,1.2,.7],'#ffc61a'],['cone',[0,2.0,0],[.74,.66,.72],'#f3d3a0'],['cone',[0,2.24,0],[.26,.26,.26],'#33333c'],['cyl',[0,.52,0],[.76,.16,.74],'#c4ccd8',{h:.6}],['cyl',[0,.38,0],[.7,.2,.68],'#ff8fa8']],1.26,.33,.74,.38,'#e0a01a','#ff8fa8'],
+['Teko Biru','round blue teapot with a spout',[['sphere',[0,1.06,0],[1.36,1.2,1.24],'#4f8ad0',{h:.6}],['cyl',[0,1.62,0],[.7,.12,.7],'#f7f3ea'],['sphere',[0,1.8,0],[.22,.22,.22],'#ffd23f'],['cone',[-.86,1.24,0],[.36,.9,.36],'#4f8ad0',{r:[0,0,48]}],['torus',[.8,1.1,0],[.7,.8,.7],'#4f8ad0'],...[-.4,0,.4].map(x=>['sphere',[x,.72,.5-Math.abs(x)*.3],[.18,.18,.1],w])],1.16,.58,.8,.56,'#f7f3ea','#2f5a9a'],
+['Radio Lama','old wooden radio with an antenna',[['box',[0,1.08,0],[1.5,1.16,.6],'#a8683a'],['box',[0,1.08,.31],[1.36,1.02,.04],'#e8cf9a'],...[-.5,.5].map(x=>['cyl',[x,.76,.35],[.34,.08,.34],'#5a3a24',{r:[90,0,0]}]),...[0,1,2].map(i=>['box',[0,.68+i*.08,.35],[.5,.03,.03],'#8a5a34']),['cyl',[.5,2.0,0],[.05,.9,.05],'#c4ccd8',{r:[0,0,-16]}],['sphere',[.63,2.42,0],[.12,.12,.12],'#d9363e']],1.34,.34,.72,.76,'#a8683a','#5a3a24'],
+['Si Kasut','red sneaker with white laces',[['capsule',[0,.76,.2],[.96,1.3,.7],'#e03a4a',{r:[90,0,0]}],['cyl',[0,1.26,-.16],[.9,1.0,.84],'#e03a4a'],['cyl',[0,1.76,-.16],[.94,.12,.88],w],['box',[0,.46,.14],[.96,.16,1.5],w],...[0,1,2].map(i=>['box',[0,.96+i*.16,.4-i*.06],[.56,.06,.08],w])],1.44,.3,.74,.5,'#e03a4a','#8a1f2e'],
+['Roti Bakar','slice of toast with butter',[['box',[0,1.02,0],[1.24,1.16,.4],'#d99a4a'],...[-.32,.32].map(x=>['cyl',[x,1.6,0],[.7,.4,.62],'#d99a4a',{r:[90,0,0]}]),['box',[0,1.06,.19],[1.06,1.06,.06],'#fbe3b0'],...[-.28,.28].map(x=>['cyl',[x,1.56,.19],[.56,.06,.5],'#fbe3b0',{r:[90,0,0]}]),['box',[.3,1.66,.25],[.36,.26,.08],'#ffe04a',{r:[0,0,12]}]],1.18,.25,.86,.62,'#d99a4a','#a8683a']]);
+/* stikman 3D untuk Plaza Petang: tetap stikman, tetapi setiap satu ada pakaian sendiri */
+const X=(L)=>{A.plaza=L.map(([n,d,c,j,x,o={}],i)=>{const id='wplaza'+(i+1);W[id]={n,g:'Plaza Petang',gx:'plaza',d:'3D stickman: '+d,a:{kind:'person',color:c,stick:1,obj:[['sphere',[0,1.62,0],[.94,.92,.88],c],['capsule',[0,.95,0],[.13,.78,.13],c]],fy:1.62,fz:.39,fs:.8,ax:.05,arm:c,leg:c,ex:x,...(j==='p'?{perempuan:1}:{}),...o}};return id})};
+X([['Stik Kelabu','grey stickman with a red beanie','#5a6070','l',[['h','dome',[0,.62,-.02],[1.18,.86,1.14],'#d9433a'],['h','torus',[0,.64,-.02],[1.12,1.12,.8],w,{r:[90,0,0]}],['h','sphere',[0,1.12,-.02],[.26,.26,.26],w]]],
+['Stik Jingga','orange stick skater with a green cap turned back','#f0782a','l',[['h','dome',[0,.62,0],[1.18,.8,1.14],'#2f9a5a'],['h','sphere',[0,.64,-.56],[.72,.1,.5],'#2f9a5a']]],
+['Stik Ungu','purple stick girl with twin tails and a skirt','#8a4fd0','p',[...[-1,1].map(s=>['h','sphere',[s*.66,.6,-.05],[.36,.72,.34],'#5a2a9a',{r:[0,0,s*20]}]),...[-1,1].map(s=>['h','sphere',[s*.5,.84,-.02],[.18,.18,.18],'#ffd23f']),['b','cone',[0,.76,0],[.84,.5,.74],'#ffb0d8']]],
+['Stik Hijau','green stick farmer with a cone hat','#3f9a4f','l',[['h','cone',[0,1.0,0],[1.7,.56,1.7],'#e8c880'],['b','torus',[0,1.22,0],[.34,.34,.6],'#d9433a',{r:[90,0,0]}]]],
+['Stik Emas','golden stick king with a crown and cape','#d99a1f','l',[['h','cyl',[0,.98,0],[.84,.22,.84],'#ffe04a',{h:.8}],...[0,1,2,3,4,5].map(i=>['h','cone',[Math.sin(i*1.047)*.36,1.2,Math.cos(i*1.047)*.36],[.2,.32,.2],'#ffe04a',{h:.8}]),['b','box',[0,.86,-.16],[.7,.96,.05],'#8a1f3a',{r:[8,0,0]}]],{brave:1}],
+['Stik Tudung Biru','blue stick woman with a sky blue tudung and long skirt','#2f5fb0','p',[['h','torus',[0,.46,-.04],[1.24,1.26,1.6],'#8fd0f4'],['h','sphere',[0,.5,-.24],[1.22,1.2,.9],'#8fd0f4'],['h','sphere',[0,-.02,.1],[.8,.34,.6],'#8fd0f4'],['b','cone',[0,.66,0],[.86,.72,.76],'#5a8ad8']]],
+['Stik Chef','white hat stick cook with an apron','#b04a3a','l',[['h','cyl',[0,.98,0],[.8,.32,.8],w],['h','sphere',[0,1.26,0],[1.06,.5,1.0],w],['b','box',[0,.86,.1],[.44,.56,.05],w]]],
+['Stik Tok Putih','old stick grandfather with a white beard','#7a5a44','l',[['h','sphere',[0,.02,.3],[.56,.5,.4],'#f4f0e8'],['h','dome',[0,.68,0],[1.0,.7,.98],w]],{um:'t'}],
+['Stik Merah Jambu','small pink stick girl with a flower','#f06a9a','p',[['h','sphere',[.36,.92,.18],[.18,.18,.14],'#ffd23f'],...[0,1,2,3,4].map(i=>['h','sphere',[.36+Math.cos(i*1.257)*.16,.92+Math.sin(i*1.257)*.16,.16],[.18,.18,.1],w]),['b','cone',[0,.76,0],[.76,.46,.68],w]],{sz:.8,um:'b'}],
+['Stik Kecil Teal','small teal stick boy with a yellow backpack','#1f9a9a','l',[['h','cone',[0,1.02,0],[.24,.42,.24],'#1f9a9a',{r:[0,0,-14]}],['b','box',[0,1.0,-.18],[.42,.5,.24],'#ffc61a']],{sz:.8,um:'b'}]]);
+})();
+</script>
+<script>
 /* Latar realistik hidup Raz Ai: langit, awan, laut, gunung, hutan dan bandar dikira oleh kad grafik setiap bingkai, jadi semuanya bergerak.
    Tiada foto digunakan. */
 window.NYATA=(()=>{
@@ -3150,12 +3540,12 @@ function halus(a,u,i,sec,o){const po=o.po,L0=TENANG.has(po)?.24:CEPAT.has(po)?.0
  for(const c of['x','zz','y','lean','roll','tw','sx'])out[c]=p(v=>v[c]);for(const c of['hx','hy','hz'])out[c]=p(v=>v[c],2);out.mouth=[-.03,0,.03].reduce((s,d)=>s+gaya(a,Math.max(0,u+d),i,sec,o).mouth,0)/3;
  out.sq=1+Math.sin(u*2.1+i*1.3)*.011;return out}
 let LIVE=null;
-let orang=null,kotakan=null;
+let orang=null,kotakan=null,acuan=null;
 function actor(a,u,i,sec){
  if(IMG[a.kind])return cardActor(a,u,i,sec);
  const C=CH[a.kind]?.a;if(C){const{kind,color,...r}=a;a={...r,...C,...(H6(a.shirt)&&!C.obj&&a.custom?{shirt:a.shirt}:{})}}
  const k=COL[a.kind]?a.kind:'person',ob=a.obj,col=H6(a.color,COL[k]),shirt=H6(a.shirt,['#36b5a2','#ff5a5f','#4d8dff','#ffc61a'][i%4]),pant=H6(a.pants,'#34435e'),po=POSES.includes(a.pose)?a.pose:'stand',hum=k==='person',bot=k==='robot';
- const z=cl(num(a.size,1),.3,3)*(a.sz||1),tall=hum&&!ob&&a.tall,dy=tall?(a.dy??.36):0,hip=ob?(a.stick?.78:.6):hum?(a.kotak?(a.kotak>.9?.4:a.kotak):.8+dy):.6,legs=!a.noleg&&!(a.float&&hum),lift=ob&&legs?(a.stick?.14:.18):0,f=u*1+i*1.3;
+ const z=cl(num(a.size,1),.3,3)*(a.sz||1),tall=hum&&!ob&&a.tall,dy=tall?(a.dy??.36):0,hip=a.hipp||(ob?(a.stick?.78:.6):hum?(a.kotak?(a.kotak>.9?.4:a.kotak):.8+dy):.6),legs=!a.noleg&&!(a.float&&hum),lift=ob&&legs?(a.stick?.14:.18):0,f=u*1+i*1.3;
  let{x,zz,y,face,lean,roll,sq,A,G,hx,hy,hz,mouth,brow,sit,tw,jx,air,aura,sx:gs2}=halus(a,u,i,sec,{hum,ob,z,hip,legs,tall,po});
  x+=Math.sin(face)*jx*z;zz+=Math.cos(face)*jx*z;
  if(aura)for(let j=0;j<14;j++){const t=(j/14+u*.9)%1,g=j*2.4+u*1.5;add('sphere',I(),[x+Math.sin(g)*.72*z,(.1+t*2.3)*z,zz+Math.cos(g)*.5*z],[.09*(1-t)*z,.3*(1-t)*z,.09*(1-t)*z],j%3?'#8fd8ff':'#ffe27a',{g:1})}
@@ -3164,6 +3554,7 @@ function actor(a,u,i,sec){
  if(a.real&&window.MANUSIA){orang??=MANUSIA.pasang({add,chain,mul,T,RX,RY,RZ,Z,rgb,mixh,LIB,item,tiub,L:()=>L,punya:id=>!!mesh.hi[id],jala:(id,nu,nv,f)=>{mesh.hi[id]=mesh.lo[id]=grid(nu,nv,(a2,b2)=>f(a2,b2))}});if(!mesh.hi.Lpaha){orang=MANUSIA.pasang({add,chain,mul,T,RX,RY,RZ,Z,rgb,mixh,LIB,item,tiub,L:()=>L,punya:id=>!!mesh.hi[id],jala:(id,nu,nv,f)=>{mesh.hi[id]=mesh.lo[id]=grid(nu,nv,f)}})}
   const kb=(u+i*.7)%3.7,cls=kb<.15?Math.sin(kb/.15*Math.PI):0;orang(M,a,{A,G,tw,hx,hy,hz,mouth,brow,sit,po,u,i,hip,cls,sedih:po==='sad'||po==='cry'});return[x,y,zz,z]}
  if(a.kotak&&window.KOTAKAN){kotakan??=KOTAKAN.pasang({add,chain,mul,T,RX,RY,RZ,Z,rgb,mixh,LIB,item,tiub,L:()=>L,punya:id=>!!mesh.hi[id],jala:(id,nu,nv,f)=>{mesh.hi[id]=mesh.lo[id]=grid(nu,nv,f)}});const kb=(u+i*.7)%3.7,cls=kb<.15?Math.sin(kb/.15*Math.PI):0;kotakan(M,a,{A,G,tw,hx,hy,hz,mouth,brow,sit,po,u,i,hip,cls,sedih:po==='sad'||po==='cry'});return[x,y,zz,z*.9]}
+ if(a.acu){acuan??=ACUAN.pasang({add,chain,mul,T,RX,RY,RZ,Z,mixh,LIB,item,tiub});const kb=(u+i*.7)%3.7,cls=kb<.15?Math.sin(kb/.15*Math.PI):0;acuan(M,a,{A,G,tw,hx,hy,hz,mouth,brow,sit,po,u,i,cls,sedih:po==='sad'||po==='cry'});return[x,y,zz,z]}
  /* Mb: koordinat badan lama (0.34 hingga 1.10) dipetakan ke badan baharu */
  const Mb=ob?mul(M,T(0,lift,0)):hum?chain(M,RY(tw),T(0,.5+dy,0),Z(.84,.87,.78)):chain(M,RY(tw*.6),T(0,.2,0),Z(.92,.93,.92));
  const top=hum||a.shirt||bot?shirt:col,dark=k==='panda'?'#2b2b33':null,skin=ob?(a.arm||ob[0][3]):dark||col,leg=a.leg||(hum?pant:dark||col),arm=a.arm||(hum?shirt:dark||(a.shirt?shirt:col)),belly=!ob&&!hum&&!a.shirt&&!bot,long=!hum||ob||(a.long??(a.suit||a.dress||a.cape||a.fang));
@@ -3438,7 +3829,7 @@ function lengan2(s,P,j,col,sk,gn,it,w=0){const x=s*26*(1-w*.42),y=-86,Q=[[x,y],[
 const HR={pendek:'M-58,-146C-64,-212 64,-212 58,-146C50,-158 46,-172 30,-174C6,-170 -30,-172 -44,-164C-52,-158 -54,-152 -58,-146Z',belah:'M-59,-140C-66,-212 66,-212 59,-140C54,-160 44,-174 22,-180C6,-164 -34,-156 -50,-160C-54,-154 -56,-148 -59,-140Z',jambul:'M-58,-150C-62,-178 -52,-196 -34,-204L-30,-222L-10,-210L2,-230L18,-210L38,-220L40,-200C56,-190 62,-170 58,-150C48,-166 40,-172 26,-170L14,-178L0,-168L-14,-178L-30,-168C-44,-168 -52,-160 -58,-150Z',poni:'M-60,-134C-70,-216 70,-216 60,-134C56,-146 52,-156 48,-160L-48,-160C-52,-156 -56,-146 -60,-134Z',botak2:'M-59,-138C-62,-156 -58,-172 -50,-180C-50,-166 -50,-150 -52,-138ZM59,-138C62,-156 58,-172 50,-180C50,-166 50,-150 52,-138Z'};
 const KEPK='M-59,-148C-61,-206 61,-206 59,-148C60,-108 34,-90 0,-90C-34,-90 -60,-108 -59,-148Z',KEP='M-57,-150C-58,-200 58,-200 57,-150C57,-112 32,-94 0,-94C-32,-94 -57,-112 -57,-150Z';
 function lengan(sx,[a,b],col,sk,bl,dp){/* bahu di sisi badan; a dari bawah ke atas */const x=sx*27,y=-84,A=a*D,B=(a+b)*D,L1=27,L2=25,ex=x+sx*sn(A)*L1,ey=y+cs(A)*L1,hx=ex+sx*sn(B)*L2*(b>90?.7:1),hy=ey+cs(B)*L2,P=[[x,y],[ex,ey,(ex+hx)/2+(ex-x)*.1,(ey+hy)/2],[hx,hy]];P[1]=[ex,ey,hx,hy];const Q=[[x,y],P[1]];ln(Q,24);ln(Q,14,col);el(sk,hx,hy,10.5,10.5,{l:5});return[hx,hy]}
-function orang(a,o,u,i,bc,fx,laut){LP=a.td||a.lp||a.rok&&!a.pd?1:0;const sd=o.sd,kx=Math.tan(o.ch*D),wm=1-sd*.13,ST=x=>x;const sk=a.sk||'#f0b98c',tp=a.tp,bt=a.bt||KM.nila,g=a.gm||1;
+function orang(a,o,u,i,bc,fx,laut){if(a.kgm&&!KG){KG=1;try{return orang(a,o,u,i,bc,fx,laut)}finally{KG=0}}LP=a.td||a.lp||a.rok&&!a.pd?1:0;const sd=o.sd,kx=Math.tan(o.ch*D),wm=(1-sd*.13)*(a.wb||1),ST=x=>x;const sk=a.sk||'#f0b98c',tp=a.tp,bt=a.bt||KM.nila,g=a.gm||1;
  if(o.au){const q=1+.06*sn(u*20);for(let j=0;j<10;j++){const t=j*36+u*60;di(cs(t*D)*96*q,-110+sn(t*D)*116*q,1,()=>sh('#ffd84a','M0,-12L5,-3L14,0L5,3L0,12L-5,3L-14,0L-5,-3Z',{l:3.5}),u*90)}}
  if(o.alas===1){kt('#b9824a',-31+o.hx,-31,62,31,4,{s:6});kt('#d9a565',-36+o.hx,-38,72,12,5);ln([[-20,-18],[20,-18]],3,'#7d5534')}
  if(o.alas===2){kt('#6fb0d8',-66,-236,24,262,8,{s:5});kt('#fff',-52,-214,24,104,11,{s:5})}
@@ -3462,14 +3853,14 @@ function orang(a,o,u,i,bc,fx,laut){LP=a.td||a.lp||a.rok&&!a.pd?1:0;const sd=o.sd
  if(kaD)LM(1);if(o.buku){const x=(o.L[2]+o.R[2])/2,y=(o.L[3]+o.R[3])/2-12;sh('#3f7fd0',`M${x-27},${y-15}L${x},${y-9}L${x+27},${y-15}V${y+15}L${x},${y+21}L${x-27},${y+15}Z`,{l:4.5});ln([[x,y-9],[x,y+21]],3.4)}
  if(a.skaf)sh(a.skaf,'M-28,-104Q0,-88 28,-104L30,-90Q0,-74 -30,-90Z',{l:5});
  /* kepala */
- c.save();c.translate(0,-97);c.rotate((o.hd+(o.gl?sn(u*30):0))*D);if(KG)c.scale(1.16,1.16);c.translate(0,97+o.gy*.4);
+ c.save();c.translate(0,-97);c.rotate((o.hd+(o.gl?sn(u*30):0))*D);if(KG)c.scale(1.16,1.16);if(a.kp)c.scale(...a.kp);c.translate(0,97+o.gy*.4);
  if(a.td){sh(a.td,'M-68,-140C-74,-216 74,-216 68,-140C70,-112 58,-96 44,-88Q30,-66 0,-64Q-30,-66 -44,-88C-58,-96 -70,-112 -68,-140Z',{s:1});sh(sk,'M-46,-144C-46,-190 46,-190 46,-144C46,-114 26,-102 0,-102C-26,-102 -46,-114 -46,-144Z',{l:5});ln([[-44,-162],[0,-186,44,-162]],4,cp(a.td,'#000000',.28))}
  else{if(a.tlg)for(const s of[-1,1])sh(sk,`M${s*46},-164L${s*98},-186L${s*56},-128Z`,{l:5});else for(const s of[-1,1])el(sk,s*58-fx*8-o.gx*2.4,-142-o.gy*1.2,11,13);sh(sk,KG?KEPK:KEP,{s:1})}
  const X=cl(fx*15+o.gx*6,-24,24),Y=-140+o.gy*2.6;
  const hn=SRM&&a.hantu;if(!hn)for(const s of[-1,1])el(cp(sk,'#e8503f',KG?.42:.35),X*(KG?.8:1)+s*(KG?40:31),Y+(KG?21:15),KG?10:9,KG?7:6,{l:0});
  if(a.cm)c.save(),c.clip(PT(KEP)),kt(a.cm,-70,Y-14,140,26,0,{l:4}),c.restore();
- let m=o.m;const kd=(u*.37+i*.31)%1<.035&&m==='biasa';if(KG&&!hn){for(const s of[-1,1]){const x=X*.8+s*22;mataK(kd?'pejam':m,x,Y-3,X*.8,a,sk,u,i,cl(fx*.6+o.gx*.3,-1.2,1.2));const by=Y-(m==='besar'?35:m==='marah'?25:30)-(m==='riang'?4:0),b=m==='marah'?-8:m==='sayu'||m==='pejam'&&o.tg?8:0;ln([[x-12,by+(s<0?-b:b)*-.6],[x,by-5,x+12,by+(s<0?b:-b)*-.6]],a.kt||5,a.hc?cp(a.hc,'#000000',.25):'#2a1510')}}else if(hn){for(const s of[-1,1])mataHantu(X+s*21,Y,u);mulutHantu(X,Y+30,u)}else for(const s of[-1,1]){const x=X+s*21;mata(kd?'pejam':m==='sayu'||m==='marah'?'biasa':m,x,Y,1.02);if(a.bm&&!['riang','pejam','kerut'].includes(m))ln([[x+s*6,Y-6],[x+s*13,Y-11]],3.6);const by=Y-(a.bm?23:19),b=m==='marah'?-7:m==='sayu'||m==='pejam'&&o.tg?6:m==='besar'?-1:0;ln([[x-8,by+(s<0?b*-1:b)*-.6],[x,by-4,x+8,by+(s<0?b:-b)*-.6]],a.kt||4.4,a.hc&&a.hc!=='#f3f1ec'?cp(a.hc,'#000000',.3):DK)}
- if(KG&&!hn){sh(cp(sk,'#c4552e',.32),`M${X*.9-6},${Y+13}Q${X*.9+fx*6},${Y+4} ${X*.9+6},${Y+13}Q${X*.9},${Y+19} ${X*.9-6},${Y+13}Z`,{l:0});if(!a.jg)mulutK(o.q,X*.85,Y+31,bc)}else if(!hn){ln([[X-4,Y+9],[X+2+fx*5,Y+15,X-3,Y+17]],4,cp(sk,'#5a2314',.6));mulut(o.q,X,Y+28,bc,.95)}
+ let m=o.m;const kd=(u*.37+i*.31)%1<.035&&m==='biasa';if(KG&&!hn){for(const s of[-1,1]){const x=X*.8+s*22;mataK(kd?'pejam':m,x,Y-3,X*.8,a,sk,u,i,cl(fx*.6+o.gx*.3,-1.2,1.2));const by=Y-(m==='besar'?35:m==='marah'?25:30)-(m==='riang'?4:0),b=m==='marah'?-8:m==='sayu'||m==='pejam'&&o.tg?8:0;ln([[x-12,by+(s<0?-b:b)*-.6],[x,by-5,x+12,by+(s<0?b:-b)*-.6]],a.kt||5,a.hc?cp(a.hc,'#000000',.25):'#2a1510')}}else if(hn){for(const s of[-1,1])mataHantu(X+s*21,Y,u);mulutHantu(X,Y+30,u)}else for(const s of[-1,1]){const x=X+s*21;mata(kd?'pejam':m==='sayu'||m==='marah'?a.mt2?'besar':'biasa':m==='biasa'&&a.mt2?'besar':m,x,Y,1.02);if(a.bm&&!['riang','pejam','kerut'].includes(m))ln([[x+s*6,Y-6],[x+s*13,Y-11]],3.6);const by=Y-(a.bm?23:19),b=m==='marah'?-7:m==='sayu'||m==='pejam'&&o.tg?6:m==='besar'?-1:0;ln([[x-8,by+(s<0?b*-1:b)*-.6],[x,by-4,x+8,by+(s<0?b:-b)*-.6]],a.kt||4.4,a.hc&&a.hc!=='#f3f1ec'?cp(a.hc,'#000000',.3):DK)}
+ if(KG&&!hn){sh(cp(sk,'#c4552e',.32),`M${X*.9-6},${Y+13}Q${X*.9+fx*6},${Y+4} ${X*.9+6},${Y+13}Q${X*.9},${Y+19} ${X*.9-6},${Y+13}Z`,{l:0});if(!a.jg)mulutK(o.q,X*.85,Y+31,bc)}else if(!hn){ln([[X-4,Y+9],[X+2+fx*5,Y+15,X-3,Y+17]],4,cp(sk,'#5a2314',.6));mulut(o.q,X,Y+28,bc,.95);if(a.hid){const h=a.hid,f=fx>=0?1:-1;sh(sk,`M${X+f*30},${Y-14}Q${X+f*(52+18*h)},${Y+2} ${X+f*(44+34*h)},${Y+14*h}Q${X+f*(48+6*h)},${Y+22} ${X+f*30},${Y+18}Z`,{l:4})}}
  if(a.gg)for(const s of[-1,1])sh('#fff',`M${X+s*7-3},${Y+27}l3,10l4,-9Z`,{l:2.5});
  if(a.jg)sh(a.jg,`M-52,-128C-50,-84 -26,-74 0,-72C26,-74 50,-84 52,-128C40,-112 26,-118 ${X+14},-120L${X-14},-120C-26,-118 -40,-112 -52,-128Z`,{l:5}),mulut(o.q,X,Y+31,bc,.8);if(a.ms)sh(a.ms,`M${X},${Y+19}C${X+12},${Y+13} ${X+24},${Y+18} ${X+28},${Y+25}C${X+16},${Y+28} ${X+6},${Y+27} ${X},${Y+23}C${X-6},${Y+27} ${X-16},${Y+28} ${X-28},${Y+25}C${X-24},${Y+18} ${X-12},${Y+13} ${X},${Y+19}Z`,{l:3});
  if(a.cr){for(const s of[-1,1])el('#ffffff2e',X+s*21,Y,16,15,{l:4});ln([[X-5,Y-2],[X+5,Y-2]],4)}
@@ -3489,7 +3880,7 @@ function stik(a,o,u,i,bc,fx){const T=MD!==2,W=T?(a.hantu?a.wd||'#8a2438':'#1d1d2
  for(const[s,F]of[[-1,o.fl],[1,o.fr]]){const[kx,ky]=ik(px,py,F[0],F[1]-3,o.sd>.3?1:s);Z([[px,py],[kx,ky],[F[0],F[1]-3],[F[0]+(o.sd>.3?12:s*10),F[1]-2]])}
  c.save();c.translate(px,py);c.rotate(o.br*D);c.translate(0,40);const kx=Math.tan(o.ch*D);c.transform(1,0,-kx,1,-36*kx,0);Z([[0,-40],[0,-104]],9);if(a.rok)sh(F0,'M0,-74L-26,-34Q0,-26 26,-34Z',{l:7});
  for(const P of[o.L,o.R])Z([[0,-90],[P[0]*.92,P[1]],[P[2],P[3]]]);for(const P of[o.L,o.R]){c.fillStyle=W;c.beginPath();c.arc(P[2],P[3],6,0,7);c.fill()}if(a.gm)Z([[-26,-90],[26,-90],[0,-56],[-26,-90]],7);if(a.tk)Z([[o.R[2],o.R[3]-14],[o.R[2]+6,40]],6,'#d9a45a');if(a.jb)Z([[0,-98],[-34-sn(u*4)*6,-50],[-46-sn(u*4)*9,-22]],8,t);
- c.save();c.translate(0,-104);c.rotate(o.hd*D);const y=-40;if(a.bl==='panjang')for(const q of a.hantu?[-1,-.7,.7,1]:[-1,1])Z([[q*36,y-6],[q*44+sn(u*2+q)*3,a.hantu?46:10]],a.hantu?5:7,a.hantu?a.rh||'#c9405a':t);if(a.bl==='ekor'||a.bl==='kuda')for(const s of a.bl==='ekor'?[-1,1]:[1])Z([[s*36,y-14],[s*(56+sn(u*3)*4),y+18]],8,t);c.fillStyle=F0;c.strokeStyle=W;c.lineWidth=8.5;c.beginPath();c.arc(0,y,40,0,7);c.fill();c.stroke();
+ c.save();c.translate(0,-104);c.rotate(o.hd*D);if(a.kp)c.scale(...a.kp);const y=-40;if(a.bl==='panjang')for(const q of a.hantu?[-1,-.7,.7,1]:[-1,1])Z([[q*36,y-6],[q*44+sn(u*2+q)*3,a.hantu?46:10]],a.hantu?5:7,a.hantu?a.rh||'#c9405a':t);if(a.bl==='ekor'||a.bl==='kuda')for(const s of a.bl==='ekor'?[-1,1]:[1])Z([[s*36,y-14],[s*(56+sn(u*3)*4),y+18]],8,t);c.fillStyle=F0;c.strokeStyle=W;c.lineWidth=8.5;c.beginPath();c.arc(0,y,40,0,7);c.fill();c.stroke();
  if(a.td){c.strokeStyle=t;c.lineWidth=9;c.beginPath();c.arc(0,y,50,PI*.86,PI*2.14);c.stroke();Z([[-43,y+26],[0,y+52],[43,y+26]],9,t)}if(a.tp2==='songkok'||a.tp2==='polis'||a.tp2==='chef')Z([[-32,y-34],[-28,y-58],[28,y-58],[32,y-34]],7,t);if(a.tp2==='kopiah'||a.tp2==='topi'||a.tp2==='kupluk'){c.strokeStyle=t;c.lineWidth=8;c.beginPath();c.arc(0,y-4,47,PI*1.12,PI*1.88);c.stroke();if(a.tp2==='topi')Z([[34,y-28],[62,y-22]],8,t)}if(a.tp2==='caping')Z([[-66,y-22],[0,y-78],[66,y-22]],7,t);if(a.tp2==='mahkota')Z([[-28,y-38],[-32,y-64],[-14,y-50],[0,y-68],[14,y-50],[32,y-64],[28,y-38]],6,T?'#d99a1c':'#ffe27a');
  if(a.tali){Z([[-38,y-14],[38,y-14]],9,t);Z([[36,y-14],[60,y-24+sn(u*5)*4]],6,t);Z([[36,y-14],[58,y-4+sn(u*5+1)*4]],6,t)}if(a.rb==='jambul')for(const q of[-20,-4,12])Z([[q,y-40],[q+10,y-64]],7,t);if(a.jg)for(const q of[-18,-6,6,18])Z([[q,y+38],[q*.7,y+58]],5,T?'#8a8f9d':'#dfe6ff');if(a.bl==='sanggul'){c.strokeStyle=t;c.lineWidth=8;c.beginPath();c.arc(0,y-54,12,0,7);c.stroke()}
  if(a.tlg)for(const s of[-1,1])Z([[s*36,y-14],[s*68,y-30],[s*39,y+6]],7,W);const sr=SRM&&a.hantu,X=cl(fx*11+o.gx*4,-15,15),m=o.m,kd=(u*.37+i*.31)%1<.035;for(const s of[-1,1]){const x=X+s*13;if(sr){c.save();c.shadowColor='#ff2020';c.shadowBlur=18;c.fillStyle='#ff2a22';c.beginPath();c.ellipse(x,y-3,7,8.5+sn(u*3),0,0,7);c.fill();c.restore();Z([[x,y+8],[x+s*2,y+26+sn(u*.8+s)*3]],3.6,'#d3172b')}else if(m==='riang')Z([[x-7,y],[x,y-7],[x+7,y]],5);else if(m==='pejam'||kd)Z([[x-7,y-2],[x+7,y-2]],5);else if(m==='kerut')Z([[x-6,y-7],[x+6,y+3]],5),Z([[x+6,y-7],[x-6,y+3]],5);else{c.fillStyle=W;c.beginPath();c.ellipse(x,y-3,m==='besar'?7:4.6,m==='besar'?9:7,0,0,7);c.fill();if(m==='marah'||m==='sayu')Z([[x-7,y-17+(m==='marah'?s:-s)*-4*-1],[x+7,y-17+(m==='marah'?-s:s)*4]],4.6)}}
@@ -3602,8 +3993,65 @@ b_bintang:['Tapak Sulaiman','orange starfish',(o,u,i,bc,fx,laut)=>{c.translate(0
 LAUT.b_penyu=HAI.b_penyu;delete HAI.b_penyu;
 const TER=new Set(Object.keys(LAUT).filter(k=>!['b_ketam','b_bintang','b_penyu'].includes(k))),BSR={b_ikan:.78,b_ikanbiru:.78,b_ikanungu:.8,b_buntal:.85,b_jerung:1.1,b_lumba:1,b_paus:1.15,b_sotong:.95,b_obor:.95,b_ketam:.85,b_kudalaut:.9,b_udang:.8,b_bintang:.8,b_gajah:1.15,b_harimau:1,b_tikus:.62,b_burung:.7,b_ayam:.8,b_itik:.8,b_katak:.72,b_kancil:.85,b_kucing:.86,b_anjing:.95,b_arnab:.82,b_monyet:.95,b_lembu:1.1};
 const LBR={b_gajah:250,b_paus:330,b_jerung:235,b_lumba:220,b_lembu:200,b_harimau:200,b_beruang:180,b_penyu:180,b_kambing:165,b_anjing:165},lbr=k=>ORANG[k]?145:LBR[k]||150;
+/* pelakon 2D sendiri untuk Desa Sawah, Kisah Malam 2.5D, Bayang Pelita, Stik Kampung dan Stikman Motivasi */
+const W2D={};{const J=(p,g,dasar,L)=>{W2D[g]=L.map(([n,d,a,o],i)=>{const k=p+(i+1);ORANG[k]={n,d,a:{...dasar,...a},gr:n&&({sawah:'Desa Sawah',kisah25:'Kisah Malam 2.5D',pelita:'Bayang Pelita',stikkampung:'Stik Kampung',stikjalan:'Stikman Motivasi'})[g],...o};return k})},p={j:'p'},b={um:'b'},t={um:'t'};
+J('ws_','sawah',{kgm:1,kp:[1.1,.9]},[
+['Pak Tani Leman','rice farmer with a cone hat, moustache and rolled trousers',{sk:'#b57a4c',tp2:'caping',rb:'pendek',hc:'#2a1a12',ms:'#2a1a12',tp:'#7a9a4a',bt:'#5a4a3a',pd:1}],
+['Mak Tani Som','farm mother with a yellow headscarf and batik sarong',{sk:'#d09a6c',td:'#e8b84a',tp:'#8a4a5a',rok:1,bn:'#ffd9a0',bm:1},p],
+['Jali Kerbau','buffalo boy with messy hair and no sleeves',{sk:'#a86c42',rb:'jambul',hc:'#1d130e',tp:'#e8e0cc',bt:'#8a6a42',pd:1,z:.84},b],
+['Melur','girl picking flowers with a cone hat and a pink dress',{sk:'#e0a878',tp2:'caping',rb:'poni',bl:'ekor',hc:'#3a2216',tp:'#f08a9a',rok:1,pd:1,bm:1,z:.84},{...p,...b}],
+['Tok Guru Sawah','old village teacher with a kopiah, white beard and green sarong',{sk:'#b98658',tp2:'kopiah',jg:'#f2ede2',hc:'#f2ede2',tp:'#f4ecd8',sr:'#3f7a5a',bt:'#3f7a5a'},t],
+['Nek Kebun','smiling grandmother with a brown headscarf and glasses',{sk:'#c8925f',td:'#8a6242',cr:1,tp:'#d9a05a',rok:1,bn:'#7a4a2a',z:.93},{...p,...t}],
+['Abang Traktor','broad tractor driver with a red cap and blue overalls',{sk:'#9c643c',gm:1.3,tp2:'topi',tc:'#d9433a',rb:'pendek',hc:'#1d130e',tp:'#e8d8b0',ov:'#3f6aa8',bt:'#3f6aa8',z:1.06}],
+['Kak Padi','young woman with a long side ponytail and a woven basket look',{sk:'#d8a070',rb:'belah',bl:'kuda',hc:'#2a1710',tp:'#5aa07a',rok:1,sp:'#c9a04a',bm:1},p],
+['Penjaga Burung','thin scarecrow helper with a straw hat and a patched shirt',{sk:'#c08a58',tp2:'caping',rb:'kerinting2',hc:'#4a2c18',tp:'#c9604a',jl:'#e8a86a',bt:'#4a5a6a',wb:.86,z:1.04}],
+['Usin Pancing','cheerful pond fisherman in a teal vest',{sk:'#b07446',tp2:'kupluk',tc:'#e0a83a',rb:'pendek',hc:'#22160f',jg:'#22160f',tp:'#2f8a8a',bt:'#6a5a44',butang:1}]]);
+J('wm_','kisah25',{kp:[.86,1.12],mt2:1,wb:.88},[
+['Suri Malam','slim young woman with long dark hair and a navy dress',{sk:'#f0c8a0',rb:'belah',bl:'panjang',hc:'#241c34',tp:'#3a4a8a',rok:1,bm:1},p],
+['Encik Lampu','lamp seller with a brown coat and a flat cap',{sk:'#e0ac7a',tp2:'topi',tc:'#6a4a34',rb:'pendek',hc:'#3a2418',ms:'#3a2418',tp:'#8a6242',bt:'#3a3040',skaf:'#e8a84a'}],
+['Puan Sulaman','seamstress with a bun, glasses and a plum dress',{sk:'#d8a27a',rb:'poni',bl:'sanggul',hc:'#4a2a2a',cr:1,tp:'#7a3f6a',rok:1,sp:'#f0d0a0',bm:1},p],
+['Adik Bintang','little boy in star pyjamas and a sleeping cap',{sk:'#f4cfa8',tp2:'kupluk',tc:'#4f6fc0',rb:'pendek',hc:'#5a3a24',tp:'#7f9ae0',bn:'#ffe27a',bt:'#7f9ae0',z:.8},b],
+['Adik Bulan','little girl in a cream nightdress with two buns',{sk:'#e8b48a',rb:'poni',bl:'tocang2',hc:'#2a1c18',tp:'#fff0d0',rok:1,pd:1,bm:1,z:.8},{...p,...b}],
+['Tuan Perpustakaan','old librarian with a white beard and a green waistcoat',{sk:'#e6bd94',rb:'botak2',hc:'#ece8e0',jg:'#ece8e0',cr:1,tp:'#3f6a52',butang:1,bt:'#4a3a34'},t],
+['Bonda Selimut','grandmother wrapped in a red shawl',{sk:'#d9a880',rb:'belah',bl:'sanggul',hc:'#d8d4d8',tp:'#a8404a',jb:'#c9545a',rok:1,z:.92},{...p,...t}],
+['Pengawal Malam','night guard with a blue uniform',{sk:'#a8704a',tp2:'polis',rb:'pendek',hc:'#1a1210',tp:'#34508a',bdg:1,bt:'#1f2f5a',z:1.06}],
+['Pemuzik Jendela','teenager with curly hair and a striped jumper',{sk:'#c98e60',rb:'kerinting',hc:'#1f1612',tp:'#d98a3a',jl:'#fff0d0',bt:'#3a4058'}],
+['Kak Hujan','woman in a mint tudung and a yellow raincoat',{sk:'#eab98e',td:'#8fd0b8',tp:'#f0c040',rok:1,jb:'#f0c040',bm:1},p]]);
+J('wp_','pelita',{kp:[.8,1.14],wb:.92},[
+['Dalang Tua','shadow puppeteer with a pointed beard and a wrapped hat',{tp2:'songkok',jg:'#2a1a10',hid:1.5,tp:'#8a4a2a',sr:'#c98a3a',bt:'#5a2a1a'},t],
+['Puteri Bayang','shadow princess with a tall crown and a wide gown',{tp2:'mahkota',bl:'panjang',hc:'#2a1a10',hid:.8,tp:'#a83a4a',rok:1,jb:'#7a2a3a'},p],
+['Pendekar Keris','shadow warrior with a cape and a sharp nose',{rb:'jambul',hc:'#2a1a10',hid:1.6,tp:'#6a3a24',jb:'#4a2418',bt:'#3a2014',z:1.08}],
+['Petani Senja','shadow farmer with a wide cone hat',{tp2:'caping',rb:'pendek',hc:'#2a1a10',hid:1.2,tp:'#7a5a34',bt:'#4a3420'}],
+['Nenek Tongkat','bent shadow grandmother with a big bun',{rb:'belah',bl:'sanggul',hc:'#2a1a10',hid:1.9,tp:'#5a3a44',rok:1,z:.86},{...p,...t}],
+['Budak Tocang','shadow girl with two long pigtails',{rb:'poni',bl:'ekor',hc:'#2a1a10',hid:.7,tp:'#a85a3a',rok:1,pd:1,z:.78},{...p,...b}],
+['Budak Kopiah','shadow boy with a kopiah and shorts',{tp2:'kopiah',rb:'pendek',hc:'#2a1a10',hid:.8,tp:'#7a6a3a',bt:'#4a3a24',pd:1,z:.78},b],
+['Si Gemuk Pasar','round shadow trader with curly hair',{rb:'kerinting',hc:'#2a1a10',gm:1.5,hid:1.4,tp:'#8a5a2a',bt:'#4a2a1a'}],
+['Ibu Selendang','shadow mother in a headscarf',{td:'#5a2a2a',hid:.9,tp:'#7a3a3a',rok:1},p],
+['Si Telinga Capang','tricky shadow imp with pointed ears',{rb:'botak2',tlg:1,hid:2,tp:'#4a5a34',bt:'#2a3420',z:.84}]]);
+J('sk_','stikkampung',{st:1,kp:[1.12,1.02]},[
+['Stik Petani','stick farmer with a cone hat',{tp2:'caping',tp:'#7ac05a'}],
+['Stik Mak Kampung','stick village mother in an orange tudung',{td:'#ff9a3d',tp:'#ff9a3d',rok:1},p],
+['Stik Tok Siak','old stick man with a kopiah, a beard and a walking stick',{tp2:'kopiah',jg:1,tk:1,tp:'#58b8ae'},t],
+['Stik Tok Bidan','old stick woman with a bun and a walking stick',{bl:'sanggul',tk:1,cr:1,rok:1,tp:'#c98ae0'},{...p,...t}],
+['Stik Budak Lastik','small stick boy with a tuft of hair',{rb:'jambul',tp:'#ffd23f',z:.72},b],
+['Stik Budak Tocang','small stick girl with pigtails',{bl:'ekor',rok:1,tp:'#ff7a9a',z:.72},{...p,...b}],
+['Stik Nelayan','stick fisherman with a cap',{tp2:'topi',tc:'#3f8ad0',tp:'#3f8ad0'}],
+['Stik Pendekar Silat','stick silat fighter with a red headband and strong shoulders',{gm:1.2,tali:1,tp:'#e8402a',z:1.08}],
+['Stik Penghulu','stick village head with a songkok',{tp2:'songkok',tp:'#d9a03a',cr:1,z:1.05}],
+['Stik Kak Ros','stick woman with long hair and a skirt',{bl:'panjang',rok:1,tp:'#e0508c'},p]]);
+J('sj_','stikjalan',{st:1,kp:[.92,1.06],wb:.9},[
+['Stik Pelari','running stick man with a green headband',{tali:1,tp:'#3fd08a'}],
+['Stik Pendaki','stick hiker with a walking pole and a beanie',{tp2:'kupluk',tk:1,tp:'#ff8a3d'}],
+['Stik Juara','stick champion with a crown',{tp2:'mahkota',tp:'#ffd23f',z:1.06}],
+['Stik Kerja Keras','strong stick worker with a cap',{gm:1.3,tp2:'topi',tc:'#ffb52f',tp:'#ffb52f',z:1.1}],
+['Stik Pelajar','stick student with glasses',{cr:1,rb:'jambul',tp:'#5f9aff'}],
+['Stik Usahawan','stick business woman with a ponytail',{bl:'kuda',rok:1,tp:'#ff6f91'},p],
+['Stik Pejuang','stick fighter with a flying purple cape',{jb:'#8a5cff',tali:1,tp:'#8a5cff',z:1.06}],
+['Stik Ustazah','stick teacher in a mint tudung',{td:'#4fd0b0',tp:'#4fd0b0',rok:1,cr:1},p],
+['Stik Mentor','old stick mentor with a beard',{jg:1,cr:1,tk:1,tp:'#c4ccd8'},t],
+['Stik Cilik Berani','tiny stick child with a cape',{jb:'#ff5a4d',rb:'jambul',tp:'#ff5a4d',z:.72},b]])}
 const semua={};for(const k in ORANG)semua[k]={n:ORANG[k].n,d:ORANG[k].d};for(const S of[HAI,LAUT])for(const k in S)semua[k]={n:S[k][0],d:S[k][1]};
-for(const k in semua)window.WATAK[k]={n:semua[k].n,g:k[0]==='k'?GK:k[0]==='s'?GS:ORANG[k]?G:HAI[k]?G+': haiwan':G+': laut',d:'2D flat cartoon: '+semua[k].d,a:{kind:'person'}};
+for(const k in semua)window.WATAK[k]={n:semua[k].n,g:ORANG[k]?.gr?ORANG[k].gr:k[0]==='k'?GK:k[0]==='s'?GS:ORANG[k]?G:HAI[k]?G+': haiwan':G+': laut',d:'2D flat cartoon: '+semua[k].d,a:{kind:'person',...(ORANG[k]?.j==='p'?{perempuan:1}:{}),...(ORANG[k]?.um?{um:ORANG[k].um}:{})}};
 /* ---------- watak 3D dipadankan apabila gaya ini dipakai ---------- */
 /* haiwan, raksasa dan robot: perbuatan baharu dipadankan */
 const AH={fix:'punch',eat:'sad',drink:'sad',sleep:'sad',phone:'think',call:'talk',read:'think',write:'think',work:'think',sweep:'dance',cook:'dance',carry:'walk',swim:'walk',pray:'sad',hug:'comfort',laugh:'cheer',clap:'cheer',angry:'power',search:'think',pickup:'sad',give:'comfort',bow:'sad',sing:'dance',throw:'punch',kneel:'sad',sick:'sad',stop:'scared'};
@@ -3781,34 +4229,34 @@ namaV=(k,n)=>{const g=T[k];return(g?.siluet||SETD.includes(g?.s)?DLM:LUAR)[n]?.[
 bilV=k=>{const g=T[k];return!g?0:g.siluet||SETD.includes(g.s)?DLM.length:g.s&&g.s!=='harian'?LUAR.length:0};
 /* b asas, k watak, s set, sh syot, g warna [cara, kuat, warna...], h paparan, bl kabur atas bawah, jd campuran 2D di atas 3D */
 const H2=['soft-light',.5],T={
-meja:{n:'Mainan Atas Meja',d:'Dua mainan berbual di atas meja, lampu bulat berkilau di belakang',c:'#b06bff',b:'clay',s:'meja',bl:.2,duduk:1,g:[['soft-light',.3,'#ff9ad0']],k:['robot','iman','adiksofea','hadi','lili','zikri','nani','samad','badut','boba','telur','pisang'],q:['robot','iman']},
-mejasolo:{n:'Mainan Bercakap',d:'Satu mainan bercakap terus kepada kamera, dekat dan hangat',c:'#ff9a3d',b:'clay',s:'mejasolo',solo:1,sh:'close',bl:.14,duduk:1,g:[['soft-light',.4,'#ffb45a']],k:['zikri','iman','adiksofea','hadi','lili','nani','samad','makteh','tokwan','wan','kevin','meiling'],q:['zikri']},
-podcast:{n:'Podcast Blok',d:'Seorang hos bercakap di studio podcast berdinding bata',c:'#d9694a',b:'low',s:'podcast',solo:1,sh:'medium',meja:1,duduk:1,h:'siaran',g:[['soft-light',.35,'#ffb070']],k:['faris','melati','samad','nora','kevin','devi','raju','safiya','polis','drsara','tokwan','makteh'],q:['faris']},
-podduo:{n:'Podcast Berdua',d:'Dua hos berbual berhadapan di meja studio',c:'#e0553f',b:'low',s:'podcast',duo:1,sh:'medium',meja:2,duduk:1,h:'siaran',g:[['soft-light',.35,'#ffb070']],k:['faris','melati','samad','nora','kevin','devi','raju','safiya','polis','drsara','tokwan','makteh'],q:['kevin','devi']},
-kota:{n:'Kota Mainan',d:'Bandar mainan berwarna ceria, kereta bergerak di jalan',c:'#5fd08a',b:'clay',s:'kota',bl:.22,k:MATA2,q:['hadi','lili']},
-kotaria:{n:'Kota Sibuk',d:'Bandar petang yang ramai dengan gerai dan kereta',c:'#ffab4a',b:'low',s:'kotaria',g:[['soft-light',.45,'#ff9a4a']],k:MATA2,q:['raju','devi']},
-harian:{n:'Cerita Harian',d:'Sekolah, rumah, kedai dan kampung dengan cahaya lembut',c:'#ff8f6a',b:'k3',s:'harian',g:[['soft-light',.35,'#ffc48a']],k:MATA2,q:['samad','makteh']},
-peta:{n:'Peta Bergerak',d:'Laluan bergerak atas peta, watak bercerita di bawah',c:'#4f8dff',b:'k3',s:'skrin',solo:1,sh:'medium',duduk:1,h:'peta',k:MATA2,q:['kevin']},
+meja:{n:'Mainan Atas Meja',d:'Dua mainan berbual di atas meja, lampu bulat berkilau di belakang',c:'#b06bff',b:'clay',s:'meja',bl:.2,duduk:1,g:[['soft-light',.3,'#ff9ad0']],k:WATAKGX.meja,q:['wmeja1','wmeja2']},
+mejasolo:{n:'Mainan Bercakap',d:'Satu mainan bercakap terus kepada kamera, dekat dan hangat',c:'#ff9a3d',b:'clay',s:'mejasolo',solo:1,sh:'close',bl:.14,duduk:1,g:[['soft-light',.4,'#ffb45a']],k:WATAKGX.mejasolo,q:['wmejasolo1']},
+podcast:{n:'Podcast Blok',d:'Seorang hos bercakap di studio podcast berdinding bata',c:'#d9694a',b:'low',s:'podcast',solo:1,sh:'medium',meja:1,duduk:1,h:'siaran',g:[['soft-light',.35,'#ffb070']],k:WATAKGX.podcast,q:['wpodcast1','wpodcast2']},
+podduo:{n:'Podcast Berdua',d:'Dua hos berbual berhadapan di meja studio',c:'#e0553f',b:'low',s:'podcast',duo:1,sh:'medium',meja:2,duduk:1,h:'siaran',g:[['soft-light',.35,'#ffb070']],k:WATAKGX.podduo,q:['wpodduo1','wpodduo2']},
+kota:{n:'Kota Mainan',d:'Bandar mainan berwarna ceria, kereta bergerak di jalan',c:'#5fd08a',b:'clay',s:'kota',bl:.22,k:WATAKGX.kota,q:['wkota1','wkota8']},
+kotaria:{n:'Kota Sibuk',d:'Bandar petang yang ramai dengan gerai dan kereta',c:'#ffab4a',b:'low',s:'kotaria',g:[['soft-light',.45,'#ff9a4a']],k:WATAKGX.kotaria,q:['wkotaria1','wkotaria2']},
+harian:{n:'Cerita Harian',d:'Sekolah, rumah, kedai dan kampung dengan cahaya lembut',c:'#ff8f6a',b:'k3',s:'harian',g:[['soft-light',.35,'#ffc48a']],k:WATAKGX.harian,q:['wharian1','wharian2']},
+peta:{n:'Peta Bergerak',d:'Laluan bergerak atas peta, watak bercerita di bawah',c:'#4f8dff',b:'k3',s:'skrin',solo:1,sh:'medium',duduk:1,h:'peta',k:WATAKGX.peta,q:['wpeta1']},
 kampunglp:{n:'Kampung 2D dalam 3D',d:'Watak kampung 2D berdiri di dunia 3D',c:'#9fd05a',b:'kg',jd:1,s:'harian',k:'kg',q:['k_awang','k_seri']},
-voxel:{n:'Blok Hangat',d:'Rumah, pokok dan awan daripada blok, cahaya pagi',c:'#c9d23f',b:'low',s:'blokdunia',g:[['soft-light',.45,'#ffcf6a']],k:MATA2,q:['tokwan','zikri']},
-kotakbesar:{n:'Kepala Kotak',d:'Muka kotak besar dekat kamera, ekspresi jelas, rumah hangat',c:'#ffb48a',b:'k3',s:'hangat',sh:'close',g:[['soft-light',.4,'#ffb08a']],k:['samad','faris','kevin','wafi','hadi','raju','lili','emi','nani','devi','makteh','tokwan'],q:['samad']},
-plaza:{n:'Plaza Petang',d:'Dataran berjubin, watak kepala bulat berkaki kurus',c:'#ff9f4a',b:'k3',s:'plaza',g:[['soft-light',.4,'#ffb45a']],k:'stik3',q:['stikmerah','stikbos']},
-stikkampung:{n:'Stik Kampung',d:'Orang lidi berkepala putih dalam kampung dan hutan 3D',c:'#8fd05f',b:'',jd:1,s:'harian',k:'stik',q:['s_songkok','s_stika']},
-pelita:{n:'Bayang Pelita',d:'Bayang hitam di tepi tingkap kuning, sunyi dan seram',c:'#ffb52f',b:'',siluet:1,k:'wayang',q:['b_tokki']},
-lirik:{n:'Muzik Berlirik',d:'Kata-kata cerita keluar besar seperti lirik lagu',c:'#ff7ab8',b:'low',s:'lirik',h:'lirik',g:[['soft-light',.35,'#ff9ad0']],k:MATA2,q:['lili','hadi']},
-stikjalan:{n:'Stikman Motivasi',d:'Stikman di hutan senja, sesuai untuk kata semangat',c:'#c96a5a',b:'',jd:1,s:'jalan',g:[['soft-light',.4,'#ff8a5a']],k:'stik',q:['s_topi']},
-layar:{n:'Skrin Aplikasi',d:'Cerita keluar sebagai mesej dalam telefon',c:'#ff4f7a',b:'k3',s:'skrin',solo:1,sh:'medium',duduk:1,h:'layar',k:MATA2,q:['emi']},
+voxel:{n:'Blok Hangat',d:'Rumah, pokok dan awan daripada blok, cahaya pagi',c:'#c9d23f',b:'low',s:'blokdunia',g:[['soft-light',.45,'#ffcf6a']],k:WATAKGX.voxel,q:['wvoxel1','wvoxel2']},
+kotakbesar:{n:'Kepala Kotak',d:'Muka kotak besar dekat kamera, ekspresi jelas, rumah hangat',c:'#ffb48a',b:'k3',s:'hangat',sh:'close',g:[['soft-light',.4,'#ffb08a']],k:WATAKGX.kotakbesar,q:['wkotakbesar1','wkotakbesar2']},
+plaza:{n:'Plaza Petang',d:'Dataran berjubin, watak kepala bulat berkaki kurus',c:'#ff9f4a',b:'k3',s:'plaza',g:[['soft-light',.4,'#ffb45a']],k:WATAKGX.plaza,kw:'stik3',q:['wplaza1','wplaza2']},
+stikkampung:{n:'Stik Kampung',d:'Orang lidi berkepala putih dalam kampung dan hutan 3D',c:'#8fd05f',b:'',jd:1,s:'harian',k:W2D.stikkampung,kw:'stik',q:['sk_1','sk_2']},
+pelita:{n:'Bayang Pelita',d:'Bayang hitam di tepi tingkap kuning, sunyi dan seram',c:'#ffb52f',b:'',siluet:1,k:[...W2D.pelita,'b_harimau','b_kancil','b_gajah','b_burung'],kw:'wayang',q:['wp_1']},
+lirik:{n:'Muzik Berlirik',d:'Kata-kata cerita keluar besar seperti lirik lagu',c:'#ff7ab8',b:'low',s:'lirik',h:'lirik',g:[['soft-light',.35,'#ff9ad0']],k:WATAKGX.lirik,q:['wlirik1','wlirik2']},
+stikjalan:{n:'Stikman Motivasi',d:'Stikman di hutan senja, sesuai untuk kata semangat',c:'#c96a5a',b:'',jd:1,s:'jalan',g:[['soft-light',.4,'#ff8a5a']],k:W2D.stikjalan,kw:'stik',q:['sj_2']},
+layar:{n:'Skrin Aplikasi',d:'Cerita keluar sebagai mesej dalam telefon',c:'#ff4f7a',b:'k3',s:'skrin',solo:1,sh:'medium',duduk:1,h:'layar',k:WATAKGX.layar,q:['wlayar1']},
 permainan:{n:'Haiwan Mod Permainan',d:'Haiwan seperti watak permainan, ada tahap dan bar tenaga',c:'#ffe04a',b:'',jd:1,s:'padangkuning',h:'game',hw:1,k:['b_kucing','b_harimau','b_gajah','b_kancil','b_arnab','b_beruang','b_lembu','b_ayam','b_katak','b_tikus','b_burung','b_anjing','b_itik','b_kambing','b_jerung','b_penyu'],q:['b_harimau','b_kancil']},
-figurbulat:{n:'Figur Bulat Hangat',d:'Figur lembut dalam rumah berwarna tanah',c:'#d9804a',b:'clay',s:'hangat',g:[['soft-light',.5,'#e89050']],k:['safiya','wafi','makteh','samad','nora','hadi','lili','emi','tokwan','wan','iman','adiksofea'],q:['safiya','wafi']},
-bloksinema:{n:'Blok Sinematik',d:'Blok dengan cahaya filem, latar kabur dan jalur hitam',c:'#5a6ad0',b:'low',s:'senja',bl:.26,jalur:1,g:[['soft-light',.55,'#3f5aa8'],['screen',.1,'#ff9a4a']],k:MATA2,q:['faris','polis']},
-figursenja:{n:'Figur Senja',d:'Bandar senja, lampu jalan mula menyala',c:'#b48ad0',b:'k3',s:'senja',g:[['soft-light',.35,'#ffa87a']],k:MATA2,q:['nora','kevin']},
-duniablok:{n:'Dunia Blok Gua',d:'Gua batu dan obor, seperti permainan membina blok',c:'#6fae5a',b:'low',s:'batu',pk:300,h:'jiwa',k:['wirabintang',...MATA2.slice(0,14)],q:['wirabintang','monster']},
-chibitoon:{n:'Chibi Aura',d:'Cincin cahaya kuasa keluar pada saat paling hebat',c:'#7a8aff',b:'k3',s:'harian',h:'aura',g:[['overlay',.18,'#8a9aff']],k:['wirabintang',...MATA2],q:['wirabintang']},
-vinyl:{n:'Bandar Vinyl',d:'Mainan berkilat di bandar tanah liat, syiling bertambah',c:'#c9703f',b:'k3',s:'terakota',bl:.18,h:'syiling',g:[['soft-light',.45,'#e88a50']],k:MATA2,q:['raju','meiling']},
-sawah:{n:'Desa Sawah',d:'Orang kampung di tengah sawah padi yang menguning',c:'#a8d04a',b:'kg',jd:1,s:'sawah',k:'kg',q:['k_tok','k_nek']},
-kisah25:{n:'Kisah Malam 2.5D',d:'Watak 2D di rumah 3D, lampu hangat dan malam biru',c:'#4f7ab0',b:'',jd:1,s:'rumahmalam',g:[['soft-light',.45,'#3f5aa0']],k:'kertas',q:['b_opah','b_acik']},
-chibihangat:{n:'Chibi Hangat',d:'Kepala bulat, warna lembut dan kad tempat',c:'#ff8a6a',b:'clay',s:'harian',h:'kad',g:[['soft-light',.4,'#ffb07a']],k:['tokwan','wan','samad','makteh','iman','adiksofea','hadi','lili','emi','wafi','nani','zikri'],q:['tokwan','wan']},
-rumahan:{n:'Figur Rumah',d:'Drama keluarga di ruang tamu, dekat dan tenang',c:'#b9784a',b:'k3',s:'hangat',bl:.16,g:[['soft-light',.5,'#c98050'],['multiply',.12,'#5a3a2a']],k:['makteh','samad','nora','faris','safiya','wafi','emi','hadi','lili','tokwan','wan','melati'],q:['makteh','faris']}};
+figurbulat:{n:'Figur Bulat Hangat',d:'Figur lembut dalam rumah berwarna tanah',c:'#d9804a',b:'clay',s:'hangat',g:[['soft-light',.5,'#e89050']],k:WATAKGX.figurbulat,q:['wfigurbulat1','wfigurbulat2']},
+bloksinema:{n:'Blok Sinematik',d:'Blok dengan cahaya filem, latar kabur dan jalur hitam',c:'#5a6ad0',b:'low',s:'senja',bl:.26,jalur:1,g:[['soft-light',.55,'#3f5aa8'],['screen',.1,'#ff9a4a']],k:WATAKGX.bloksinema,q:['wbloksinema1','wbloksinema2']},
+figursenja:{n:'Figur Senja',d:'Bandar senja, lampu jalan mula menyala',c:'#b48ad0',b:'k3',s:'senja',g:[['soft-light',.35,'#ffa87a']],k:WATAKGX.figursenja,q:['wfigursenja1','wfigursenja2']},
+duniablok:{n:'Dunia Blok Gua',d:'Gua batu dan obor, seperti permainan membina blok',c:'#6fae5a',b:'low',s:'batu',pk:300,h:'jiwa',k:WATAKGX.duniablok,q:['wduniablok1','wduniablok2']},
+chibitoon:{n:'Chibi Aura',d:'Cincin cahaya kuasa keluar pada saat paling hebat',c:'#7a8aff',b:'k3',s:'harian',h:'aura',g:[['overlay',.18,'#8a9aff']],k:WATAKGX.chibitoon,q:['wchibitoon1']},
+vinyl:{n:'Bandar Vinyl',d:'Mainan berkilat di bandar tanah liat, syiling bertambah',c:'#c9703f',b:'k3',s:'terakota',bl:.18,h:'syiling',g:[['soft-light',.45,'#e88a50']],k:WATAKGX.vinyl,q:['wvinyl1','wvinyl2']},
+sawah:{n:'Desa Sawah',d:'Orang kampung di tengah sawah padi yang menguning',c:'#a8d04a',b:'kg',jd:1,s:'sawah',k:[...W2D.sawah,'b_kucing','b_ayam','b_kambing','b_lembu'],q:['ws_1','ws_4']},
+kisah25:{n:'Kisah Malam 2.5D',d:'Watak 2D di rumah 3D, lampu hangat dan malam biru',c:'#4f7ab0',b:'',jd:1,s:'rumahmalam',g:[['soft-light',.45,'#3f5aa0']],k:[...W2D.kisah25,'b_kucing','b_burung'],q:['wm_1','wm_4']},
+chibihangat:{n:'Chibi Hangat',d:'Kepala bulat, warna lembut dan kad tempat',c:'#ff8a6a',b:'clay',s:'harian',h:'kad',g:[['soft-light',.4,'#ffb07a']],k:WATAKGX.chibihangat,q:['wchibihangat1','wchibihangat2']},
+rumahan:{n:'Figur Rumah',d:'Drama keluarga di ruang tamu, dekat dan tenang',c:'#b9784a',b:'k3',s:'hangat',bl:.16,g:[['soft-light',.5,'#c98050'],['multiply',.12,'#5a3a2a']],k:WATAKGX.rumahan,q:['wrumahan1','wrumahan2']}};
 /* kanvas bantu */
 const KV={},kv2=(n,w,h)=>{const a=KV[n]??=document.createElement('canvas');if(a.width!==w||a.height!==h){a.width=w;a.height=h}const x=a.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.imageSmoothingEnabled=true;x.filter='none';return[a,x]};
 const kt9=(x,a,b,w,h,r,f)=>{x.beginPath();x.roundRect(a,b,w,h,r);x.fillStyle=f;x.fill()},FN='"Plus Jakarta Sans","Inter",system-ui,sans-serif',tl=(x,t,a,b,sz,f,al='left',w=800)=>{x.font=`${w} ${sz}px ${FN}`;x.textAlign=al;x.textBaseline='middle';x.fillStyle=f;x.fillText(t,a,b)};
@@ -3861,9 +4309,10 @@ return{T,lukis,bilV,namaV,GV:null,KATA:null,dua:Object.keys(T).filter(k=>T[k].jd
 for(const k of GX.dua)DUA.push(k);for(const k of GX.tiga)G3[k]=GX.T[k].b;
 R3.render=(s,u,sec,W,H,mv,look,live,deko)=>GX.T[look]?GX.lukis(s,u,sec,W,H,mv,look,live,deko):G3[look]&&!(s.actors||[]).some(a=>semua[a.kind])?pasca3(r0(s,u,sec,W,H,mv,G3[look],live,deko),look,W,H,u):DUA.includes(look)||/^b_bengkel|^k_/.test(s.place)||(s.actors||[]).some(a=>semua[a.kind])?render(s,u,sec,W,H,mv,look,live,deko):r0(s,u,sec,W,H,mv,look,live,deko);R3.potret=(k,sz,u)=>semua[k]?potret(k,sz,u):p0(k,sz,u);
 const BALIK={k_awang:'hadi',k_seri:'lili',k_bidin:'wafi',k_rosnah:'emi',k_limah:'makteh',k_seman:'samad',k_tok:'tokwan',k_nek:'wan'};for(const k in PT3)BALIK[PT3[k]]??=k;Object.assign(BALIK,{b_acik:'hadi',b_minah:'lili',b_pian:'wafi',b_leha:'emi',b_mei:'nani',b_kucing:'cat',b_putih:'langsuir',b_cong:'pocong'});
+{const D2={pb:['b_minah','b_mei'],pt:['b_opah'],p:['b_leha','b_anita','b_senah','b_zah'],lb:['b_acik'],lt:['b_tokki'],l:['b_pian','b_dolah','b_joe','b_raju']},D3={pb:['lili','nani'],pt:['wan'],p:['emi','safiya','nora','makteh'],lb:['hadi','zikri'],lt:['tokwan'],l:['wafi','samad','faris','kevin']},q=(a,T,k)=>{const A=T[(a.perempuan?'p':'l')+(a.um||'')];return A[(+k.match(/\d+$/)||0)%A.length]};for(const k in window.WATAK){const w=window.WATAK[k];if(w.gx)PT3[k]=q(w.a,D2,k);else if(ORANG[k]?.gr)BALIK[k]=q(w.a,D3,k)}}
 /* watak Geng Bulat ditukar kepada watak kampung apabila gaya ini dipakai */
 const KK={b_acik:'k_awang',b_minah:'k_seri',b_pian:'k_bidin',b_leha:'k_rosnah',b_dolah:'k_seman',b_senah:'k_limah',b_tokki:'k_tok',b_opah:'k_nek',b_boy:'k_man',b_joe:'k_salleh'};
-return{GX,DUA,G3,KK,GK,G,AKN,AH,M3:{fix:'sit',eat:'sit',drink:'talk',sleep:'sit',phone:'think',call:'talk',read:'sit',write:'sit',work:'sit',sweep:'walk',cook:'talk',carry:'walk',swim:'walk',pray:'think',hug:'comfort',laugh:'cheer',clap:'cheer',angry:'point',search:'think',pickup:'sit',give:'point',bow:'sad',sing:'dance',throw:'punch',kneel:'sit',sick:'sad',stop:'scared'},NP:{fix:'Membaiki',eat:'Makan',drink:'Minum',sleep:'Tidur',phone:'Main telefon',call:'Menelefon',read:'Membaca',write:'Menulis',work:'Guna komputer',sweep:'Menyapu',cook:'Memasak',carry:'Angkat barang',swim:'Berenang',pray:'Berdoa',hug:'Memeluk',laugh:'Ketawa',clap:'Bertepuk',angry:'Marah',search:'Mencari',pickup:'Ambil barang',give:'Beri hadiah',bow:'Tunduk salam',sing:'Menyanyi',throw:'Membaling',kneel:'Berlutut',sick:'Sakit',stop:'Terkejut'},GR:[GS,GK,G,G+': haiwan',G+': laut'],balik:k=>semua[k]?(BALIK[k]&&R3.KINDS.includes(BALIK[k])?BALIK[k]:HAI[k]||LAUT[k]?'mouse':'person'):k,ada:k=>!!semua[k],peta,render,PIL,ORANG,HAI,LAUT,PL,DP}})();
+return{GX,DUA,G3,KK,GK,G,AKN,AH,M3:{fix:'sit',eat:'sit',drink:'talk',sleep:'sit',phone:'think',call:'talk',read:'sit',write:'sit',work:'sit',sweep:'walk',cook:'talk',carry:'walk',swim:'walk',pray:'think',hug:'comfort',laugh:'cheer',clap:'cheer',angry:'point',search:'think',pickup:'sit',give:'point',bow:'sad',sing:'dance',throw:'punch',kneel:'sit',sick:'sad',stop:'scared'},NP:{fix:'Membaiki',eat:'Makan',drink:'Minum',sleep:'Tidur',phone:'Main telefon',call:'Menelefon',read:'Membaca',write:'Menulis',work:'Guna komputer',sweep:'Menyapu',cook:'Memasak',carry:'Angkat barang',swim:'Berenang',pray:'Berdoa',hug:'Memeluk',laugh:'Ketawa',clap:'Bertepuk',angry:'Marah',search:'Mencari',pickup:'Ambil barang',give:'Beri hadiah',bow:'Tunduk salam',sing:'Menyanyi',throw:'Membaling',kneel:'Berlutut',sick:'Sakit',stop:'Terkejut'},GR:[GS,GK,G,G+': haiwan',G+': laut',...new Set(Object.values(ORANG).map(o=>o.gr).filter(Boolean))],balik:k=>semua[k]?(BALIK[k]&&R3.KINDS.includes(BALIK[k])?BALIK[k]:HAI[k]||LAUT[k]?'mouse':'person'):k,ada:k=>!!semua[k],peta,render,PIL,ORANG,HAI,LAUT,PL,DP}})();
 </script>
 <script>
 /* Cerita siap yang dimasukkan sekali ke dalam "Video saya". */
@@ -4884,10 +5333,10 @@ const KUM=['Paling sesuai','Seram','Gembira','Merdu','Drama','Suara simpanan'],i
 const PENC={sedih:'mawar',tenang:'seri',seram:'harun',misteri:'harun',wira:'tuah',semangat:'adam',kelakar:'aisyah',ceria:'aisyah'};
 /* suara untuk watak 3D ikut jantina dan umur */
 const LELAKI=['danial','adam','razak'],PEREMPUAN=['aisyah','farah','nadia'];
-const suaraWatak=(q,n)=>{const w=window.WATAK?.[q],a=w?.a||{},h=a.hair;if(a.muncung)return n%2?'aisyah':'cahaya';if(a.kotak===1&&!a.float&&!/^Adik /.test(w.n))return a.perempuan?'cahaya':'danial';const p=a.perempuan||a.dress||['tudung','long','pony','bun'].includes(h),nm=w?.n||'',tua=a.tua>.7||/^(Nenek|Datuk|Mak |Pak |Tok )/.test(nm);if(w?.g==='Budak'||/^Adik /.test(nm)||/^(haris|mira2)$/.test(q))return p?'cahaya':'danial';if(w?.g==='Seram')return p?'siti':'harun';if(tua)return p?'mawar':'idris';if(!w||['Kelakar','Haiwan'].includes(w.g))return n%2?'aisyah':'cahaya';return(p?PEREMPUAN:LELAKI)[n%3]};
+const suaraWatak=(q,n)=>{const w=window.WATAK?.[q],a=w?.a||{},h=a.hair;if(a.muncung)return n%2?'aisyah':'cahaya';if(a.kotak===1&&!a.float&&!/^Adik /.test(w.n))return a.perempuan?'cahaya':'danial';const p=a.perempuan||a.dress||['tudung','long','pony','bun'].includes(h),nm=w?.n||'',tua=a.tua>.7||a.um==='t'||/^(Nenek|Datuk|Mak |Pak |Tok )/.test(nm);if(w?.g==='Budak'||a.um==='b'||/^Adik /.test(nm)||/^(haris|mira2)$/.test(q))return p?'cahaya':'danial';if(w?.g==='Seram')return p?'siti':'harun';if(tua)return p?'mawar':'idris';if(!w||['Kelakar','Haiwan'].includes(w.g))return n%2?'aisyah':'cahaya';return(p?PEREMPUAN:LELAKI)[n%3]};
 /* suara Gemini: satu video = satu permintaan. Pencerita dan suara watak dipilih, dan perasaan setiap ayat ikut adegan */
 const GPEN={sedih:'gsayu',tenang:'gkasih',seram:'gtok',misteri:'gtok',wira:'gwira',semangat:'gmadu',kelakar:'glawak',ceria:'gceria'};
-const jantina=q=>{const w=window.WATAK?.[q],a=w?.a||{};return a.perempuan||a.dress||['tudung','long','pony','bun'].includes(a.hair)||/^b_(minah|leha|mei|anita|zah|putih|senah|opah|mimi|puteri|ponti|nenek|merah|pengantin)|^k_(seri|rosnah|limah|nek)|^s_(stika|comel|tudung|nek|hantu|ponti|kebaya)|^stikgadis/.test(q)?'p':'l'},budak=q=>/^k_(awang|seri)$|^s_(kecil|comel)$/.test(q)||window.WATAK?.[q]?.a?.kotak===1||/^Adik /.test(window.WATAK?.[q]?.n||'');
+const jantina=q=>{const w=window.WATAK?.[q],a=w?.a||{};return a.perempuan||a.dress||['tudung','long','pony','bun'].includes(a.hair)||/^b_(minah|leha|mei|anita|zah|putih|senah|opah|mimi|puteri|ponti|nenek|merah|pengantin)|^k_(seri|rosnah|limah|nek)|^s_(stika|comel|tudung|nek|hantu|ponti|kebaya)|^stikgadis/.test(q)?'p':'l'},budak=q=>/^k_(awang|seri)$|^s_(kecil|comel)$/.test(q)||window.WATAK?.[q]?.a?.kotak===1||window.WATAK?.[q]?.a?.um==='b'||/^Adik /.test(window.WATAK?.[q]?.n||'');
 let suaraMati={};
 const bahagiG=(s,q)=>{const A=s.d3?.actors||[];let n=0;return s.say.trim().split(/([“"][^”"]+[”"])/).map(y=>y.trim()).filter(y=>/[\p{L}\p{N}]/u.test(y)).map(y=>{if(!/^[“"]/.test(y))return{x:y,v:q,i:-1};const i=A.length?((s.d3.bicara>=0?s.d3.bicara:0)+n++)%A.length:0;const tg=P.emo==='0'||s.emo!=null?'':EMOSI.tag(y,s,A[i]?.seq?.at(-1)||A[i]?.pose);return{x:(tg?tg+' ':'')+y.replace(/[”“"]/g,''),v:q,i,p:1,q:A[i]?.kind}})};
 const gunaG=v=>isG(k(v))&&!suaraMati.g;
@@ -5207,7 +5656,7 @@ Reply with only JSON: {"title":string,"post":string (caption for social media wi
 /* ---------- senarai adegan ---------- */
 const KA=window.WATAK||{},KN={cat:'Kucing',dog:'Anjing',rabbit:'Arnab',bear:'Beruang',fox:'Musang',mouse:'Tikus',panda:'Panda',cow:'Lembu',monkey:'Monyet',chick:'Anak ayam',frog:'Katak',dino:'Dinosaur',monster:'Raksasa comel',robot:'Robot',elephant:'Gajah',lion:'Singa',person:'Orang biasa',...Object.fromEntries(Object.entries(KA).map(([k,v])=>[k,v.n]))};
 const KND=()=>R3.KINDS.filter(k=>BULAT.ada(k)===(d2(sty)));
-const GRP=[...BULAT.GR,'Mata bulat','Cantik','Realistik','Ciptaan saya','Budak','Dewasa','Wira','Orang','Seram','Kelakar','Stikman','Haiwan','Gambar saya'],grp=k=>KA[k]?.g||(k==='person'?'Orang':'Haiwan'),pt={};
+const GRP=[...BULAT.GR,'Mata bulat','Cantik','Realistik','Ciptaan saya','Budak','Dewasa','Wira','Orang','Seram','Kelakar','Stikman','Haiwan',...new Set(Object.values(KA).filter(v=>v.gx).map(v=>v.g)),'Gambar saya'],grp=k=>KA[k]?.g||(k==='person'?'Orang':'Haiwan'),pt={};
 const hidupW=(im,k)=>{if(KA[k]||k.length<12)HIDUP.tukar(im,150,172,(x,u)=>{const r=R3.potret(k,110,u);if(r)potong(x,r,k)})};HIDUP.sibuk(()=>!dipulih||playing||!!recd||!!gen||SN.kerja());setTimeout(()=>dipulih=true,8000);
 const potong=(x,r,k)=>KA[k]?.a?.kotak?x.drawImage(r,r.width*.13,r.height*.09,r.width*.74,r.height*.74,0,0,150,172):x.drawImage(r,0,0,150,172);
 function face3(k){if(!pt[k]){const c=document.createElement('canvas');c.width=150;c.height=172;const r=window.R3?.potret(k);if(r)potong(c.getContext('2d'),r,k);pt[k]=c.toDataURL('image/jpeg',.8)}return pt[k]}
@@ -5318,21 +5767,21 @@ pks:()=>['wirabintang','hadi','iman','adiksofea','kevin','meiling','raju','devi'
 k3:()=>R3.KINDS.filter(k=>KA[k]?.g==='Mata bulat'),clay:()=>R3.KINDS.filter(k=>['Cantik','Kelakar'].includes(KA[k]?.g)),low:blokM,r2:()=>R3.KINDS.filter(k=>/^b_/.test(k)&&!/^b_(ponti|toyol|nenek|merah|pengantin|lembaga)$/.test(k))},
 /* gaya lama kekal mengikut cerita; gaya baharu hanya guna watak yang ditunjukkan */
 seramK=()=>/^Seram/.test($('kind')?.value||''),HANTU={stik:['s_ponti','s_hantu','s_toyol','s_kebaya','s_bayang'],stik3:['stikponti','stikhantu','stiktoyol','stiknenek','stikbayang'],d2:['b_ponti','b_putih','b_cong','b_toyol','b_nenek','b_merah','b_pengantin','b_lembaga'],d3:['langsuir','pocong','nenekputih','pengantin','gaunmerah','penunggu','toyol','jurubayang','ponti','sunyi','sunyidarah','lentera','selimut','patung','drakul','zombi','mumia','rangka','labu','serigala']},
-hantuG=(k=sty)=>(HANTU[k]||HANTU[BULAT.GX.T[k]?.k]||HANTU[d2(k)?'d2':'d3']).filter(x=>KN[x]&&R3.KINDS.includes(x)),
+hantuG=(k=sty)=>(HANTU[k]||HANTU[BULAT.GX.T[k]?.kw||BULAT.GX.T[k]?.k]||HANTU[d2(k)?'d2':'d3']).filter(x=>KN[x]&&R3.KINDS.includes(x)),
 /* hantu yang sama dalam dunia stikman */
 KEMBAR=(()=>{const o={};for(const[a,b,c]of[['s_ponti','stikponti','ponti langsuir sunyidarah b_ponti gaunmerah pengantin b_merah b_pengantin'],['s_toyol','stiktoyol','toyol b_toyol'],['s_kebaya','stiknenek','nenekputih b_nenek'],['s_bayang','stikbayang','penunggu jurubayang lentera b_lembaga drakul'],['s_hantu','stikhantu','sunyi b_putih pocong b_cong selimut zombi mumia rangka patung']]){for(const x of[...c.split(' '),b])(o[x]??={}).stik=a;for(const x of[...c.split(' '),a])(o[x]??={}).stik3=b}return o})(),
 WGX=(()=>{for(const[k,g]of Object.entries(BULAT.GX.T))WG[k]=typeof g.k==='string'?()=>WG[g.k]():()=>g.k})(),
 WGTET=k=>GBARU.includes(k),ahli=(k=sty)=>{const H=k===sty&&seramK()&&!(d2(k)&&/^(haiwan|laut)$/.test(gbs))?hantuG(k):[],A=ahliAsas(k).filter(x=>!H.includes(x));return[...H.slice(0,8),...A,...H.slice(8)]},ahliAsas=(k=sty)=>[...new Set(k===sty&&d2(k)&&gbs==='haiwan'?Object.keys(BULAT.HAI):k===sty&&d2(k)&&gbs==='laut'?Object.keys(BULAT.LAUT):WG[k]?.()||[])].filter(x=>KN[x]&&R3.KINDS.includes(x));
 const sifat=k=>({h:!KA[k]||!!BULAT.HAI[k]||!!BULAT.LAUT[k]||/^(oyen|koko|putih|bobo|gebu)$/.test(k),n:!!BULAT.ORANG[k]?.a.hantu||KA[k]?.g==='Seram'||/^sunyi|^stik(hantu|ponti|toyol|nenek|bayang)$/.test(k),p:SN.jantina(k)==='p'||/^(dahlia|hana|lina|emi|lela|nana|mei|boba)$/.test(k),
- b:SN.budak(k)||/^(b_acik|b_minah|b_mei|b_pian|s_kecil|s_comel|k_awang|k_seri|hadi|lili|iman|adiksofea|zikri|nani)$/.test(k),t:/^(b_tokki|b_opah|k_tok|k_nek|s_tok|s_nek|tokwan|wan|datuk|nenda|nenekputih|paklong)$/.test(k),w:/wira|puteri|raja|polis|_din$|^(durian|wau|ombak|kilat|bayu)$/.test(k),x:['Kelakar'].includes(KA[k]?.g)||/^(b_gong|b_tin)$/.test(k)});
+ b:SN.budak(k)||/^(b_acik|b_minah|b_mei|b_pian|s_kecil|s_comel|k_awang|k_seri|hadi|lili|iman|adiksofea|zikri|nani)$/.test(k),t:/^(b_tokki|b_opah|k_tok|k_nek|s_tok|s_nek|tokwan|wan|datuk|nenda|nenekputih|paklong)$/.test(k)||KA[k]?.a.um==='t',w:/wira|puteri|raja|polis|_din$|^(durian|wau|ombak|kilat|bayu)$/.test(k),x:['Kelakar'].includes(KA[k]?.g)||/^(b_gong|b_tin)$/.test(k)});
 /* watak paling serupa dalam gaya ini: jantina, umur, hantu atau wira */
 const cocok=(k,C,guna)=>{const a=sifat(k);let r=null,m=-1e9;C.forEach((q,i)=>{if(guna?.has(q))return;const b=sifat(q);if(b.h||a.n!==b.n)return;const v=(a.p===b.p)*8+(a.b===b.b)*4+(a.t===b.t)*4+(a.w===b.w)*3-(b.x&&!a.x)*9+(BULAT.KK[k]===q)*20-i*.05;if(v>m){m=v;r=q}});return r};
-const ikutAhli=S=>{if(!WGTET(sty))return;const C=[...new Set([...ahli(),...hantuG()])],set=pkSendiri&&pk.some(k=>C.includes(k))?pk:C,K=[...new Set(S.flatMap(s=>(s.d3?.actors||[]).map(a=>a.kind)))],guna=new Set(K.filter(k=>C.includes(k))),t={};for(const k of K){if(C.includes(k)||R3.IMG[k]||pkSendiri&&pk.includes(k)||sifat(k).h)continue;const kb=KEMBAR[k]?.[typeof BULAT.GX.T[sty]?.k==='string'?BULAT.GX.T[sty].k:sty],q=BULAT.GX.T[sty]?.hw&&!pkSendiri?C.find(x=>!guna.has(x)&&sifat(x).h)||'':(kb&&C.includes(kb)&&!guna.has(kb)?kb:'')||cocok(k,set,guna)||cocok(k,C,guna);if(q){t[k]=q;guna.add(q)}}
+const ikutAhli=S=>{if(!WGTET(sty))return;const C=[...new Set([...ahli(),...hantuG()])],set=pkSendiri&&pk.some(k=>C.includes(k))?pk:C,K=[...new Set(S.flatMap(s=>(s.d3?.actors||[]).map(a=>a.kind)))],guna=new Set(K.filter(k=>C.includes(k))),t={};for(const k of K){if(C.includes(k)||R3.IMG[k]||pkSendiri&&pk.includes(k)||sifat(k).h)continue;const kb=KEMBAR[k]?.[BULAT.GX.T[sty]?.kw||(typeof BULAT.GX.T[sty]?.k==='string'?BULAT.GX.T[sty].k:sty)],q=BULAT.GX.T[sty]?.hw&&!pkSendiri?C.find(x=>!guna.has(x)&&sifat(x).h)||'':(kb&&C.includes(kb)&&!guna.has(kb)?kb:'')||cocok(k,set,guna)||cocok(k,C,guna);if(q){t[k]=q;guna.add(q)}}
  for(const s of S)for(const a of s.d3?.actors||[])if(t[a.kind]){a.kind=t[a.kind];}};
 /* gambar watak dilukis dalam gaya yang dipilih */
 const mukaS={},mukaGaya=(k,u=.6)=>{const D=d2(sty),n=sifat(k).n,p=D?{place:{kg:n?'malam':'k_sawah',stik:'malam',wayang:'kampung',neon:'bandar',komik:'bandar',conteng:'sekolah',kertas:'n_sakura'}[sty]||(BULAT.LAUT[k]?'dasar':n?'kubur':'padang')}:R3.place(sty==='sinema'?'hutan':sty==='pks'?'pantai':'taman');return R3.render({...p,shot:'medium',props:[],...(n&&seramK()?{takut:1,...(D?{}:{light:'night'})}:{}),actors:[{kind:k,pose:n?'stand':'wave',pos:[0,0]}]},u,60,272,310,'none',(q=>q?q.siluet?'wayang':q.b:sty)(BULAT.GX.T[sty]))},
 /* dekatkan supaya muka dan baju nampak jelas dalam kotak kecil */
-tampalMuka=(x,r,k)=>{const tg=KA[k]?.a?.real,z=tg?1.75:1.62,w=r.width/z,h=r.height/z;x.drawImage(r,(r.width-w)/2,(r.height-h)*(tg?.2:.56),w,h,0,0,168,192)};
+tampalMuka=(x,r,k)=>{const tg=KA[k]?.a?.real,z=tg?1.75:1.62,w=r.width/z,h=r.height/z;x.drawImage(r,(r.width-w)/2,(r.height-h)*(tg?.2:KA[k]?.gx||BULAT.ORANG[k]?.gr?.42:.56),w,h,0,0,168,192)};
 /* latar pilihan setiap gaya: ikut cerita, latar khas gaya, foto sendiri, kemudian tempat sebenar; sehingga 30 */
 const LATAR3=['bilik','kampung','bandar','pantai','taman','pasar','n_sakura','hutan','sekolah','istana','malam','n_kota','dapur','kedai','n_tasik','n_gunung','n_tanglung','n_aurora','n_pelangi','n_luruh','n_lavender','n_matahari','n_senja','n_ajaib','n_awan','n_pantai','n_kotasenja','n_bintang','n_bungaapi','salji'],
 senaraiLatar=()=>{const n=BULAT.GX.bilV(sty),K=d2(sty)&&!BULAT.GX.T[sty]?.jd?Object.keys(BULAT.PIL):LATAR3.filter(v=>R3.PLACES.includes(v));return['auto_n',...Array.from({length:n},(_,i)=>'gx:'+i),...(MY.bg||[]).slice(0,3).map(b=>b.id),...K].slice(0,30)};
@@ -5461,7 +5910,7 @@ const NF=new Set('nina ana anis aina aini aisyah aishah siti sarah sara mira ami
 const perempuan=w=>NF.has(w)||(!NL.has(w)&&/(ah|a|i|ina|ira|iti|nur|wati|ie|yn|in)$/.test(w));
 const kocok=(L,n)=>L.map((x,i)=>[Math.abs(Math.sin((i+1)*12.9898+n*78.233)*43758.5453)%1,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 /* gaya Geng Bulat 2D: watak dan tempatnya sendiri */
-const ORGB=[...[['b_paus','ikan paus|paus'],['b_jerung','jerung|ikan jerung|yu'],['b_lumba','lumba-lumba|dolphin'],['b_buntal','buntal|ikan buntal'],['b_kudalaut','kuda laut'],['b_sotong','sotong|gurita'],['b_obor','obor-obor|ubur-ubur'],['b_bintang','tapak sulaiman'],['b_ketam','ketam'],['b_udang','udang'],['b_penyu','penyu|kura-kura'],['b_ikan','ikan(?! paus| jerung| buntal)'],['b_kambing','kambing|biri-biri'],['b_itik','itik|angsa'],['b_burung','burung'],['b_kancil','kancil|sang kancil|rusa'],['b_harimau','harimau|singa'],['b_wira','wira|adiwira']].map(([k,x])=>[k,kata(x)]),...ORG3.map(([k,r])=>[BULAT.peta(k),r]).filter(o=>!['b_kancil','b_harimau'].includes(o[0]))],TPTB=[['b_bengkel',kata('bengkel|mekanik|baiki motor|baiki kereta')],...[...TPT3].map(o=>o[0]==='pantai'?['pantai',kata('pantai|tepi laut|pasir|ombak|perahu|nelayan|memancing')]:o),['laut',kata('laut|lautan|ikan|jerung|paus|sotong|terumbu')]],KOLAM={campur:['b_acik','b_minah','b_pian','b_leha','b_boy','b_mei','b_raju','b_anita'],orang:['b_acik','b_minah','b_pian','b_leha','b_boy','b_mei','b_raju','b_anita'],haiwan:Object.keys(BULAT.HAI),laut:Object.keys(BULAT.LAUT)},NMB=(()=>{const o={};for(const k in BULAT.ORANG){if(/^s_|^b_(ponti|toyol|nenek|merah|pengantin|lembaga)$/.test(k))continue;const n=BULAT.ORANG[k].n.toLowerCase().split(' ').at(-1);if(n.length>2&&!['bungkus','putih','bengkel'].includes(n))o[n]=k}return o})();
+const ORGB=[...[['b_paus','ikan paus|paus'],['b_jerung','jerung|ikan jerung|yu'],['b_lumba','lumba-lumba|dolphin'],['b_buntal','buntal|ikan buntal'],['b_kudalaut','kuda laut'],['b_sotong','sotong|gurita'],['b_obor','obor-obor|ubur-ubur'],['b_bintang','tapak sulaiman'],['b_ketam','ketam'],['b_udang','udang'],['b_penyu','penyu|kura-kura'],['b_ikan','ikan(?! paus| jerung| buntal)'],['b_kambing','kambing|biri-biri'],['b_itik','itik|angsa'],['b_burung','burung'],['b_kancil','kancil|sang kancil|rusa'],['b_harimau','harimau|singa'],['b_wira','wira|adiwira']].map(([k,x])=>[k,kata(x)]),...ORG3.map(([k,r])=>[BULAT.peta(k),r]).filter(o=>!['b_kancil','b_harimau'].includes(o[0]))],TPTB=[['b_bengkel',kata('bengkel|mekanik|baiki motor|baiki kereta')],...[...TPT3].map(o=>o[0]==='pantai'?['pantai',kata('pantai|tepi laut|pasir|ombak|perahu|nelayan|memancing')]:o),['laut',kata('laut|lautan|ikan|jerung|paus|sotong|terumbu')]],KOLAM={campur:['b_acik','b_minah','b_pian','b_leha','b_boy','b_mei','b_raju','b_anita'],orang:['b_acik','b_minah','b_pian','b_leha','b_boy','b_mei','b_raju','b_anita'],haiwan:Object.keys(BULAT.HAI),laut:Object.keys(BULAT.LAUT)},NMB=(()=>{const o={};for(const k in BULAT.ORANG){if(BULAT.ORANG[k].gr||/^s_|^b_(ponti|toyol|nenek|merah|pengantin|lembaga)$/.test(k))continue;const n=BULAT.ORANG[k].n.toLowerCase().split(' ').at(-1);if(n.length>2&&!['bungkus','putih','bengkel'].includes(n))o[n]=k}return o})();
 const AKSI=[['cry','menangis|nangis|air mata|sebak|teresak'],['fall','jatuh|pengsan|rebah|tumbang'],['punch','tumbuk|bertarung|berlawan|lawan|serang|memukul'],['kick','tendang|sepak'],['block','menahan|tahan|bertahan'],['power','kuasa|marah|mengamuk|bersinar'],['scared','takut|hantu|menggigil|terkejut|menjerit|jerit|seram'],['run','lari|berlari|kejar|mengejar|bergegas|melarikan'],['dance','menari|joget'],['cheer','menang|gembira|bersorak|berjaya|hore|raikan|lulus|suka'],['jump','lompat|melompat'],['comfort','peluk|memeluk|memujuk|pujuk|menenangkan|usap'],['sad','sedih|kecewa|rindu|sakit|hilang|kehilangan|sunyi|meninggal|susah|miskin|lapar|penat|menyesal|maaf'],['sit','duduk|makan|termenung|menunggu|tunggu'],['think','fikir|berfikir|tertanya|hairan|keliru|ingat|teringat|bingung|melihat|nampak|menyedari'],['point','tunjuk|menunjuk|di sana'],['wave','lambai|melambai|selamat|hai|helo|salam|jumpa|berjumpa'],['walk','jalan|berjalan|pergi|balik|pulang|datang|menuju|mencari|cari|masuk|keluar|berangkat'],['talk','kata|berkata|cakap|bercakap|tanya|jawab|cerita|beritahu|panggil|pesan|bisik']].map(([k,x])=>[k,kata(x)]);
 const BNY=[['siren','polis|ambulans|kecemasan|bomba'],['petir','petir|kilat|ribut'],['ombakpecah','ombak|tsunami'],['percik','berenang|menyelam|percik|terjun'],['gempa','gempa|bergegar|runtuh'],['apibakar','api|terbakar|kebakaran|membakar'],['kucing','kucing'],['anjing','anjing'],['ayam','ayam|subuh'],['lembu','lembu|kerbau'],['kambing','kambing'],['gajah','gajah'],['singa','singa|harimau'],['serigala','serigala|purnama'],['burunghantu','burung hantu'],['katakbunyi','katak'],['camar','camar'],['kepak','burung|terbang|sayap'],['telefon','berdering|menelefon|panggilan|telefon'],['mesej','mesej|whatsapp|pesanan'],['locengrumah','loceng'],['ketuk','ketuk|ketukan|mengetuk'],['pintututup','menutup pintu|hempas pintu'],['kunci','kunci|mengunci'],['pintu','pintu|tingkap'],['suis','lampu'],['kacapecah','kaca|cermin|pecah|pinggan'],['goreng','goreng|menggoreng|memasak|masak'],['minum','minum|air|kopi|teh'],['jamloceng','bangun|lewat|terlajak'],['kamera','gambar|kamera|selfie'],['menaip','menaip|komputer|laptop'],['kertas','surat|buku|kertas|membaca|baca'],['motor','motor|motosikal'],['brek','brek|kemalangan|langgar|terlanggar'],['keretalalu','kereta|lori|bas|teksi'],['basikal','basikal'],['keretapi','kereta api|tren'],['roket','roket|angkasa'],['kapal','kapal|bot|feri|perahu'],['pedang','pedang|keris|parang'],['panah','panah'],['hentamkuat','tumbuk|bertarung|lawan|hentam|serang|memukul'],['letup','letup|meletup|bom'],['cas','kuasa|sakti'],['jatuh','jatuh|terjatuh|rebah|pengsan'],['gelongsor','tergelincir|licin'],['laripantas','lari|berlari|kejar|mengejar'],['lompat','lompat|melompat'],['duit','duit|wang|ringgit|rm|gaji|bayar|jual|beli'],['menang','menang|juara|berjaya|lulus'],['tepuk','tepuk|bersorak|tahniah'],['kompang','kahwin|pengantin|majlis|raya'],['kejutseram','hantu|pontianak|langsuir|pocong|lembaga'],['bisikan','bisik|berbisik|suara halus'],['nafas','takut|bersembunyi|menggigil'],['jantung','berdebar|gementar'],['biola','menangis|air mata|teresak'],['pianosedih','sedih|rindu|meninggal|pergi selamanya|kehilangan|sakit|hospital'],['cinta','cinta|sayang|peluk|memeluk|suami|isteri'],['harpa','ajaib|bermimpi|mimpi|puteri'],['kelakar2','lawak|kelakar|ketawa|gelak'],['pianogembira','gembira|senyum|tersenyum|suka|bahagia'],['terkejut','terkejut|tiba-tiba|rupanya'],['jam','jam|waktu|menunggu|tunggu'],['langkah','berjalan|jalan|melangkah|pulang|balik']].map(([k,x])=>[k,kata(x)]);
 /* setiap adegan ada kesan yang sesuai: kalau tiada perkataan sepadan, ikut suasana cerita */
@@ -5639,7 +6088,7 @@ akar=w=>w.replace(/(nya|kan|lah|kah)$/,'').replace(/^(menge|meng|meny|mem|men|be
 beza1=(a,b)=>{if(a===b)return true;if(Math.min(a.length,b.length)<5||Math.abs(a.length-b.length)>1)return false;let i=0,j=0,n=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++n>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return n+(a.length-i)+(b.length-j)<=1};
 let IDX=null,IDW=null,nC=0,nW=0;
 const idx=()=>{if(IDX&&nC===CERPEN.I.length)return IDX;nC=CERPEN.I.length;const u=new Set;return IDX=CERPEN.I.filter(x=>!u.has(x[0])&&u.add(x[0])).map(x=>({t:x[0],j:x[3],x:x[2],p:!!CERPEN.S[x[0]],a:nrm(x[0]).split(' '),b:nrm(x[2]+' '+x[1].map(k=>KN[k]).join(' ')).split(' '),c:nrm(CERPEN.S[x[0]]?.teks||'').split(' ')}))},
-rupa=k=>/^stik/.test(k)?'Stikman 3D':/^s_/.test(k)?'Stikman 2D':/^k_/.test(k)?'Kampung 2D':BULAT.ada(k)?'2D':'3D',
+rupa=k=>KA[k]?.gx==='plaza'?'Stikman 3D':/^s[kj]_/.test(k)?'Stikman 2D':/^stik/.test(k)?'Stikman 3D':/^s_/.test(k)?'Stikman 2D':/^k_/.test(k)?'Kampung 2D':BULAT.ada(k)?'2D':'3D',
 idw=()=>{if(IDW&&nW===R3.KINDS.length)return IDW;nW=R3.KINDS.length;return IDW=R3.KINDS.filter(k=>KN[k]&&!R3.IMG[k]&&k!=='__uji').map(k=>{const s=sifat(k);return{k,n:KN[k],r:rupa(k),s,a:nrm(KN[k]).split(' '),d:nrm((KA[k]?.d||'')+' '+KN[k]+' '+(KA[k]?.g||''))}})};
 /* fahamkan permintaan: berapa, cerita atau watak, jenis, rupa dan kata kunci */
 const baca=t=>{const x=nrm(t),W=x.split(' '),n0=x.match(/\b(\d{1,2})\b/),n=Math.min(20,Math.max(1,n0?+n0[1]:/dua puluh/.test(x)?20:ANG[W.find(w=>ANG[w]&&w!=='satu')]||0))*(n0||W.some(w=>ANG[w]&&w!=='satu')?1:0),
