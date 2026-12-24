@@ -2956,7 +2956,7 @@ function pasang(k){const{add,chain,mul,T,RX,RY,RZ,Z,rgb,L,mixh,tiub,item,LIB}=k;
   const tb=(...q)=>{tiub(...q);ink(L().at(-1))};
   const B0=chain(M,T(0,dy,0),RY(tw)),nf=Math.sin(u*2.3+i*3.7)*.012;
   /* kaki */
-  for(const e of[-1,1]){const q=G[e<0?'l':'r'],l=hip*.42,g=chain(M,T(e*.17,hip+.04,0),RX(q.x)),g3=chain(g,T(0,-l,0),RX(q.k),T(0,-l,0),RX(sit?0:-(q.x+q.k)*.75));
+  for(const e of a.hn&&a.float?[]:[-1,1]){const q=G[e<0?'l':'r'],l=hip*.42,g=chain(M,T(e*.17,hip+.04,0),RX(q.x)),g3=chain(g,T(0,-l,0),RX(q.k),T(0,-l,0),RX(sit?0:-(q.x+q.k)*.75));
    tb(g,RX(q.k),RX(q.k/2),l,l,.27,a.pants);P('Kkasut',chain(g3,T(0,-.01,.05)),a.shoes,{h:.2});P('Ktapak',chain(g3,T(0,-.085,.055)),a.tapak||'#efe3d2');
    if(a.but)p1('torus',g3,[0,.1,0],[.34,.34,.62],'#f4ead8',{r:[90,0,0]})}
   /* badan dan beg */
@@ -2984,19 +2984,19 @@ function pasang(k){const{add,chain,mul,T,RX,RY,RZ,Z,rgb,L,mixh,tiub,item,LIB}=k;
   else if(gy==='panjang'){P('Kbelakang',chain(h,T(0,.02,-.12)),rc,{h:.22});const w=Math.sin(u*1.8+i)*.03;P('Kbelakang',chain(h,T(0,-.42,-.27),RX(.05+w),Z(.9,1.02,.5)),rc,{h:.15})}
   else if(gy==='utama'||gy==='bob')P('Kbelakang',chain(h,T(0,.02,-.12)),rc,{h:.22});
   else if(gy==='tudung'){P('Kbelakang',chain(h,T(0,.0,-.1),Z(1.03,1.04,1.06)),rc);p1('sphere',B0,[0,.6,.05],[.86,.36,.68],rc);p1('sphere',B0,[.04,.47,.2],[.56,.36,.24],mixh(rc,W,.12))}
-  else P('Kpendek',chain(h,T(0,.16,-.12)),rc,{h:.22});
+  else if(gy!=='botak')P('Kpendek',chain(h,T(0,.16,-.12)),rc,{h:.22});
   if(gy==='ekor')for(const e of[-1,1]){const w=Math.sin(u*1.9+i+e)*.09,g=chain(h,T(e*.53,.1,-.12),RZ(e*(.5+w)));tb(g,RZ(-e*.5),RZ(-e*.25),.2,.24,.3,rc);p1('sphere',h,[e*.52,.12,-.12],[.17,.19,.2],a.skaf||'#d6453a')}
   if(gy==='tocang'){p1('sphere',B0,[-.4,.62,.0],[.26,.26,.26],rc);for(let j=0;j<6;j++)p1('sphere',B0,[-.34+j*.012+Math.sin(u*1.8+j*.5)*.008*j,.56-j*.105,.2+(j<2?j*.035:.05)],[.2-j*.012,.15,.17],rc);p1('sphere',B0,[-.27,-.05,.25],[.13,.09,.12],'#e0a92e')}
   if(gy==='kupluk'){P('Ktopi',chain(h,T(0,.31,-.02)),'#4f9a92',{gd:12});P('Klipat',chain(h,T(0,.15,-.01)),'#e9d9b6',{gd:12});p1('sphere',h,[0,.62,-.02],[.27,.27,.27],'#e9d9b6')}
   else if(gy==='kerinting'){for(let j=0;j<17;j++){const q=j<9?(j-4)*.125:(j-13)*.15,r2=j<9;p1('sphere',h,[q,r2?.32+.05*Math.cos(j*2):.46,r2?.36-Math.abs(q)*.25:.05-.1*(j%2)],[.27,.27,.25],rc,{h:.1})}}
-  else if(!HW&&gy!=='songkok')P('Kponi',chain(h,T(0,.34,.06),gy==='tudung'?Z(1.0,.86,1.0):Z(1,1,1)),rc,{h:gy==='tudung'?0:.28});
+  else if(!HW&&gy!=='songkok'&&gy!=='botak')P('Kponi',chain(h,T(0,.34,.06),gy==='tudung'?Z(1.0,.86,1.0):Z(1,1,1)),rc,{h:gy==='tudung'?0:.28});
   if(gy==='songkok')P('Ksongkok',chain(h,T(0,.4,-.02),Z(1.09,1,1.09)),'#221f2a',{h:.12});
   if(gy==='utama')p1('capsule',h,[.27,.235,.518],[.22,.055,.05],'#f8f3e8',{r:[0,0,26],h:.6,ink:.006});
   if(gy==='sanggul'){p1('sphere',h,[0,.62,-.16],[.44,.4,.42],rc,{h:.25});p1('torus',h,[0,.48,-.16],[.42,.42,.4],a.shirt,{r:[90,0,0]})}
   if(a.topi){P('Ktopi2',chain(h,T(0,.5,-.02),Z(1.06,1.2,1.06)),a.topi);p1('sphere',h,[0,.4,.46],[.8,.07,.4],'#17171f',{h:.7,r:[12,0,0]});p1('sphere',h,[0,.52,.48],[.14,.14,.06],'#ffc61a',{h:1,ink:.006})}
   /* muka */
   const bk=cl(1-cls,.07,1),gx=Math.sin(u*.8+i)*.012,sd=sedih||brow||a.darah,rg='#1d0f10',ks=a.keningWarna||mixh(rc,'#1d0f10',.4),N={ink:0};
-  for(const e of[-1,1]){const E=chain(h,T(e*.2,-.045,.452),RY(e*.05));
+  for(const e of a.hn?[]:[-1,1]){const E=chain(h,T(e*.2,-.045,.452),RY(e*.05));
    p1('sphere',E,[0,0,0],[.2,.232*bk,.044],'#24100c',N);
    if(bk>.3){p1('sphere',E,[gx,-.012*bk,.012],[.15,.174*bk,.036],a.mata||'#6a2f17',N);p1('sphere',E,[gx,.006*bk,.02],[.084,.1*bk,.028],'#190a08',N);p1('sphere',E,[gx-.024,.042*bk,.034],[.05,.054*bk,.016],W,{ink:0,g:1});p1('sphere',E,[gx+.026,-.05*bk,.03],[.022,.024*bk,.012],'#ffdcb8',{ink:0,g:.7})}
    const yy=.114*bk;p1('senyum',E,[0,yy+.022,.014],[.21,-.04,.034],rg,{ink:0,r:[0,0,sd?-e*13:0]});
@@ -3008,6 +3008,7 @@ function pasang(k){const{add,chain,mul,T,RX,RY,RZ,Z,rgb,L,mixh,tiub,item,LIB}=k;
   if(a.janggut)p1('sphere',h,[0,-.36,.38],[.52,.22,.22],a.janggut,{ink:.007});
   if(a.misai)for(const e of[-1,1])p1('capsule',h,[e*.075,-.168,.468],[.19,.066,.05],a.misai,{r:[0,e*8,-e*16],ink:.005});
   if(a.darah)for(const e of[-1,1])for(const[x,l]of[[0,.2],[.055,.12],[-.05,.09]]){p1('capsule',h,[e*.2+x,-.15-l/2,.456],[.026,l,.018],'#8c0f14',{ink:0,h:.6});const t=(u*.35+x*7+(e>0?.4:0)+3)%1;p1('sphere',h,[e*.2+x,-.15-l*t,.464],[.034,.05,.024],'#a3141a',{ink:0,h:.9})}
+ if(a.hn){const N0={ink:0},hn={kb:baju,...a.hn},ad=(p,q,d,c,o)=>p1(p,h,[q[0],q[1],.452+q[2]*.6],[d[0],d[1],d[2]*.6],c,{...N0,...(o||{})}),add2=(p,m,q,d,c,o)=>p1(p,m,q,d,c,{...(o||{})});HANTU3.muka(ad,{x:.2,y:-.045,w:.2,h:.232,by:-.23,mw:.17},hn,u,i,mouth,cls);HANTU3.tambah(add2,B0,h,{hw:.5,hv:.42,hd:.45,by:.5,bw:.36,dz:.25,hip:-.02,dy:.02,sq:0,col:kulit},hn,u,i);return}
  const mk='#5a1d1a';
   if(mouth<0||(sd&&mouth<.25))p1('senyum',h,[0,-.205,.455],[.14,-.05,.028],mk,N);
   else if(mouth>.17){const o=cl((mouth-.1)*2.6,.12,1.1);p1('sphere',h,[0,-.225,.448],[.1+.075*o,.03+.14*o,.032],mk,N);if(o>.5)p1('sphere',h,[0,-.235-.045*o,.458],[.1,.05*o,.02],'#e8737a',N)}
@@ -3091,7 +3092,7 @@ const pasang=h=>{X=h;const{add,chain,mul,T:TR,RX,RY,RZ,Z,mixh,LIB,item,tiub}=h;
 return(M,a,{A,G,tw,hx,hy,hz,mouth,brow,sit,po,u,i,cls,sedih})=>{const t=T[a.acu],col=a.color,sh=a.shirt,pt=a.pants,ac=a.aks||{},pl=a.pl||mixh(sh,W,.45),hip=t.hip,ko=a.shoes||mixh(pt,'#000000',.4),
  cv=c=>c==='+'?pl:c==='k'?col:c;
  /* kaki */
- for(const s of[-1,1]){const q=G[s<0?'l':'r'],L1=hip*.5,L2=Math.max(.02,hip*.5-.07),lw=t.k[0],g=chain(M,TR(s*t.k[2],hip,0),RX(q.x)),g3=chain(g,TR(0,-L1,0),RX(q.k),TR(0,-L2,0),RX(sit?0:-(q.x+q.k)*.75)),lg=a.kakic||pt;
+ for(const s of a.float?[]:[-1,1]){const q=G[s<0?'l':'r'],L1=hip*.5,L2=Math.max(.02,hip*.5-.07),lw=t.k[0],g=chain(M,TR(s*t.k[2],hip,0),RX(q.x)),g3=chain(g,TR(0,-L1,0),RX(q.k),TR(0,-L2,0),RX(sit?0:-(q.x+q.k)*.75)),lg=a.kakic||pt;
   if(t.k[1]==='b'){add('box',g,[0,-L1*.5,0],[lw,L1*1.04,lw*1.05],lg);const g2=chain(g,TR(0,-L1,0),RX(q.k));add('box',g2,[0,-L2*.5,0],[lw*.98,L2*1.06,lw*1.02],lg);add('box',g3,[0,-.01,.06],[lw*1.1,.14,lw*1.5],ko)}
   else{if(hip>.3)tiub(g,RX(q.k),RX(q.k/2),L1,L2,lw*1.1,lg,null,.5);add('sphere',g3,[0,-.005,.07],[lw*1.35,.17,Math.max(.3,lw*2.1)],ko)}}
  /* badan */
@@ -3132,7 +3133,7 @@ return(M,a,{A,G,tw,hx,hy,hz,mouth,brow,sit,po,u,i,cls,sedih})=>{const t=T[a.acu]
  if(nr&&!t.satu&&j!=='d'&&!t.tudungkepala)for(const s of[-1,1])add(bx2?'box':'sphere',H,[s*hw*1.0,-.02,-.02],bx2?[.09,hh*.24,d*.2]:[w*.13,hh*.24,d*.2],col);
  /* muka */
  const m=t.m,E=m.s,my=m.y*hv,ex=m.x*w,buka=1-cls*.92,sq=m.k;
- for(const s of[-1,1]){const x=s*ex,z=zf(x,my)+zz2,Q=chain(H,TR(x,my,z),RY(yw(x)*D),RX(pc(my)*D)),r=.2*E,gx=Math.sin(Math.floor(u/1.7+i*.37)*7.3+i)*.02*E,ic=a.eye||'#5a3422';
+ for(const s of a.hn?[]:[-1,1]){const x=s*ex,z=zf(x,my)+zz2,Q=chain(H,TR(x,my,z),RY(yw(x)*D),RX(pc(my)*D)),r=.2*E,gx=Math.sin(Math.floor(u/1.7+i*.37)*7.3+i)*.02*E,ic=a.eye||'#5a3422';
   switch(a.mata||m.e){
   case'titik':add('sphere',Q,[0,0,0],[r*.72,r*1.0*buka,.09],K,{h:.8});if(cls<.5)add('sphere',Q,[r*.14,r*.24,.045],[r*.24,r*.24,.03],W,{g:1});break;
   case'bujur':add('sphere',Q,[0,0,0],[r*.72,r*1.35*buka,.1],K,{h:.8});if(cls<.5){add('sphere',Q,[r*.12,r*.34,.05],[r*.28,r*.34,.03],W,{g:1});add('sphere',Q,[-r*.12,-r*.3,.05],[r*.15,r*.16,.03],W,{g:1})}break;
@@ -3159,9 +3160,9 @@ return(M,a,{A,G,tw,hx,hy,hz,mouth,brow,sit,po,u,i,cls,sedih})=>{const t=T[a.acu]
  if(ac.misai&&!t.satu||ac.misai)for(const s of[-1,1])add(sq?'box':'sphere',Q,[s*mb*.36,mb*.42,.04],[mb*.86,mb*.34,.09],ac.misai,{r:[0,0,-s*14]});
  if(ac.janggut){const jy=-hv*.72;add(sq?'box':'sphere',H,[0,jy,hd2*.5],[w*.7,hh*.5,d*.62],ac.janggut);if(ac.misai==null)ac.misai=undefined}
  if(ac.paruh)add('cone',Q,[0,mb*.4,.1],[mb*.7,.3,mb*.4],ac.paruh,{r:[90,0,0]});
- if(mouth>.15){const mo=(mouth-.1)*.62*m.b;add(sq?'box':'sphere',Q,[0,-mo*.2,ac.janggut?.08:.005],[mb*(1+mouth*.5),mo,.06],'#6e1a26');if(mouth>.2)add('box',Q,[0,mo*.1,(ac.janggut?.08:0)+.03],[mb*.62,mo*.2,.03],W);if(!sq)add('sphere',Q,[0,-mo*.42,(ac.janggut?.08:0)+.022],[mb*.6,mo*.4,.035],'#f0707f')}
+ if(a.hn){const w3=HANTU3.W3[m.e]||[1,1.1],r=.2*E,ad=(p,q,d,c,o)=>add(p,chain(H,TR(q[0],q[1],zf(q[0],q[1])+zz2),RY(yw(q[0])*D),RX(pc(q[1])*D)),[0,0,q[2]],d,c,o),hn={kb:sh,...a.hn};HANTU3.muka(ad,{x:ex,y:my,w:r*w3[0],h:r*w3[1],by:uy,mw:mb,sq},hn,u,i,mouth,cls);HANTU3.tambah(add,B,H,t.satu?{hw,hv,hd:hd2,by:t.l+t.c-hv*.1,bw:hw*.92,dz:hd2*1.02,hip:t.l+t.c-hv*.62,sq:bx2,col}:{hw,hv,hd:hd2,by,bw:lb/2,dz,hip,sq:bx2,col},hn,u,i)}else if(mouth>.15){const mo=(mouth-.1)*.62*m.b;add(sq?'box':'sphere',Q,[0,-mo*.2,ac.janggut?.08:.005],[mb*(1+mouth*.5),mo,.06],'#6e1a26');if(mouth>.2)add('box',Q,[0,mo*.1,(ac.janggut?.08:0)+.03],[mb*.62,mo*.2,.03],W);if(!sq)add('sphere',Q,[0,-mo*.42,(ac.janggut?.08:0)+.022],[mb*.6,mo*.4,.035],'#f0707f')}
  else if(sq)add('box',Q,[0,0,.005],[mb*1.05,.045,.03],mixh(col,'#3a1010',.6));else add('senyum',Q,[0,0,ac.janggut?.09:.012],[mb*1.15,mouth<0?-.07:.07*Math.max(1,m.b*.8),.036],a.perempuan?'#c23a55':'#7a2f2a');
- if(m.jahit)for(const s of[-1,1])add('box',Q,[s*mb*.62,.02,.01],[.02,.09,.03],'#7a2f2a');
+ if(m.jahit&&!a.hn)for(const s of[-1,1])add('box',Q,[s*mb*.62,.02,.01],[.02,.09,.03],'#7a2f2a');
  if(ac.fon){add('torus',H,[0,hv*.12,-.02],[w*1.16,hh*1.12,.6],ac.fon);for(const s of[-1,1])add('sphere',H,[s*hw*1.08,0,0],[.2,hh*.36,d*.36],ac.fon,{h:.5})}
  if(ac.bunga){add('sphere',H,[hw*.62,hv*.72,hd2*.5],[.13,.13,.1],'#ffd23f');for(let n=0;n<5;n++)add('sphere',H,[hw*.62+Math.cos(n*1.257)*.12,hv*.72+Math.sin(n*1.257)*.12,hd2*.48],[.14,.14,.08],ac.bunga)}
  if(ac.jeruk)for(const s of[-1,1])for(const y of[0,.07])add('sphere',H,[s*(ex+.1+y),my-.2*E-y*.4,zf(ex+.12,my-.2*E)+.02],[.035,.035,.02],mixh(col,'#7a3a20',.5));
@@ -3423,6 +3424,286 @@ X([['Stik Kelabu','grey stickman with a red beanie','#5a6070','l',[['h','dome',[
 ['Stik Kecil Teal','small teal stick boy with a yellow backpack','#1f9a9a','l',[['h','cone',[0,1.02,0],[.24,.42,.24],'#1f9a9a',{r:[0,0,-14]}],['b','box',[0,1.0,-.18],[.42,.5,.24],'#ffc61a']],{sz:.8,um:'b'}]]);
 })();
 
+</script>
+<script>
+/* Hantu setiap gaya: muka dan badan hantu mengikut acuan gaya itu sendiri. Reka bentuk asal Raz Ai. */
+window.HANTU3=(()=>{
+const mx=c=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.substr(i,2),16)*.45+255*.55).toString(16).padStart(2,'0')).join(''),D=Math.PI/180,K='#0d090f',W='#ffffff',sn=Math.sin,cs=Math.cos;
+/* muka: ad(bentuk,[x,y,dz],saiz,warna,pilihan) melukis di atas permukaan muka */
+const muka=(ad,g,hn,u,i,mouth,cls=0)=>{const{x:ex,y:ey,w,h,by,mw,sq}=g,S=sq?'box':'sphere',c=hn.c||'#ff2a22',dc=hn.dc||'#a3141a',pl=.65+.35*sn(u*3+i),gx=sn(Math.floor(u/1.9+i*.4)*7.3+i)*w*.1,bk=1-cls*.85,P='capsule';
+ for(const s of[-1,1]){const x=s*ex,m=hn.m==='satu'?(s<0?'besar':'jahit'):hn.m;switch(m){
+ case'soket':ad(S,[x,ey,0],[w*1.3,h*1.22,.07],K,{h:.5});ad(S,[x+gx,ey-h*.04,.04],[w*.38,h*.4*bk,.04],c,{g:.7*pl+.3});ad(S,[x+gx,ey-h*.02,.06],[w*.14,h*.15*bk,.02],'#fff2c8',{g:1});break;
+ case'kosong':ad(S,[x,ey-h*.1,0],[w*1.25,h*1.55,.07],K,{h:.4});break;
+ case'putih':ad(S,[x,ey,-.01],[w*1.35,h*1.28,.06],'#5a5266');ad(S,[x,ey,.02],[w*1.05,h*1.0*bk,.07],'#f6f8f4',{g:.45});ad(S,[x+gx,ey,.06],[w*.13,h*.13,.02],K);break;
+ case'pijar':ad(S,[x,ey,0],[w*1.12,h*1.1*bk,.08],c,{g:.8*pl+.2});ad(S,[x,ey,.035],[w*.55,h*.55*bk,.06],W,{g:1});break;
+ case'silang':ad(S,[x,ey,-.01],[w*1.25,h*1.2,.05],K);for(const a of[-45,45])ad(sq?'box':P,[x,ey,.03],[w*1.1,h*.22,.04],c,{r:[0,0,a],g:.4});break;
+ case'jahit':ad(sq?'box':P,[x,ey,.01],[w*1.2,h*.13,.05],K);for(const q of[-.35,0,.35])ad('box',[x+q*w,ey,.03],[w*.08,h*.5,.03],K);break;
+ case'besar':ad(S,[x,ey,0],[w*1.6,h*1.5,.12],'#f8f4e8',{g:.15});ad(S,[x+gx,ey,.06],[w*.62,h*.6*bk,.05],c,{h:.6,g:.3});ad(S,[x+gx,ey,.08],[w*.26,h*.28*bk,.04],K);for(const q of[-1,0,1])ad(P,[x+q*w*.5,ey-h*.42,.05],[w*.05,h*.4,.02],'#d3404a',{r:[0,0,q*30]});break;
+ case'belah':ad(S,[x,ey,0],[w*1.2,h*1.15*bk,.09],c,{g:.55});ad(S,[x+gx*.5,ey,.045],[w*.2,h*1.0*bk,.05],K);break;
+ case'pusar':ad(S,[x,ey,-.01],[w*1.3,h*1.2,.05],W,{g:.2});for(const q of[1.1,.72,.36])ad('torus',[x+cs(u*4+q*5)*w*.05,ey+sn(u*4+q*5)*h*.05,.03],[w*q,h*q,.25],q>1?K:c,{g:q>1?0:.4});break;
+ case'api':ad(S,[x,ey,0],[w*1.25,h*1.1,.06],K);for(const q of[-1,0,1])ad('cone',[x+q*w*.3,ey+h*(.1+.1*sn(u*9+q*2+s)),.03],[w*.42,h*(q?.8:1.25)*(1+.14*sn(u*11+q*3)),.05],q?c:'#ffe27a',{g:1});break;
+ case'statik':ad('box',[x,ey,0],[w*1.2,h*1.15,.05],'#10141c');for(let q=0;q<5;q++){const v=sn(u*17+q*5.1+s*3);ad('box',[x+v*w*.12,ey+(q-2)*h*.2,.03],[w*(.5+.45*Math.abs(v)),h*.1,.02],q%2?c:W,{g:.9})}break}
+ if(hn.d)for(const[q,l]of[[0,.95],[.3,.55],[-.28,.4]]){const L=h*l*1.4;ad(sq?'box':P,[x+q*w,ey-h*.62-L/2,.015],[Math.max(.024,w*.15),L,.022],dc,{h:.6});const t=(u*.35+q*3+(s>0?.4:0)+3)%1;ad('sphere',[x+q*w,ey-h*.62-L*t,.03],[w*.2,w*.3,.03],dc,{h:.9})}}
+ const o=Math.max(0,mouth-.1),B='#1c060c';switch(hn.u){
+ case'nganga':ad(S,[0,by-o*.1,0],[mw*(.7+o*.3),mw*(.8+o*.9+.08*sn(u*2.1)),.05],B);ad(S,[0,by-mw*.3-o*.1,.022],[mw*.4,mw*.24,.03],'#7a1824');break;
+ case'sengih':ad(sq?'box':P,[0,by,0],[mw*2.1,mw*(.42+o),.05],B);for(let q=-3;q<=3;q++)ad('box',[q*mw*.25,by+mw*.08,.03],[mw*.19,mw*.24,.03],'#f4ecd2');break;
+ case'jahit':ad(sq?'box':P,[0,by,.005],[mw*1.6,.035+o*.2,.04],B);for(let q=-2;q<=2;q++)ad('box',[q*mw*.32,by,.028],[.02,mw*.42,.03],hn.jt||'#2a2028',{r:[0,0,q%2?12:-12]});break;
+ case'taring':ad(S,[0,by,0],[mw*1.25,mw*(.4+o),.05],B);for(const s of[-1,1])ad('cone',[s*mw*.34,by-mw*.12,.035],[mw*.22,mw*.62,.05],W,{r:[180,0,0]});break;
+ case'lidah':ad(S,[0,by,0],[mw*1.1,mw*(.5+o),.05],B);for(let q=0;q<5;q++)ad('sphere',[sn(u*2.4+q*.6)*.02*q,by-mw*(.15+q*.24),.04+q*.006],[mw*(.52-q*.04),mw*.42,.06],q%2?'#c22a44':'#d3344e',{h:.6});break;
+ case'gerigi':ad(S,[0,by,0],[mw*1.7,mw*(.6+o),.05],B);for(let q=-2;q<=2;q++){ad('cone',[q*mw*.3,by+mw*.12,.035],[mw*.28,mw*.36,.04],'#fff6dc',{r:[180,0,0]});ad('cone',[q*mw*.3+mw*.13,by-mw*.2-o*.3,.035],[mw*.26,mw*.3,.04],'#fff6dc')}break;
+ case'kecil':ad(S,[0,by,0],[mw*.34,mw*(.36+o),.04],B);break}};
+/* tambahan pada kepala (rangka H, pusat kepala, separuh saiz hw hv hd) dan badan (rangka B) */
+const tambah=(add,B,H,g,hn,u,i)=>{const X=hn.x||[],h=(p,q,s,c,o)=>add(p,H,[q[0]*g.hw,q[1]*g.hv+(g.dy||0),q[2]*g.hd],[s[0]*g.hw,s[1]*g.hv,s[2]*g.hd],c,o),sq=g.sq,S=sq?'box':'sphere',P=sq?'box':'capsule',c1=hn.k1||'#e8e0cc',{by,bw,dz,hip}=g,b=(p,q,s,c,o)=>add(p,B,q,s,c,o);
+ for(const x of X)switch(x){
+ case'ekor':for(let q=0;q<6;q++){const t=q/5,y=hip+.12-t*(hip+.1);b(S,[sn(u*2.4+q*.7+i)*.07*q*.5,Math.max(.04,y),-t*t*.16],[bw*2.15*(1-t*.82),(hip+.35)/4.2,bw*1.7*(1-t*.82)],hn.kb)}break;
+ case'koyak':b('cone',[0,hip*.55+.1,0],[bw*2.7,hip+.45,bw*2.2],hn.kb);for(let q=0;q<9;q++){const a=q*.698;b(sq?'box':'cone',[sn(a)*bw*1.12,.1+.05*sn(u*3+q),cs(a)*bw*.9],[bw*.5,.3+.1*(q%3),bw*.34],hn.kb,sq?undefined:{r:[180,0,0]})}break;
+ case'rantai':for(let q=0;q<9;q++){const t=q/8-.5;b('torus',[t*bw*2.1,by-.18-Math.abs(t)*-.3-.1,dz+.03],[.15,.11,.5],'#8a90a0',{r:[q%2?70:0,0,t*60],h:.8})}break;
+ case'tulang':for(let q=0;q<4;q++)b(P,[0,by-.12-q*.13,dz*1.0],[bw*(1.35-q*.16),.055,.06],c1);b(P,[0,by-.3,dz*1.03],[.06,.5,.05],c1);break;
+ case'sayap':for(const s of[-1,1])for(let q=0;q<3;q++)b('cone',[s*(bw+.16+q*.16),by-.02-q*.1+sn(u*5)*.04,-dz-.08],[.3,.72-q*.12,.05],hn.k2||'#2a1c34',{r:[0,s*(14+sn(u*5)*16),-s*(62+q*24)]});break;
+ case'sabit':b('cyl',[bw+.34,by-.3,.14],[.06,1.9,.06],'#6a4a34');b('torus',[bw+.12,by+.62,.14],[.72,.62,.3],'#c4ccd8',{h:.9,r:[0,0,20]});b(S,[bw+.02,by+.36,.14],[.5,.42,.1],hn.kb||'#22222a');break;
+ case'lentera':{const y=by-.42+sn(u*2+i)*.02;b('cyl',[-bw-.2,y+.22,.24],[.03,.3,.03],'#4a3a34');b(sq?'box':'cyl',[-bw-.2,y-.02,.24],[.2,.24,.2],hn.c||'#ffd23f',{g:.8+.2*sn(u*7)});for(const q of[-.14,.12])b(sq?'box':'cyl',[-bw-.2,y+q-.01,.24],[.24,.04,.24],'#3a2a28');break}
+ case'roh':for(let q=0;q<5;q++){const a=u*1.1+q*1.257,r=bw+.45;b('sphere',[cs(a)*r,by-.1+sn(u*1.7+q*2)*.4,sn(a)*r*.7],[.13,.16,.13],hn.k2||'#a8e8ff',{g:.9});b('sphere',[cs(a-.22)*r,by-.14+sn(u*1.7+q*2-.2)*.4,sn(a-.22)*r*.7],[.08,.09,.08],hn.k2||'#a8e8ff',{g:.6})}break;
+ case'api':for(let q=0;q<9;q++){const t=(u*.9+q/9)%1,a=q*2.4;b('cone',[sn(a)*(bw+.12),.15+t*(by+.5),cs(a)*(dz+.14)],[.2*(1-t)+.03,.42*(1-t)+.05,.2*(1-t)+.03],q%2?hn.k2||hn.c||'#4fd8ff':mx(hn.k2||hn.c||'#4fd8ff'),{g:1})}break;
+ case'lumut':for(let q=0;q<5;q++)b('sphere',[sn(q*2.1)*bw*.8,by-.1-q*.16,dz*.82],[.24,.16,.12],hn.k2||'#4f7a3a');h('sphere',[-.6,.72,.3],[.8,.4,.7],hn.k2||'#4f7a3a');break;
+ case'pakubadan':for(const q of[-1,0,1])b('cyl',[q*bw*.5,by-.24-Math.abs(q)*.1,dz+.1],[.05,.24,.05],'#a8b0bc',{r:[90,0,0],h:.8});break;
+ case'tangkal':b('box',[0,by-.24,dz+.03],[.26,.46,.03],'#ffe9a8');b('box',[0,by-.24,dz+.05],[.05,.34,.02],'#c9302a');for(const q of[-.1,.04])b('box',[0,by-.24+q,dz+.05],[.17,.04,.02],'#c9302a');break;
+ case'air':for(let q=0;q<7;q++){const t=(u*.7+q/7)%1;b('sphere',[sn(q*2.2)*bw*1.05,by+.1-t*by,cs(q*2.2)*dz*1.1],[.07,.13*(1-t*.4),.07],'#8fd6ff',{h:1,g:.3})}break;
+ /* kepala */
+ case'tanduk':for(const s of[-1,1])h('cone',[s*.62,1.18,.1],[.46,1.0,.46],c1,{r:[-14,0,-s*28]});break;
+ case'tanduksatu':h('cone',[.5,1.2,.1],[.5,1.1,.5],c1,{r:[-14,0,-26]});h('cyl',[-.55,.98,.1],[.42,.26,.42],c1,{r:[0,0,22]});break;
+ case'lilin':for(const[q,l]of[[0,.9],[-.42,.6],[.42,.66]]){h('cyl',[q,.92+l*.3,.1],[.2,l*.8,.2],'#fbf3df');h('cone',[q,1.0+l*.8,.1],[.2,.4+.08*sn(u*11+q*7),.2],'#ffb52f',{g:1})}break;
+ case'nyala':for(let q=0;q<9;q++){const t=(q-4)/4;h('cone',[t*.86,.72+(1-t*t)*.55+.08*sn(u*9+q*2),-.1],[.6,1.2*(1.1-Math.abs(t)*.5)*(1+.12*sn(u*10+q)),.6],q%3===1?'#ffffff':q%2?hn.k2||'#4fd8ff':hn.k3||hn.c||'#8a5cff',{g:.95,r:[0,0,-t*34]})}break;
+ case'pocong':h(S,[0,.1,-.2],sq?[2.26,2.24,1.96]:[2.3,2.36,2.1],hn.kb);h(sq?'box':'torus',[0,-.02,.62],sq?[.01,.01,.01]:[1.86,2.06,1.6],hn.kb);h(P,[0,1.42,-.1],[.56,.6,.56],hn.kb);h(sq?'box':'torus',[0,1.2,-.1],[.62,sq?.16:.62,.62],hn.tk||'#c9a45a',sq?undefined:{r:[90,0,0]});for(const s of[-1,1])h('cone',[s*.34,1.72,-.1],[.4,.66,.34],hn.kb,{r:[180,0,s*30]});break;
+ case'ikat':for(const y of[by-.02,by-.42,hip*.55+.08])b(sq?'box':'torus',[0,y,0],sq?[bw*2.2,.07,dz*2.3]:[bw*2.25,dz*2.5,.7],hn.tk||'#c9a45a',sq?undefined:{r:[90,0,0]});break;
+ case'tirai':for(const q of[-.86,-.62,-.4,.62,.86])h(P,[q,-.28+.04*sn(u*2+q*4),.66-Math.abs(q)*.42+.2],[.26,2.1-(q>-.5&&q<0?.5:0),.2],hn.r||'#17131c',{r:[0,0,q*5]});break;
+ case'tiraipenuh':for(let q=-4;q<=4;q++)if(q!==1&&q!==2)h(P,[q*.22,-.24+.03*sn(u*2+q),(sq?1.07:1.02)-Math.abs(q)*(sq?0:.09)],[.25,2.3-(q%2?.2:0),.16],hn.r||'#17131c');break;
+ case'retak':for(const[a,y,r]of[[.28,.66,28],[.42,.44,-30],[.3,.24,24]])h('box',[a,y,1.02-(sq?0:a*.32+y*.3)],[.05,.36,.05],K,{r:[0,0,r]});break;
+ case'bekas':for(const q of[-.16,0,.16])h('box',[.42+q,.12,sq?1.03:.88],[.05,1.0,.05],'#8c1420',{r:[0,20,-20]});break;
+ case'balut':for(const[y,r]of[[.62,6],[.2,-5],[-.72,4]])h(sq?'box':'torus',[0,y,0],sq?[2.1,.3,2.1]:[2.1*Math.sqrt(1.08-y*y),2.1*Math.sqrt(1.08-y*y),3],hn.kb2||'#e9dfc6',{r:[sq?0:90,0,r]});h('box',[.98,-.3,.2],[.12,1.1,.24],hn.kb2||'#e9dfc6',{r:[0,0,8+sn(u*2)*6]});for(let q=0;q<4;q++)b(sq?'box':'torus',[0,by-.1-q*.19,0],sq?[bw*2.05,.1,dz*2.15]:[bw*2.05,dz*2.3,.8],hn.kb2||'#e9dfc6',{r:[sq?0:88,0,q%2?5:-5]});break;
+ case'duri':for(let q=0;q<7;q++){const a=q*.9-2.7;h('cone',[sn(a)*.9,.8+(q%2)*.12,cs(a)*.8],[.22,.6,.22],'#5a4030',{r:[cs(a)*40,0,-sn(a)*40]})}h('torus',[0,.72,0],[1.7,1.7,1.4],'#5a4030',{r:[90,0,0]});break;
+ case'mata3':h(S,[0,.56,sq?1.02:.86],[.5,.36,.12],K);h(S,[0,.56,sq?1.06:.92],[.24,.26,.1],hn.c||'#ff2a22',{g:.9});break;
+ case'kapak':h('cyl',[.75,1.35,.1],[.12,1.5,.12],'#8a5a34',{r:[0,0,-44]});h('box',[.3,.9,.1],[.5,.66,.12],'#c4ccd8',{r:[0,0,-44],h:.9});h('sphere',[.24,.78,.34],[.5,.26,.4],'#8c1420',{h:.7});break;
+ case'cendawan':for(const[q,y,z]of[[-.5,.9,.3],[.1,1.08,.1],[.6,.82,.2]]){h('cyl',[q,y,z],[.16,.4,.16],'#efe6d2');h('dome',[q,y+.16,z],[.52,.46,.52],hn.k2||'#c94f8a',{g:.25})}break;
+ case'cabang':for(const s of[-1,1]){h('cyl',[s*.5,1.3,-.05],[.14,1.1,.14],'#4a3428',{r:[0,0,-s*24]});h('cyl',[s*.86,1.42,-.05],[.1,.7,.1],'#4a3428',{r:[0,0,-s*68]});h('cyl',[s*.42,1.66,-.05],[.1,.6,.1],'#4a3428',{r:[0,0,s*24]})}break;
+ case'paku':for(const s of[-1,1]){h('cyl',[s*1.12,-.3,0],[.22,.34,.22],'#8a94a2',{r:[0,0,90],h:.8});h('cyl',[s*1.3,-.3,0],[.36,.1,.36],'#a8b2c0',{r:[0,0,90],h:.8})}break;
+ case'vel':h('sphere',[0,.1,-.4],[2.5,2.5,1.9],hn.k2||'#f4eee8');h(P,[0,-1.2,-.8],[2.1,3.0,.3],hn.k2||'#f4eee8');h('torus',[0,.74,0],[1.7,1.7,1.4],'#d9b04a',{r:[78,0,0],h:.8});for(const q of[-.5,0,.5])h('sphere',[q,.8,.78-Math.abs(q)*.3],[.24,.24,.2],'#8c1430');break;
+ case'selubung':h(S,[0,.12,-.24],sq?[2.36,2.36,2.0]:[2.5,2.5,2.2],hn.kb);h(sq?'box':'cone',[0,1.16,-.5],[1.2,1.0,1.2],hn.kb,{r:[-36,0,0]});if(!sq)h('torus',[0,-.02,.46],[2.0,2.16,2.6],hn.kb);b(S,[0,by+.02,0],[bw*2.3,.4,dz*2.7],hn.kb);break;
+ case'antena':h('cyl',[.3,1.4,0],[.07,1.0,.07],'#8a94a2',{r:[0,0,-20]});h('cyl',[-.3,1.24,0],[.07,.6,.07],'#8a94a2',{r:[0,0,30]});h('cyl',[-.62,1.34,0],[.07,.5,.07],'#8a94a2',{r:[0,0,100]});h('sphere',[.48,1.92,0],[.2,.2,.2],hn.c||'#ff2a22',{g:.5+.5*sn(u*9)});break;
+ case'halo':h('torus',[0,1.5+.05*sn(u*2),0],[1.5,1.5,1.0],hn.k2||'#8a7ad0',{r:[74,0,14],g:.7});break;
+ case'telinga':for(const s of[-1,1])h('cone',[s*1.25,.14,-.05],[.5,1.1,.3],hn.kt||g.col,{r:[0,0,-s*72]});break;
+ case'jambang':for(let q=0;q<9;q++)h('cone',[sn(q*.7)*1.0,cs(q*.7)*.9,-.2],[.6,.8,.5],hn.k2||g.col,{r:[0,0,-q*.7/D]});break;
+ case'sarang':for(let q=0;q<4;q++)h('box',[-.5,.55,sq?1.04:.82],[1.0,.025,.025],'#e8ecf4',{r:[0,0,q*45]});h('torus',[-.5,.55,sq?1.04:.82],[.6,.6,.2],'#e8ecf4');h('sphere',[-.5+.1*sn(u),.2,1.0],[.16,.2,.14],K);break;
+ }};
+return{muka,tambah,W3:{titik:[.85,1.1],bujur:[.8,1.35],besar:[1.15,1.3],ngantuk:[1.15,1.3],pingpong:[1.45,1.45],anime:[1.1,1.45],pixel:[1,.95],segi:[.98,1.1],sepet:[1.05,.85],butang:[1.05,1.05],senyum:[1,1.1],pangkah:[1,1]}}})();
+/* Pelakon hantu setiap gaya 3D. nama | jantina umur | kulit | rambut,warna | baju | seluar | mata,warna,mulut,darah | tambahan | pakaian | jenis | huraian | lain */
+(()=>{const WK=window.WATAK,GH=window.HANTUGAYA={},pk=t=>{const o={};for(const x of(t||'').split(' ').filter(Boolean)){const[a,b]=x.split('=');o[a]=b||1}return o};
+const urai=l=>{const[n,j,k,r,bj,sl,m,x,ak,jn,d,ex]=l.split('|').map(q=>(q||'').trim()),[rb,rc]=r.split(','),[me,mc,mu,md]=m.split(','),X=x.split(' ').filter(Boolean),fl=/\b(ekor|koyak|ikat)\b/.test(x);
+ return{n,d,jn,a:{color:k,shirt:bj,pants:sl||bj,...(j[0]==='p'?{perempuan:1}:{}),...(j[1]?{um:j[1]}:{}),...(fl?{float:1}:{}),hn:{m:me,c:mc||undefined,u:mu,d:md?1:0,dc:md&&md[0]==='#'?md:undefined,x:X,kb:bj},...(ex?JSON.parse(ex):{})},rb:rb||'botak',rc:rc||'#17131c',ak:pk(ak)}};
+const mrg=(q,o)=>{const a={kind:'person',...o,...q.a};if(q.a.hn2){a.hn={...q.a.hn,...q.a.hn2};delete a.hn2}return a};
+const F=(gaya,kum,ac,rupa,teks)=>{GH[gaya]=teks.trim().split('\n').map((l,i)=>{const q=urai(l),id='z'+gaya+(i+1);WK[id]={n:q.n,g:kum,gx:gaya,jn:q.jn,d:'ghost, '+rupa+': '+q.d,a:mrg(q,{acu:ac,hipp:ACUAN.T[ac].hip,rb:q.rb,hairColor:q.rc,aks:q.ak,sz:(ACUAN.T[ac].sz||1)*(q.a.um==='b'?.84:q.a.um==='t'?.95:1)})};return id})};
+/* kepala kotak mata bulat */
+const Q=(gaya,rupa,teks)=>{GH[gaya]=teks.trim().split('\n').map((l,i)=>{const q=urai(l),id='z'+gaya+(i+1),b=q.a.um==='b';WK[id]={n:q.n,g:'Seram',jn:q.jn,d:'ghost, '+rupa+': '+q.d,a:mrg(q,{kotak:q.a.dw?.62:1,...(q.a.dw?{kep:.86}:{}),sz:b?.8:1.02,gaya:q.rb,hairColor:q.rc,shoes:'#3a2c30',pipi:q.a.color,keningWarna:'#17131c',...q.ak})};return id})};
+F('podcast','Podcast Blok','puppet','felt hand puppet',`
+Benang Terputus|l|#8a9a90|keriting,#4a5a50|#4a4a5a|#2a2a34|besar,#d9363e,jahit|retak|fon=#5a1a22|L|torn puppet host with one huge eye and a stitched mouth
+Mek Kapas Hitam|p|#5a5468|panjang,#1a1420|#2a2034||kosong,,lidah,#0d0a10|koyak tirai||P|black cotton puppet with hollow eyes and a very long tongue
+Tuan Butang|lt|#c9b48a|botak|#6a5a3a|#3a3024|silang,#8a1a22,sengih|paku tangkal|tie=#3a1a1a|B|old puppet with crossed out eyes and big wooden teeth
+Neng Jarum|p|#d8c8d0|sanggul,#8a1430|#a3283a||jahit,,jahit|roh|skaf=#2a1a24|N|puppet seamstress with sewn eyes and mouth
+Stoking Lapar|lb|#6a8a4a|botak|#4a6a34|#2f4422|pijar,#d8ff5a,gerigi|tanduk||T|little green sock monster with glowing eyes and jagged teeth
+Suara Kosong|l|#e4e8ee|botak|#e4e8ee||soket,#5ac8ff,nganga|pocong ikat||C|white wrapped puppet whose mouth never closes`);
+F('podduo','Podcast Berdua','telur','tall egg headed clay figure',`
+Tetamu Terakhir|l|#c4ccd0|sikat,#26262e|#22262e|#15181e|kosong,,nganga|bekas|tie=#5a1420|B|pale tall guest in a black suit with hollow eyes
+Puan Telur Retak|p|#f0e8da|botak|#b8a890||soket,#ff7a2a,jahit|koyak retak||N|cracked egg lady floating in a ragged dress
+Nyonya Cermin|p|#b8c8d8|panjang,#e8ecf4|#5a7a9a||putih,,sengih|tirai halo||P|silver haired lady with blank white eyes and a broken halo
+Budak Kulit Telur|lb|#dfe6c8|botak|#8a9a5a|#4a5434|pijar,#ffb52f,taring|telinga||T|small egg child with pointed ears and fangs
+Encik Lilin|lt|#efe0b8|botak|#7a5a34|#4a3420|api,#ff8a2a,sengih|lilin|kot=#5a4028|L|melting wax man with burning candles on his head
+Hos Berbalut|l|#d8cfb8|botak|#d8cfb8|#b8ac90|belah,#8aff5a,jahit|balut|fon=#3a3a40|C|bandaged radio host with green slit eyes`);
+F('kota','Kota Mainan','pasak','painted wooden peg doll',`
+Pasak Hangus|l|#3a2c28|botak|#22181a|#151012|pijar,#ff6a1a,gerigi|api||B|burnt wooden peg doll with ember eyes
+Pasak Pengantin|p|#ece0d4|sanggul,#2a1a1e|#f4ece4||soket,#ff2a3a,sengih,#a3141a|vel koyak||K|peg bride with a long veil and dark red tears
+Askar Tanpa Nama|l|#a8b0a4|topibaja,#5a6450|#5a6450|#3f4838|putih,,kecil|bekas|lencana=#8a8a5a|L|forgotten soldier peg with blank eyes
+Mak Pasak Tua|pt|#c8b89a|sanggul,#e8e4dc|#4a3f5a|#2f283a|belah,#ffd23f,lidah|lentera|skaf=#7a1f2a|N|old peg woman carrying a lantern
+Pasak Kayu Reput|lb|#7a8a54|daun,#5a7a34|#6a5a34|#4a3f24|kosong,,nganga|cendawan lumut||T|rotten little peg covered with moss and mushrooms
+Pasak Berikat|l|#e8e0cc|botak|#e8e0cc||silang,#7a1a22,jahit|pocong ikat||C|wrapped peg doll tied with rope`);
+F('kotaria','Kota Sibuk','kacang','one piece bean person',`
+Kacang Hanyir|l|#7a9a7a|botak|#4a6a5a|#2f4438|besar,#c9302a,lidah|air||L|dripping swamp bean with one giant eye
+Kacang Bayang|l|#2a2438|botak|#1a1626|#120f1a|pijar,#b06bff,sengih|ekor tanduk||B|black shadow bean with horns and a violet glow
+Cik Kacang Pucat|p|#e0e6ea|panjang,#14121a|#d0dae2||soket,#ff2a22,nganga,#a3141a|tirai ekor||P|pale bean lady with long wet hair and red tears
+Kacang Kecut|lt|#b89a6a|botak|#8a6a44|#5a4428|jahit,,gerigi|bekas lumut||N|shrivelled old bean with a sewn eye
+Kacang Busuk|lb|#9ab04a|daun,#5a6a24|#6a7a34|#444f20|pusar,#5a2a8a,taring|cendawan||T|rotten bean child with spiral eyes
+Kacang Kain Kafan|l|#f0ece0|botak|#f0ece0||kosong,,kecil|pocong ekor||C|bean wrapped in white cloth`);
+F('harian','Cerita Harian','jangkung','slim lanky film character with very long legs',`
+Lelaki Tangga|l|#b8c0c4|pendek,#1a1a20|#22242c|#15161c|soket,#ff4a2a,sengih||tie=#7a1420|B|very tall thin man in a black suit with a wide grin
+Suri Rambut Basah|p|#d0dce0|panjang,#0f0f16|#c8d4dc||kosong,,nganga,#1a2a3a|tiraipenuh air koyak||P|soaking wet woman whose hair hides her face
+Jiran Loteng|pt|#c8bcae|sanggul,#dcd8d0|#4a4454|#2f2b38|belah,#e8c02a,jahit|sarang|skaf=#8a7a9a|N|thin old neighbour from the attic with a cobweb on her face
+Murid Bangku Belakang|pb|#dce0d8|bob,#17141c|#e8ecf0|#2a3450|putih,,kecil||riben=#8a1420 beg=#4a2a34|T|silent schoolgirl with blank white eyes
+Penari Senja|p|#e4d0c8|sanggul,#26161a|#8a1a30||pijar,#ffb03a,taring|roh|gaun bunga=#ffe08a|K|old palace dancer in a dark red dress
+Encik Hujan|l|#8a98a8|topi,#2a3440|#3a4854|#222c36|silang,#5ac8ff,nganga|lentera|kot=#2f3c48|L|raincoat man with crossed eyes and a blue lantern`);
+F('peta','Peta Bergerak','pin','map pin shaped traveller',`
+Pin Tersesat|l|#a8b0c0|botak|#5a6274|#3a4050|pusar,#3f6ad0,nganga|roh||B|grey lost pin with spinning compass eyes
+Pin Karam|l|#6aa0a0|topi,#1f3a44|#2a5a64|#1a3a42|kosong,,lidah,#1a4a54|air lumut||L|drowned sailor pin dripping sea water
+Pin Pasir Tua|lt|#d8b87a|botak|#b08a4a|#7a5c30|belah,#4affc0,gerigi|balut||C|desert mummy pin with green eyes
+Pin Malam|p|#4a3f6a|panjang,#1a1430|#2f2650||pijar,#c9a4ff,taring|ekor tirai||P|dark violet night pin with floating hair
+Pin Kawah|lb|#d05a3a|botak|#8a2a1a|#5a1a10|api,#ffb02a,sengih|tanduk api||T|small lava pin with burning eyes
+Pin Kompas Patah|pt|#c8c0b0|sanggul,#e8e4d8|#7a6a5a|#4a4034|silang,#a3141a,jahit|kapak||N|old pin with an axe stuck in her head`);
+F('voxel','Blok Hangat','voksel','chunky cube block person',`
+Kubus Arang|l|#2f2a34|botak|#1f1c24|#15131a|pijar,#ff5a2a,gerigi|api||B|charcoal cube ghost with ember eyes
+Kubus Kain|l|#eee8dc|botak|#eee8dc||soket,#ff2a22,kecil|pocong ikat||C|cube wrapped in white cloth
+Kubus Rambut Panjang|p|#cfd8e0|panjang,#14121a|#e8ecf0||kosong,,nganga,#a3141a|koyak tirai||P|cube lady with long square hair and red tears
+Kubus Lumpur|lb|#7a6a44|botak|#5a4c30|#3f3420|putih,,lidah|lumut cendawan||T|small muddy cube with mushrooms
+Kubus Tulang|l|#ece6d4|botak|#2a2630|#1c1a22|kosong,,sengih|tulang||L|skeleton cube with ribs
+Kubus Opah|pt|#b8b4a8|sanggul,#f0eee8|#5a3f5a|#3a283a|belah,#ffcf2a,jahit|lentera|cermin=#1a1a20|N|grandmother cube with yellow slit eyes`);
+F('kotakbesar','Kepala Kotak','tv','character with a giant television box head and a tiny body',`
+Siaran Hilang|l|#2a2e38|botak|#3a3f4c|#22252e|statik,#5affd0,sengih|antena||L|broken television head full of static
+Kotak Dari Perigi|p|#d8e0e0|panjang,#0f0e14|#e4e8e8||soket,#ff2a22,nganga|tiraipenuh koyak||P|box head lady with hair covering the screen
+Kotak Senyum|l|#e8d8b8|sikat,#26202a|#7a1a26|#2a1a20|pusar,#a3141a,sengih||tie=#1a1a20 riben=#1a1a20|B|smiling show host with hypnotic eyes
+Kotak Terbakar|l|#4a3a34|botak|#2f2420|#1c1614|api,#ff7a1a,gerigi|nyala||T|burning box head with fire for hair|{"um":"b","hn2":{"k2":"#ffb52f","k3":"#ff5a1a"}}
+Kotak Almari|pt|#8a6a4a|botak|#5a4230|#3a2a1e|belah,#b8ff4a,jahit|paku sarang||N|old cupboard head with cobwebs and bolts
+Kotak Bungkus|l|#c9a878|botak|#c9a878||silang,#5a1a1a,kecil|ikat retak||C|cardboard box ghost tied with string`);
+F('lirik','Muzik Berlirik','syiling','flat round coin shaped head like a record',`
+Piring Hitam|l|#26242e|botak|#1c1a24|#121018|pusar,#e0304a,sengih|roh||L|black vinyl record ghost with spinning eyes
+Diva Terakhir|p|#e8dce8|panjang,#f0f0fa|#3a1a4a||soket,#c04aff,nganga,#6a1a8a|vel|anting=#c9a4ff|K|dead opera diva with a veil and violet tears
+Gitaris Tanpa Bayang|l|#b8c4b8|pacak,#1f3a2a|#22262a|#14181a|silang,#5aff8a,gerigi|rantai|skaf=#1a3a2a|B|chained guitarist with green crossed eyes
+Penyanyi Nina Bobo|p|#d8e4f0|panjang,#1a1a2e|#a8c0d8||putih,,jahit|koyak tirai||P|lullaby singer with a sewn mouth
+Budak Kotak Muzik|pb|#f0d8c8|dua,#5a2a2a|#c98a9a|#7a4a5a|belah,#ffcf4a,sengih|retak|riben=#5a1420|T|cracked music box child
+Tok Gendang Kubur|lt|#a89a88|songkok|#4a4034|#2f2820|kosong,,lidah|tangkal|janggut=#d8d4cc|N|old graveyard drummer with a long tongue`);
+F('layar','Skrin Aplikasi','emoji','glossy ball headed emoji person',`
+Mesej Tak Berbalas|l|#b8c4dc|botak|#4a5a7a|#2f3a50|kosong,,nganga,#3f5a9a|ekor||B|pale blue ball ghost with hollow eyes
+Emo Tengah Malam|p|#3a2a5a|panjang,#17102a|#22183a||pijar,#ff5ad0,sengih|ekor tirai||P|midnight purple ball lady with pink glowing eyes
+Emo Rosak|l|#8ad04a|botak|#2a3a1a|#1a2610|statik,#ff3a6a,gerigi|antena||T|glitching green ball ghost|{"um":"b"}
+Emo Kertas Putih|l|#f8f8fa|botak|#f8f8fa||soket,#3a8aff,kecil|pocong ikat||C|white ball ghost wrapped like a parcel
+Emo Labu|l|#ff8a2a|daun,#4a7a2a|#3a2a1a|#22180f|api,#ffd23f,gerigi|||L|orange pumpkin ball with fire eyes
+Emo Nenek Maya|pt|#d8d0c8|sanggul,#f4f2ee|#5a5a6a|#3a3a48|besar,#a3141a,jahit|halo|cermin=#26262e|N|grey grandmother ball with one giant eye`);
+F('figurbulat','Figur Bulat Hangat','labu','round wobbly nesting doll',`
+Labu Dalam Labu|l|#c89a6a|botak|#6a3a24|#4a2818|kosong,,nganga|retak||L|cracked nesting doll with nothing inside|{"pl":"#1a0f0c"}
+Labu Berkabung|p|#dcd4d0|tudung,#1c1820|#26202a|#1a161e|soket,#ff2a22,kecil,#a3141a|||K|round widow doll in black with red tears|{"pl":"#4a3f4a"}
+Labu Akar|lt|#8a7a54|botak|#5a4a2c|#3f341f|pijar,#c8ff5a,sengih|cabang lumut||B|old root doll with antlers|{"pl":"#7a6a40"}
+Labu Kecil Lapar|lb|#b84a3a|botak|#7a2a22|#501a16|belah,#ffd23f,gerigi|tanduk||T|tiny red hungry doll with horns|{"pl":"#e8a05a"}
+Labu Kain Putih|l|#f0e8d8|botak|#f0e8d8||silang,#4a3a34,jahit|pocong||C|round doll wrapped in cloth|{"pl":"#d8ccb4"}
+Labu Rambut Uban|pt|#c0b4a8|panjang,#ecebf0|#6a5a7a|#443a50|putih,,lidah|tirai||N|white haired round doll with a long tongue|{"pl":"#a898b8","hn2":{"r":"#ecebf0"}}`);
+F('bloksinema','Blok Sinematik','gagah','tall broad shouldered block figure from an action film',`
+Tuan Rantai|l|#a8b0a8|botak|#3a3f3a|#262a26|kosong,,gerigi|rantai kapak||B|huge chained prisoner with an axe in his head
+Pembunuh Bayang|l|#1c1c26|topi,#121218|#1a1a24|#101016|pijar,#ff2a2a,jahit|sabit|kot=#0f0f16|L|faceless assassin in black with a scythe
+Permaisuri Ais|p|#b8dcf0|panjang,#e8f6ff|#4a8ab8||putih,,taring|koyak tirai roh|jubah=#e8f6ff|P|ice queen with white eyes|{"hn2":{"r":"#e8f6ff"}}
+Mumia Komando|l|#d8caa4|botak|#7a7a54|#54543a|soket,#4affb0,jahit|balut||C|bandaged commando with green eyes
+Doktor Gergasi|lt|#9ab87a|pendek,#1a1a1e|#4a4a54|#2f2f38|belah,#ffd23f,sengih|paku bekas|kot=#3a3a44|N|green scientist with bolts in his neck
+Budak Lif|pb|#d8d8e0|bob,#16141c|#8a1a26|#e8e4e0|kosong,,kecil,#a3141a||gaun riben=#1a1a22|T|small girl in a red dress from the lift`);
+F('figursenja','Figur Senja','lonjong','stop motion puppet with a very long face and thin legs',`
+Tuan Muka Panjang|l|#c8ccb8|sihir,#1f1a26|#2a2432|#1a1620|kosong,,nganga|sabit||B|long faced reaper in a tall black hat
+Puan Rembulan Mati|p|#c4d0e8|panjang,#2a2a4a|#4a5078||putih,,jahit|vel koyak||K|dead moon bride with a long veil
+Tukang Gali|lt|#a89a7a|topi,#4a3a28|#5a4a34|#3a2f22|satu,#a3141a,gerigi|lentera lumut||L|grave digger with one eye and a lantern
+Gadis Lilin Cair|pb|#f0e0b8|botak|#b89a64|#7a6440|api,#ff8a2a,kecil|lilin|gaun|T|melting candle girl
+Nenek Gagak|pt|#8a8494|sanggul,#1a1820|#22202c|#16141e|belah,#ffd23f,lidah|sayap||N|crow grandmother with black wings
+Bungkusan Senja|l|#e8dcc4|botak|#e8dcc4||soket,#ff6a3a,kecil|pocong ikat||C|very long wrapped figure`);
+F('duniablok','Dunia Blok Gua','pahlawan','square block adventurer',`
+Kesatria Mati|l|#4a5464|helmet,#3a424e|#2a303a|#1c2028|pijar,#4fd8ff,sengih|api|jubah=#1a2a4a|B|dead knight with blue fire
+Raja Tulang Gua|l|#ece4d0|mahkota,#ece4d0|#3a2f2a|#26201c|kosong,,gerigi|tulang|jubah=#5a1a26|L|skeleton king of the cave
+Puteri Kristal Retak|p|#a8e0ec|panjang,#5fd0e8|#2a6a80||putih,,nganga|koyak retak roh||P|cracked crystal princess
+Goblin Busuk|lb|#6a8a3a|botak|#4a3a24|#33281a|belah,#ffe04a,gerigi|telinga lumut||T|small rotten goblin
+Pelombong Tertimbus|l|#a89a88|keras,#8a7a3a|#5a4a3a|#3a3026|silang,#ff5a2a,jahit|pocong ikat||C|buried miner wrapped in cloth
+Bomoh Batu|pt|#8a8a94|tanduk,#5a4a3a|#4a4a54|#33333c|api,#b06bff,sengih|lentera tangkal||N|old stone shaman with horns`);
+F('chibitoon','Chibi Aura','anime','anime chibi with a big head and very large eyes',`
+Yuki Pucat|p|#e8f0fa|panjang,#c8dcf8|#f4f8ff||soket,#3f9aff,kecil|koyak tirai roh||P|snow ghost girl with icy blue eyes|{"hn2":{"r":"#c8dcf8"}}
+Oni Kecil|lb|#e0504a|pacak,#26161a|#3a2a24|#22181a|belah,#ffe04a,taring|tanduk rantai||T|small red horned demon child
+Ronin Tanpa Nyawa|l|#b0b8c0|ekor,#1a1a24|#2a2f3f|#1a1d28|kosong,,jahit,#a3141a|bekas api|skaf=#7a1a26|B|dead swordsman with blue flames
+Ratu Labah|p|#d8c8e0|dua,#1f1430|#3a1a4a||pijar,#ff4aa8,taring|sarang mata3|gaun|K|spider queen with a third eye
+Kertas Jimat|l|#f0ecdc|botak|#e8e0c8||pusar,#c9302a,lidah|pocong ikat tangkal||C|wrapped spirit with a paper charm
+Nenek Topeng|pt|#f8f0e4|sanggul,#d8d8e0|#7a2a34|#4a1a20|satu,#c9302a,sengih|halo|skaf=#26202a|N|old mask spirit with one giant eye`);
+F('vinyl','Bandar Vinyl','hud','designer vinyl toy in an animal ear hood',`
+Vinyl Arnab Koyak|p|#d8d0d8|arnab,#6a5a70|#6a5a70|#443a4a|kosong,,jahit,#2a1a2a|retak||P|torn grey rabbit hood ghost|{"pl":"#8a7a90"}
+Vinyl Kucing Sembilan|l|#26222c|kucing,#1a1720|#1a1720|#0f0d14|belah,#5aff7a,taring|roh||B|black cat hood ghost with nine lives|{"pl":"#2f2a38"}
+Vinyl Beruang Isi Kapas|l|#c8a88a|beruang,#7a4a3a|#7a4a3a|#4a2a22|satu,#c9302a,sengih|bekas pakubadan||L|bear hood ghost losing its stuffing|{"pl":"#efe6d8"}
+Vinyl Katak Paya|lb|#a8b84a|katak,#4a5a2a|#4a5a2a|#2f3a1a|pusar,#c9302a,lidah|air lumut||T|swamp frog hood ghost|{"pl":"#7a8a3a"}
+Vinyl Panda Hantu|l|#f0f0f4|panda|#e8e8f0||soket,#ff2a22,kecil|ekor ikat||C|floating panda hood ghost|{"pl":"#d0d0dc"}
+Vinyl Rusa Tua|pt|#c0b0a0|rusa,#4a3a34|#4a3a34|#2f2420|api,#5ad8ff,gerigi|cendawan||N|old deer hood spirit with blue fire eyes|{"pl":"#7a6a5a"}`);
+F('chibihangat','Chibi Hangat','mochi','soft round mochi person',`
+Mochi Basi|lb|#b8c88a|daun,#7a7a34|#7a8a4a|#566234|pusar,#6a2a7a,lidah|cendawan||T|mouldy mochi child with mushrooms
+Mochi Arang|l|#3a343c|botak|#26222a|#19161c|pijar,#ff7a2a,sengih|api ekor||B|burnt black mochi with ember eyes
+Mochi Air Mata|p|#d0dcec|panjang,#1c1a28|#a8b8d0||kosong,,nganga,#a3141a|tirai ekor||P|weeping mochi lady with red tears
+Mochi Bungkus Daun|l|#f4f0e4|botak|#5a8a4a||soket,#ff2a22,kecil|ikat ekor||C|mochi wrapped in leaves and string
+Mochi Uban|pt|#d8c8c0|sanggul,#f0eef0|#7a5a70|#52394a|jahit,,gerigi|sarang||N|old mochi with sewn eyes and sharp teeth
+Mochi Setan Gula|l|#e88aa0|botak|#a83a5a|#702438|belah,#fff05a,taring|tanduk sayap||L|pink candy devil mochi with wings`);
+F('rumahan','Figur Rumah','kain','hand sewn rag doll with button eyes',`
+Perca Tanpa Mata|p|#d8ccb8|panjang,#22181c|#6a5a5a||jahit,,jahit|koyak tirai||P|rag doll lady with sewn shut eyes|{"pl":"#8a7a74"}
+Boneka Loteng|pb|#e8dccc|dua,#8a3a2a|#8a2a34|#5a1a22|satu,#2a2a34,sengih|bekas|gaun riben=#1a1a20|T|attic doll with one eye missing|{"pl":"#c9a48a"}
+Ayah Jerami|l|#d8b86a|caping,#a88a44|#5a5a3a|#3f3f28|silang,#7a1a1a,gerigi|pakubadan||B|straw scarecrow father|{"pl":"#7a7a4a"}
+Opah Kancing|pt|#b8b0a8|sanggul,#ecebe8|#3f3a4a|#2a2732|besar,#1f1f28,jahit|sarang|apron=#6a5a6a|N|grandmother doll with one giant button eye|{"pl":"#5a5468"}
+Gulungan Kain|l|#efe6d4|botak|#efe6d4||soket,#c9302a,kecil|pocong ikat||C|roll of cloth ghost|{"pl":"#d8cbb0"}
+Beruang Jahit Semula|l|#8a7a8a|beruang,#6a5a6a|#5a4a5a|#3f333f|putih,,nganga|kapak||L|patched up bear doll with an axe in its head|{"pl":"#a898a8"}`);
+/* gaya kepala kotak: Kartun 3D, Blok 3D, Sinema Gelap, Mainan Mini, Piksel Blok */
+Q('k3','cute box headed 3D toy character with big round eyes',`
+Lili Pucat|p|#d6dfe6|panjang,#15131a|#eef1f5||soket,#ff2a22,kecil,#a3141a|tirai koyak|gaun=#eef1f5|P|pale box headed girl in a white gown
+Kotak Kafan|l|#cfd6c8|pendek,#eee8da|#eee8da||kosong,,kecil|pocong ikat||C|box headed ghost wrapped in white cloth
+Toyol Kotak|lb|#8fc06a|botak|#5a4a34|#3f3424|belah,#ff3a2a,taring|telinga||T|small green box headed goblin child
+Nenek Kebaya Senja|pt|#c8c4bc|sanggul,#eceaf0|#4a3f5e||putih,,lidah|koyak|gaun=#4a3f5e skaf=#8a1f30|N|old box headed ghost in a kebaya
+Penunggu Rumah Lama|l|#5a5278|botak|#241d38||pijar,#ffb52f,sengih|selubung koyak||B|hooded shadow with amber eyes|{"dw":1}
+Pengantin Kotak|p|#eadfe0|sanggul,#26161a|#fff1df||soket,#e01a3a,sengih,#a3141a|vel|gaun=#fff1df|K|box headed ghost bride|{"dw":1}`);
+Q('low','low poly box headed block character',`
+Batu Bertanduk|l|#6a7484|botak|#3f4654|#2a2f3a|pijar,#4fd8ff,gerigi|tanduk||B|grey stone block demon with blue eyes|{"dw":1}
+Blok Lava|lb|#4a2a24|botak|#3a1f1a|#22120f|api,#ff7a1a,sengih|nyala||T|small lava block with fire hair|{"hn2":{"k2":"#ffb52f","k3":"#ff4a1a"}}
+Gadis Beling|p|#a8dce0|panjang,#2a6a74|#5ab0b8||kosong,,nganga|retak koyak|gaun=#5ab0b8|P|cracked glass block girl
+Blok Rimba|l|#5a7a44|botak|#3f5a2f|#2a3f20|belah,#e8ff5a,gerigi|cabang lumut||L|forest block spirit with antlers|{"dw":1}
+Blok Tanah Kubur|l|#a88a64|botak|#8a6e4c||silang,#3a1a14,jahit|pocong ikat||C|clay coloured wrapped block|{"hn2":{"kb":"#b89a70"}}
+Opah Garam|pt|#ecebf0|sanggul,#ffffff|#c8ccd8||putih,,kecil|koyak halo|gaun=#c8ccd8|N|white salt block grandmother`);
+Q('sinema','box headed character in a dark horror film',`
+Tuan Malam|l|#d8d4dc|pendek,#17131c|#1c1822|#121016|belah,#ff2a22,taring|sayap|dalam=#f0ecf0|B|vampire gentleman with bat wings|{"dw":1}
+Mumia Panggung|l|#d0c09a|botak|#b8a880|#9a8a64|soket,#ffcf4a,jahit|balut||C|old theatre mummy
+Wanita Dalam Tirai|p|#c4ccd0|panjang,#0f0d12|#2a2630||kosong,,nganga,#5a0f16|tiraipenuh koyak|gaun=#2a2630|P|woman hidden behind her black hair|{"dw":1}
+Budak Belon Hitam|pb|#e4dcd4|bob,#4a1f1a|#7a1a22|#e4dcd4|satu,#a3141a,sengih|bekas|gaun=#7a1a22|T|grinning child from an old film
+Makcik Lampu Padam|pt|#a8a098|sanggul,#c8c4c0|#3a3a34||putih,,jahit|lentera sarang|gaun=#3a3a34|N|cinema cleaner with a dim lantern|{"dw":1}
+Pelakon Tanpa Kepala Dua|l|#9ab080|pendek,#1f1c1a|#3f3a34|#2a2622|jahit,,gerigi|paku kapak||L|stitched monster with bolts|{"dw":1}`);
+Q('mainan','box headed miniature toy',`
+Badut Kunci Patah|l|#f4ece4|kerinting,#c9302a|#e8c02a|#3f5fc0|silang,#3f5fc0,sengih|retak|skaf=#c9302a|L|broken clown toy with a wide grin
+Patung Kedai Lama|p|#f0dcd0|sanggul,#3a2420|#b86a8a||satu,#3a8ad0,kecil|bekas|gaun=#b86a8a|P|porcelain doll with one eye|{"dw":1}
+Askar Plastik Cair|l|#5a7a3a|botak|#4a6a30|#3a5426|kosong,,lidah|lumut air|topi=#3f5a28|B|melted green plastic soldier
+Si Kotak Hadiah|lb|#d9434a|botak|#d9434a||pusar,#ffd23f,gerigi|ikat tanduksatu||T|haunted gift box child|{"hn2":{"tk":"#ffd23f"}}
+Beruang Tanpa Isi|l|#a87a54|beruang,#7a5236|#5a4434|#7a5236|soket,#ff5a2a,jahit|pakubadan roh|muncung=#d8b890|C|hollow teddy with stitches
+Mak Boneka Salji|pt|#e8f0f8|tudung,#a8c4d8|#a8c4d8||putih,,nganga|koyak halo|gaun=#a8c4d8|N|frozen snow globe lady`);
+Q('pks','box headed character in a pixel game',`
+Bos Tengkorak|l|#f0ead8|botak|#3a1f4a|#26142f|kosong,,gerigi|tulang tanduk||L|skull boss with horns|{"dw":1}
+Roh Tahap Akhir|l|#7ad8ff|botak|#4aa8e0||pijar,#ffffff,sengih|koyak roh||B|blue last level spirit
+Penyihir Lendir|p|#9ae05a|panjang,#3a7a2a|#5a2a8a||pusar,#d02ad0,lidah|air tirai|gaun=#5a2a8a|P|green slime witch|{"hn2":{"r":"#3a7a2a"}}
+Zombi Piksel|l|#8aa870|pendek,#2a2418|#4a6a8a|#3a3a4a|satu,#ffe04a,gerigi|kapak||C|pixel zombie with an axe in his head
+Imp Merah|lb|#e8403a|botak|#8a1a1a|#5a1212|belah,#fff04a,taring|tanduk sayap||T|small red flying imp
+Nenek Ragi|pt|#d8c890|tudung,#8a4a2a|#8a4a2a||silang,#5a1a1a,sengih|cendawan lentera|gaun=#8a4a2a|N|mushroom witch grandmother`);
+/* badan khas: Mainan Atas Meja, Mainan Bercakap, Tanah Liat, Stikman 3D, Plaza */
+const B=(gaya,kum,rupa,L)=>{GH[gaya]=L.map(([n,jn,d,hn,obj,fy,fz,fs,ax,arm,leg,o={}],i)=>{const id='z'+gaya+(i+1),[m,c,u,dd,x='']=hn;WK[id]={n,g:kum,...(kum==='Seram'||kum==='Stikman'?{}:{gx:gaya}),jn,d:'ghost, '+rupa+': '+d,a:{kind:'person',obj,fy,fz,fs,ax,arm,leg,hn:{m,c:c||undefined,u,d:dd?1:0,x:x.split(' ').filter(Boolean),kb:o.kb||obj[0][3]},...o}};return id})};
+const w='#ffffff';
+B('meja','Meja Mainan','toy standing on a table',[
+['Robot Karat','L','rusty tin robot with broken eyes',['statik','#ff5a2a','gerigi',0,'antena'],[['box',[0,.88,0],[.92,.8,.66],'#8a5a3a'],['box',[0,1.62,0],[1.06,.72,.78],'#a86a40'],['box',[.2,.95,.34],[.4,.36,.05],'#1a1416'],['box',[-.3,.7,.34],[.2,.24,.05],'#c98a4a'],['cyl',[.14,.98,.38],[.04,.4,.04],'#e0402a',{r:[0,0,40]}]],1.62,.4,.86,.52,'#7a4a30','#4a3024'],
+['Teddy Koyak','B','torn dark teddy bear with stuffing coming out',['satu','#d9363e','jahit',0,'bekas'],[['sphere',[0,.86,0],[1.02,.98,.88],'#5a4440'],['sphere',[.1,.8,.28],[.5,.56,.5],'#f0ebe0'],['sphere',[0,1.6,0],[1.06,.94,.92],'#5a4440'],['sphere',[-.42,2.0,0],[.38,.38,.24],'#5a4440'],['sphere',[.4,1.9,0],[.24,.2,.2],'#f0ebe0']],1.62,.42,.78,.46,'#5a4440','#443230'],
+['Balerina Patah','P','broken black ballerina doll with long hair',['kosong','','kecil',1,'retak'],[['capsule',[0,1.0,0],[.46,.7,.38],'#26202c'],['cone',[0,.76,0],[1.36,.34,1.3],'#3a3044'],['sphere',[0,1.62,0],[.84,.84,.8],'#e8e4e8'],['sphere',[0,1.72,-.12],[.92,.86,.8],'#17131c'],['capsule',[0,1.2,-.34],[.8,1.3,.24],'#17131c'],...[-.42,.42].map(x=>['capsule',[x,1.36,.02],[.18,.9,.24],'#17131c'])],1.56,.34,.7,.28,'#e8e4e8','#26202c',{perempuan:1}],
+['Kotak Kejutan Maut','K','haunted jack in the box with a black and red clown',['silang','#ffd23f','sengih',0,'tanduk'],[['box',[0,.62,0],[1.1,.8,1.0],'#1f1a26'],['box',[0,.62,.51],[.66,.5,.03],'#a3141a'],...[0,1,2,3].map(i=>['torus',[0,1.06+i*.1,0],[.5,.5,.5],'#5a6070',{r:[90,0,0]}]),['sphere',[0,1.78,0],[.9,.86,.82],'#f4f0ec'],...[-.46,.46].map(x=>['sphere',[x,1.86,-.04],[.42,.46,.4],'#8a1420'])],1.78,.36,.74,.56,'#8a1420','#1f1a26'],
+['Itik Hanyut','T','black rubber duck from the drain',['pijar','#8aff5a','gerigi',0,'air'],[['sphere',[0,.86,-.06],[1.24,.94,1.3],'#2f3a34',{h:.6}],['cone',[0,1.06,-.72],[.4,.6,.36],'#2f3a34',{r:[-60,0,0]}],['sphere',[0,1.62,.06],[.98,.94,.92],'#2f3a34',{h:.6}]],1.64,.44,.76,.56,'#26302a','#5a7a3a',{um:'b',sz:.86}],
+['Patung Kafan','C','toy wrapped in bandage strips',['soket','#ff2a22','kecil',0,'ikat'],[['capsule',[0,1.14,0],[1.0,1.9,.9],'#ece4d2'],...[.6,.95,1.95].map((y,i)=>['cyl',[0,y,0],[1.02-i*.1,.1,.94-i*.1],'#cfc2a4',{r:[0,0,i%2?6:-6]}]),['sphere',[0,2.18,0],[.3,.34,.3],'#ece4d2']],1.52,.38,.76,.5,'#ece4d2','#cfc2a4',{float:1}]]);
+B('mejasolo','Mainan Bercakap','talking household object',[
+['Cawan Pecah','P','cracked black cup leaking dark tea',['kosong','','nganga',1,'retak'],[['cyl',[0,1.06,0],[1.24,1.3,1.2],'#3a3640',{h:.4}],['cyl',[0,1.7,0],[1.1,.06,1.06],'#5a0f16'],['torus',[.78,1.1,0],[.7,.8,.8],'#3a3640'],['cone',[-.5,1.72,.2],[.4,.4,.5],'#15121a',{r:[180,0,0]}]],1.14,.62,.82,.6,'#3a3640','#26222c'],
+['Lampu Berhantu','B','lamp with a violet flame inside',['api','#b06bff','sengih',0,'roh'],[['cyl',[0,.52,0],[.96,.16,.9],'#2a2434'],['cyl',[0,.92,0],[.14,.8,.14],'#5a5468',{h:.6}],['cone',[0,1.66,0],[1.4,1.0,1.36],'#3f3454'],['sphere',[0,1.42,.1],[1.16,.86,1.1],'#17121f']],1.42,.6,.76,.2,'#5a5468','#2a2434'],
+['Jam Tiga Pagi','L','rusted alarm clock stuck at three',['pusar','#a3141a','gerigi',0,''],[['cyl',[0,1.12,0],[1.36,.6,1.36],'#5a4a3a',{r:[90,0,0],h:.4}],['cyl',[0,1.12,.3],[1.14,.06,1.14],'#d8cba8',{r:[90,0,0]}],...[-.4,.4].map(x=>['dome',[x,1.8,0],[.5,.46,.5],'#7a5a3a',{r:[0,0,-x*60]}]),['box',[.4,1.62,.36],[.05,.34,.03],'#1a1416',{r:[0,0,-40]}]],1.1,.35,.8,.66,'#7a5a3a','#3a2c22'],
+['Buku Larangan','N','old black spell book with teeth',['belah','#ffd23f','gerigi',0,'rantai'],[['box',[0,1.14,0],[1.24,1.56,.4],'#26181c'],['box',[.05,1.14,0],[1.2,1.46,.32],'#cbb98a'],['box',[0,1.14,.2],[1.24,1.56,.05],'#3a1a22'],...[[-.5,1.8],[.5,1.8],[-.5,.48],[.5,.48]].map(([x,y])=>['box',[x,y,.24],[.2,.2,.03],'#8a7a4a'])],1.2,.25,.92,.6,'#26181c','#26181c',{um:'t'}],
+['Bantal Bisik','C','white pillow ghost tied at the corners',['jahit','','jahit',0,'ikat'],[['sphere',[0,1.14,0],[1.44,1.7,.8],'#eceaf0'],...[[-.6,1.8],[.6,1.8],[-.6,.5],[.6,.5]].map(([x,y])=>['sphere',[x,y,0],[.3,.3,.26],'#d8d4e0'])],1.26,.38,.86,.66,'#eceaf0','#d8d4e0',{float:1}],
+['Roti Berkulat','T','mouldy green toast',['putih','','lidah',0,'cendawan'],[['box',[0,1.02,0],[1.24,1.16,.4],'#7a6a44'],...[-.32,.32].map(x=>['cyl',[x,1.6,0],[.7,.4,.62],'#7a6a44',{r:[90,0,0]}]),['box',[0,1.06,.19],[1.06,1.06,.06],'#a8a874'],...[[-.3,.8],[.34,1.5],[.3,.66]].map(([x,y])=>['sphere',[x,y,.22],[.34,.3,.08],'#4f8a5a'])],1.18,.25,.86,.62,'#7a6a44','#5a4c30',{um:'b',sz:.86}]]);
+B('clay','Seram','soft clay food and object fellow',[
+['Pisang Busuk','B','rotten black spotted banana',['soket','#ff5a2a','sengih',0,'lumut'],[['capsule',[0,1.2,0],[.86,1.85,.76],'#6a5a2a'],['cyl',[.05,2.14,0],[.2,.34,.2],'#2a2014',{r:[0,0,-14]}],...[[.24,.8],[-.26,1.05],[.2,1.9]].map(([x,y])=>['sphere',[x,y,.27],[.2,.26,.08],'#241a12'])],1.5,.36,.74,.42,'#6a5a2a','#3a3018'],
+['Telur Menetas Gelap','T','cracked egg with something inside',['besar','#ffb52f','gerigi',0,'retak'],[['sphere',[0,1.06,0],[1.4,1.5,1.24],'#e4e0d4'],['sphere',[0,1.2,.26],[.94,.8,.8],'#17121a'],...[-.5,0,.5].map(x=>['cone',[x,1.78,.2],[.4,.4,.3],'#e4e0d4'])],1.2,.62,.8,.62,'#e4e0d4','#8a7a5a',{um:'b',sz:.86}],
+['Ais Krim Cair Merah','P','melting ice cream ghost dripping red',['kosong','','nganga',1,'air'],[['cone',[0,.74,0],[1.0,1.3,.96],'#a87848',{r:[180,0,0]}],['sphere',[0,1.5,0],[1.24,1.06,1.16],'#f0dce4'],['sphere',[0,2.0,0],[.8,.7,.76],'#a3283a'],...[-.4,0,.4].map(x=>['capsule',[x,1.1,.46],[.16,.6,.14],'#a3283a'])],1.5,.52,.78,.56,'#f0dce4','#8a5c34',{perempuan:1}],
+['Lepat Berikat','C','leaf wrapped rice cake ghost tied with string',['pijar','#d8ff5a','kecil',0,'ikat'],[['capsule',[0,1.1,0],[.96,1.8,.84],'#4a6a34'],...[.6,1.6].map(y=>['torus',[0,y,0],[.9,.8,.7],'#d8c48a',{r:[90,0,0]}]),['cone',[0,2.1,0],[.5,.6,.44],'#5a7a3f']],1.2,.42,.82,.5,'#4a6a34','#33491f',{float:1}],
+['Cendawan Bisa','N','old poisonous mushroom granny',['putih','','jahit',0,'roh'],[['capsule',[0,.92,0],[.84,1.3,.8],'#d8ccd8'],['dome',[0,1.5,0],[1.8,1.2,1.76],'#5a2a6a'],...[[-.5,1.8],[.1,2.0],[.55,1.74]].map(([x,y])=>['sphere',[x,y,.52],[.26,.22,.14],'#b8ff6a',{g:.5}])],1.04,.4,.76,.48,'#d8ccd8','#8a7a8a',{um:'t'}],
+['Labu Lapar','L','carved pumpkin with fire inside',['api','#ff7a1a','gerigi',0,''],[...[-.4,0,.4].map(x=>['sphere',[x,1.06,-Math.abs(x)*.2],[.86,1.24,1.1],x?'#c95a1a':'#e0701f']),['cyl',[0,1.78,0],[.2,.34,.2],'#3f5a2a',{r:[0,0,12]}]],1.12,.54,.96,.66,'#c95a1a','#7a3410']]);
+/* stikman hantu: badan lidi, kepala bulat */
+const S=(gaya,kum,rupa,L)=>{GH[gaya]=[...(gaya==='stik3'?['stikponti','stikhantu','stiktoyol','stiknenek','stikbayang']:[]),...L.map(([n,jn,d,c,hn,x=[],o={}],i)=>{const id='z'+gaya+(i+1),[m,mc,u,dd,tk='']=hn,hd=o.hs||[.94,.92,.88];delete o.hs;WK[id]={n,g:kum,...(gaya==='plaza'?{gx:gaya}:{}),jn,d:'ghost stickman, '+rupa+': '+d,a:{kind:'person',color:c,stick:1,obj:[['sphere',[0,1.62,0],hd,c],['capsule',[0,.95,0],[.13,.78,.13],c]],fy:1.62,fz:.39*(hd[2]/.88),fs:.8,ax:.05,arm:c,leg:c,ex:x,hn:{m,c:mc||undefined,u,d:dd?1:0,x:tk.split(' ').filter(Boolean),kb:o.kb||c},...o}};return id})]};
+S('stik3','Stikman','thin 3D stick figure',[
+['Stik Kafan','C','white wrapped stick ghost','#eee9dc',['kosong','','kecil',0,'pocong'],[['b','capsule',[0,.86,0],[.5,1.1,.4],'#eee9dc'],...[.55,1.1].map(y=>['b','torus',[0,y,0],[.5,.42,.6],'#c9a45a',{r:[90,0,0]}])],{float:1}],
+['Stik Tengkorak','L','stick skeleton with ribs','#ece6d2',['kosong','','sengih',0,''],[0,1,2].map(i=>['b','capsule',[0,1.16-i*.15,.02],[.46-i*.06,.05,.14],'#ece6d2'])],
+['Stik Api Neraka','B','black stick ghost with a head on fire','#22181c',['pijar','#ff7a1a','gerigi',0,'nyala'],[]],
+['Stik Pengantin Malam','K','stick bride with a long veil','#f0e6e4',['soket','#e01a3a','jahit',1,'vel'],[['b','cone',[0,.66,0],[.96,.9,.86],'#fff4ea']],{perempuan:1,float:1}]]);
+S('plaza','Plaza Petang','round headed 3D stick figure in clothes',[
+['Stik Hujan','P','blue wet stick woman with hair over her face','#a8c4d8',['kosong','','nganga',0,'tiraipenuh air'],[['b','cone',[0,.7,0],[.8,.7,.7],'#5a7a94'],['h','dome',[0,.56,-.04],[1.2,.98,1.16],'#17131c'],['h','capsule',[0,-.2,-.36],[1.0,1.5,.3],'#17131c']],{perempuan:1,float:1}],
+['Stik Penggali Kubur','B','grey stick man with a hood and a scythe','#8a8a94',['pijar','#8aff5a','sengih',0,'sabit'],[['h','sphere',[0,.52,-.16],[1.3,1.3,1.1],'#22202a'],['b','cone',[0,.8,0],[.8,1.0,.7],'#22202a']]],
+['Stik Mumia','C','stick mummy with loose bandages','#e0d4b4',['belah','#4affb0','jahit',0,'balut'],[]],
+['Stik Raja Tulang','L','stick skeleton king with a crown','#ece6d2',['kosong','','gerigi',0,''],[['h','cyl',[0,.98,0],[.84,.22,.84],'#a88a3a',{h:.8}],...[0,1,2,3,4,5].map(i=>['h','cone',[Math.sin(i*1.047)*.36,1.2,Math.cos(i*1.047)*.36],[.2,.32,.2],'#a88a3a',{h:.8}]),...[0,1,2].map(i=>['b','capsule',[0,1.16-i*.15,.02],[.46-i*.06,.05,.14],'#ece6d2']),['b','box',[0,.86,-.16],[.7,.96,.05],'#4a1420',{r:[8,0,0]}]]],
+['Stik Merah Bertanduk','T','small red horned stick imp','#d9302a',['belah','#ffe04a','taring',0,'tanduk'],[['b','cone',[0,.8,-.2],[.1,.7,.1],'#d9302a',{r:[-50,0,0]}]],{um:'b',sz:.76}],
+['Stik Opah Lentera','N','old stick grandmother with a lantern','#c8c0b4',['putih','','lidah',0,'lentera'],[['h','dome',[0,.6,-.04],[1.14,.8,1.1],'#ecebf0'],['h','sphere',[0,1.06,-.1],[.4,.36,.4],'#ecebf0'],['b','cone',[0,.72,0],[.8,.76,.7],'#4a3f5a']],{um:'t',perempuan:1}]]);
+})();
 </script>
 <script>
 /* Latar realistik hidup Raz Ai: langit, awan, laut, gunung, hutan dan bandar dikira oleh kad grafik setiap bingkai, jadi semuanya bergerak.
@@ -4050,7 +4331,7 @@ function actor(a,u,i,sec){
  if(k==='panda')for(const s of[-1,1])add('sphere',h,[s*.21,ey-.01,.39],[.31,.35,.16],'#2b2b33',{r:[0,s*22,s*20]});
  if(a.sock)for(const s of[-1,1])add('sphere',h,[s*.21,ey-.01,ez-.04],[.34,.38,.16],a.sock,{r:[0,s*22,0]});
  const lid=a.sock||(k==='panda'?'#2b2b33':ob?ob[0][3]:col),bt2=(u+i*.7)%3.3,cls=bt2<.16?Math.sin(bt2/.16*Math.PI):0,iris=a.eye||(hum?'#6a3d22':'#3a2a24');
- for(const s of a.eyes===1?[0]:a.eyes===3?[-1,0,1]:[-1,1]){const E=chain(h,T(s*(a.eyes===3?.29:.195),ey+(a.eyes===3&&!s?.14:0)+(a.eyes===1?.05:0)-.015,ez+(s?0:.05)-(a.eyes===3&&s?.05:0)+(a.sock?.02:0)-(ob?.02:0)),RY(s*.36),Z(...(a.eyes===1?[1.9,1.7,1.4]:[1.13,1.13,1.05])));
+ for(const s of a.hn?[]:a.eyes===1?[0]:a.eyes===3?[-1,0,1]:[-1,1]){const E=chain(h,T(s*(a.eyes===3?.29:.195),ey+(a.eyes===3&&!s?.14:0)+(a.eyes===1?.05:0)-.015,ez+(s?0:.05)-(a.eyes===3&&s?.05:0)+(a.sock?.02:0)-(ob?.02:0)),RY(s*.36),Z(...(a.eyes===1?[1.9,1.7,1.4]:[1.13,1.13,1.05])));
   add('sphere',E,[0,0,0],[.215,.255,.12],bot?'#bff4ff':a.eyew||'#ffffff',{g:bot||a.eyew?.7:.1});
   if(cls<.7){const gx=-s*.018+hgs(Math.floor(u/1.7+i*.37)+i*9)*.02,gy=hgs(Math.floor(u/1.7+i*.37)+i*9+4)*.009;add('sphere',E,[gx,gy-.012,.045],[.138,.17,.05],bot?eye:iris,{h:.5});add('sphere',E,[gx,gy-.012,.056],[.082,.105,.04],'#17110f',{h:.8});add('sphere',E,[gx+.028,gy+.035,.072],[.046,.052,.02],'#ffffff',{g:1});add('sphere',E,[gx-.03,gy-.05,.07],[.024,.026,.018],'#ffffff',{g:1})}
   if(!bot){const op=po==='sad'?-16:a.brave?-26:-44,an=op+(42-op)*cls,lidp=(d,x,c)=>L.push({s:'dome',m:chain(E,T(0,0,0),RZ(brow?s*-.14:0),Z(...d),RX(x*D)),c:rgb(c),g:0,h:0});lidp([.238,.28,.146],an+9,a.eyew?'#22181c':mixh(lid,'#1a0f0c',.8));lidp([.248,.292,.156],an,mixh(lid,'#000000',.04))}
@@ -4060,11 +4341,11 @@ function actor(a,u,i,sec){
  if(k==='elephant')for(let j=0;j<5;j++)add('sphere',h,[Math.sin(u*2+j*.4)*.03*j,hy0-.1-j*.11,.52+Math.sin(j*.8)*.07],[.25-j*.025,.22,.25-j*.025],col);
  if(k==='chick')add('cone',h,[0,hy0-.05,.55],[.22,.26,.18],'#ff8f2e',{r:[90,0,0]});
  if(hum&&!ob&&!a.pale){add('sphere',h,[0,hy0-.085,.485],[.125,.11,.12],mixh(col,'#c0503a',.12));add('sphere',h,[0,hy0-.02,.475],[.07,.16,.08],col)}
- if(k!=='chick'&&k!=='elephant'){const my=hy0-(hum||bot||k==='frog'||k==='dino'||k==='monster'?.2:.235),mz=bot?.4:hum&&!ob?.468:hum||k==='frog'||k==='dino'||k==='monster'?.44:k==='monkey'?.52:k==='cow'?.55:.515;
+ if(a.hn){const st=a.stick,ad=(p,q,d,c,o)=>add(p,h,[q[0],q[1],(st?.5-(q[0]*q[0]+(q[1]-hy0)**2)*.42:.46)+q[2]],d,c,o),hn={...a.hn},hs=1/a.fs;HANTU3.muka(ad,{x:st?.21:.2,y:hy0+.04,w:.235,h:.27,by:hy0-.2,mw:.27},hn,u,i,mouth,cls);HANTU3.tambah(add,ob?mul(M,T(0,lift,0)):M,h,{hw:.58,hv:.57,hd:.55,dy:hy0,by:st?1.24:1.0,bw:st?.24:a.ax*.8||.45,dz:st?.12:Math.max(.2,a.fz),hip:st?.62:.42,col},hn,u,i)}else if(k!=='chick'&&k!=='elephant'){const my=hy0-(hum||bot||k==='frog'||k==='dino'||k==='monster'?.2:.235),mz=bot?.4:hum&&!ob?.468:hum||k==='frog'||k==='dino'||k==='monster'?.44:k==='monkey'?.52:k==='cow'?.55:.515;
   const mv=.92+.16*hgn(u*5.5,i+51),lc2=a.stick&&!a.float?lip:hum?'#7a2f2a':lip;if(mouth>.15){const mw=(.2+mouth*.14)*mv,mo=(mouth-.1)*.68;add('sphere',h,[0,my,mz],[mw,mo,.06],'#6e1a26');if(mouth>.2)add('box',h,[0,my+mo*.3,mz+.018],[mw*.6,mo*.2,.03],'#ffffff');add('sphere',h,[0,my-mo*.24,mz+.018],[mw*.56,mo*.4,.035],'#f0707f')}else add('senyum',h,[0,my+(mouth<0?.03:-.025),mz],[.27,mouth<0?-.075:.07,.034],lc2)}
  if(po==='cry')for(const s of[-1,1])for(let j=0;j<2;j++){const t=(u*.8+j*.5+(s>0?.25:0))%1;add('sphere',h,[s*(.21+t*.06),ey-.1-t*.42,.5-t*t*.08],[.07,.1*(1-t*.3),.06],'#8fd6ff',{h:1,g:.35})}
  if(a.fang)for(const s of[-1,1])add('cone',h,[s*.07,hy0-.255,hum&&!ob?.49:.475],[.06,.12,.05],'#ffffff',{r:[180,0,0]});
- if(!bot&&k!=='monster'&&!a.pale&&!a.sock)for(const s of[-1,1])add('sphere',h,[s*(ob?.34:.36),hy0-.13,ob?.4:.33],[.16,.1,.08],hum&&!ob?mixh(col,'#ff5a5f',.35):'#ff9aa2',{r:[0,s*42,0]});
+ if(!bot&&k!=='monster'&&!a.pale&&!a.sock&&!a.hn)for(const s of[-1,1])add('sphere',h,[s*(ob?.34:.36),hy0-.13,ob?.4:.33],[.16,.1,.08],hum&&!ob?mixh(col,'#ff5a5f',.35):'#ff9aa2',{r:[0,s*42,0]});
  const ear=(p,d,c,sh='sphere',r)=>{for(const s of[-1,1])add(sh,h,[s*p[0],p[1],p[2]],d,c,{r:r&&[r[0],s*r[1],s*r[2]]})};
  if(k==='cat'||k==='fox'){ear([.33,hy0+.5,0],[.36,.42,.2],col,'cone',[0,0,-16]);ear([.325,hy0+.47,.07],[.2,.26,.12],'#ffc2c9','cone',[0,0,-16])}
  if(k==='dog')ear([.53,hy0+.08,0],[.2,.56,.32],mixh(col,'#3a2010',.4),'sphere',[0,0,14]);
@@ -4382,18 +4663,18 @@ function orang(a,o,u,i,bc,fx,laut){if(a.kgm&&!KG){KG=1;try{return orang(a,o,u,i,
  if(o.zz)for(let q=0;q<3;q++){const t=(u*.45+q/3)%1;di(70+t*30+sn(u*2+q)*4,-186-t*46,.6+t*.7,()=>{c.globalAlpha=sn(t*PI);ln([[-9,-9],[9,-9],[-9,9],[9,9]],8);ln([[-9,-9],[9,-9],[-9,9],[9,9]],3.6,'#fff');c.globalAlpha=1},90)}
  /* kaki: paha, lutut, betis dan tapak */
  const PX=o.hx,PY=HP+o.hy,jr=13*(1-sd*.62)*(g>1.1?1.25:1),kl=(s,F,far)=>{const x0=PX+s*jr,[kx2,ky]=ik(x0,PY,F[0],F[1]-7,sd>.3?1:s<0?-1:1),W=g>1.1?31:27,f=a.rok?sk:far?cp(bt,DK,.18):bt,L=(w,q)=>{if(MD)[w,q]=wr(w,q);c.strokeStyle=q;c.lineWidth=w;c.beginPath();c.moveTo(x0,PY);c.lineTo(x0+(kx2-x0)*.72,PY+(ky-PY)*.72);c.quadraticCurveTo(kx2,ky,kx2+(F[0]-kx2)*.28,ky+(F[1]-7-ky)*.28);c.lineTo(F[0],F[1]-8);c.stroke()};if(KG){L(19.5,gelapkan(f));L(17,f)}else{L(W,DK);L(W-10,f)};di(F[0],F[1],1,()=>{if(sd<.3&&s<0)c.scale(-1,1);c.translate(-10,-4);c.rotate((sd<.3&&s<0?-F[2]:F[2])*D);c.translate(10,4);sh(a.ks||'#7a4a34','M-13,-15C-3,-18 7,-16 17,-7C22,-2 20,2 15,2L-12,2C-17,1 -17,-10 -13,-15Z',{l:5});ln([[-13,-1],[17,-1]],2.8,cp(a.ks||'#7a4a34','#ffffff',.5))},1)};
- if(!a.hantu){kl(-1,o.fl,sd>.3);kl(1,o.fr)}
- const LM=(s,far)=>{if(a.hantu)return;lengan2(s,s<0?o.L:o.R,s,far&&sd>.3?cp(a.ln||tp,DK,.16):a.ln||tp,sk,s<0?o.hl:o.hr,s<0?o.il:o.it,sd)},tinggi=P=>P[3]<-98||(ab(P[2])<24&&P[3]<-54);
- c.save();c.translate(PX,PY);c.rotate(o.br*D);c.translate(0,40);c.transform(1,0,-kx,1,-36*kx,0);
+ const hb=a.hantu&&a.bh!=='kaki';if(!hb){kl(-1,o.fl,sd>.3);kl(1,o.fr)}
+ const LM=(s,far)=>{if(hb)return;lengan2(s,s<0?o.L:o.R,s,far&&sd>.3?cp(a.ln||tp,DK,.16):a.ln||tp,sk,s<0?o.hl:o.hr,s<0?o.il:o.it,sd)},tinggi=P=>P[3]<-98||(ab(P[2])<24&&P[3]<-54);
+ c.save();c.translate(PX,PY);c.rotate(o.br*D);c.translate(0,40);c.transform(1,0,-kx,1,-36*kx,0);if(a.xh)MH.belakang(a,a.xh,u,i);
  /* rambut belakang */
  if(a.bl==='panjang')sh(a.hc,'M-60,-150C-72,-90 -66,-40 -52,-22L52,-22C66,-40 72,-90 60,-150Z',{s:1});if(a.bl==='bob')sh(a.hc,'M-63,-156C-74,-110 -66,-88 -50,-84L50,-84C66,-88 74,-110 63,-156Z');if(a.bl==='ekor')for(const s of[-1,1])di(s*66,-138,1,()=>{sh(a.hc,'M0,-14C26,-16 26,34 4,52C-6,34 -16,4 0,-14Z',{s:1});el(KM.kuning,0,-12,8,8,{l:4})},-s*12+sn(u*3+i)*4+(o.ek||0)*1.6,1);if(a.bl==='kuda')di(52,-172,1,()=>sh(a.hc,'M0,-10C40,-20 52,40 30,66C24,40 6,24 0,-10Z',{s:1}),sn(u*3+i)*5+(o.ek||0)*2);if(a.bl==='sanggul')el(a.hc,0,-206,22,18,{s:1});if(a.bl==='tocang2')for(const s of[-1,1])el(a.hc,s*38,-198,19,18,{s:1});
  if(a.jb)sh(a.jb,`M-24,-98C-60,-60 -66,-20 ${-58+sn(u*4)*8},-6L${50+sn(u*4+1)*8},-6C60,-30 50,-70 24,-98Z`,{s:1});
  /* badan */
- const BD=a.hantu?`M-26,-100C-46,-60 -48,-30 -50,${-14+sn(u*3)*5}Q-34,${-2+sn(u*4)*6} -22,-14Q-8,${2+sn(u*4+1)*6} 6,-14Q22,${2+sn(u*4+2)*6} 34,-12Q46,-4 50,${-18+sn(u*3+1)*5}C48,-40 44,-70 26,-100Z`:a.rok?(()=>{const q=o.alas===1?0:1,A=-43*wm+Math.min(0,(Math.min(o.fl[0],o.fr[0])-o.hx+16)*.5),B2=43*wm+Math.max(0,(Math.max(o.fl[0],o.fr[0])-o.hx-16)*.55),y=o.alas===1?-14:-8+Math.min(12,o.hy*.2),e=(o.ek||0)*1.5;return`M${-24*wm},-100C${-34*wm},-70 ${A*.86},-36 ${A+e},${y}Q${(A+B2)/2+e},${y+11} ${B2+e},${y}C${B2*.86},-36 ${34*wm},-70 ${24*wm},-100Z`})():g>1.1?'M-28,-100C-54,-76 -56,-40 -40,-34Q0,-26 40,-34C56,-40 54,-76 28,-100Z':`M${-25*wm},-100C${-37*wm},-70 ${-36*wm},-46 ${-32*wm},-36Q0,-29 ${32*wm},-36C${36*wm},-46 ${37*wm},-70 ${25*wm},-100Z`;
+ const w7=sn(u*2.4)*9,BD=hb&&a.bh==='ekor'?`M-26,-100C-50,-72 -48,-44 -24,-28C-8,-16 ${-12+w7},-6 ${-34+w7},4C${2+w7},12 38,-6 40,-38C46,-60 44,-76 26,-100Z`:hb&&a.bh==='kafan'?'M-27,-100C-42,-72 -40,-20 -20,2L20,2C40,-20 42,-72 27,-100Z':hb&&a.bh==='compang'?`M-26,-100C-44,-64 -50,-34 -54,${-4+w7*.4}L-38,-20L-28,${2-w7*.3}L-14,-18L-2,${6+w7*.3}L12,-18L26,${2+w7*.3}L36,-20L54,${-6-w7*.4}C50,-36 44,-66 26,-100Z`:hb?`M-26,-100C-46,-60 -48,-30 -50,${-14+sn(u*3)*5}Q-34,${-2+sn(u*4)*6} -22,-14Q-8,${2+sn(u*4+1)*6} 6,-14Q22,${2+sn(u*4+2)*6} 34,-12Q46,-4 50,${-18+sn(u*3+1)*5}C48,-40 44,-70 26,-100Z`:a.rok?(()=>{const q=o.alas===1?0:1,A=-43*wm+Math.min(0,(Math.min(o.fl[0],o.fr[0])-o.hx+16)*.5),B2=43*wm+Math.max(0,(Math.max(o.fl[0],o.fr[0])-o.hx-16)*.55),y=o.alas===1?-14:-8+Math.min(12,o.hy*.2),e=(o.ek||0)*1.5;return`M${-24*wm},-100C${-34*wm},-70 ${A*.86},-36 ${A+e},${y}Q${(A+B2)/2+e},${y+11} ${B2+e},${y}C${B2*.86},-36 ${34*wm},-70 ${24*wm},-100Z`})():g>1.1?'M-28,-100C-54,-76 -56,-40 -40,-34Q0,-26 40,-34C56,-40 54,-76 28,-100Z':`M${-25*wm},-100C${-37*wm},-70 ${-36*wm},-46 ${-32*wm},-36Q0,-29 ${32*wm},-36C${36*wm},-46 ${37*wm},-70 ${25*wm},-100Z`;
  const kiD=!tinggi(o.L)||sd>.5&&o.L[3]>-98,kaD=!tinggi(o.R);if(sd>.3||o.L[2]<-20)kiD&&LM(-1,1);sh(tp,BD,{s:1});
  c.save();c.clip(PT(BD));if(a.jl)for(let y=-92;y<-30;y+=20)kt(a.jl,-70,y,140,9,0,{l:0});if(a.ov){kt(a.ov,-60,-66,120,60,0,{l:0});for(const s of[-1,1])kt(a.ov,s*18-6,-110,12,50,0,{l:0})}if(a.bn)for(let q=0;q<9;q++)el(a.bn,-30+(q%3)*30,-86+(q/3|0)*26,5,5,{l:0});if(a.sp&&!a.rok)kt(a.sp,-70,-58,140,26,0,{l:4});if(a.sr)sh(a.sr,'M-60,-52Q0,-40 60,-52L60,-34Q0,-24 -60,-34Z',{l:4});c.restore();
  if(a.kolar)sh(a.kolar,'M-16,-101L0,-82L16,-101L10,-104L-10,-104Z',{l:4});if(a.lg)di(0,-68,.9,()=>sh('#ffd84a','M4,-17L-11,3L-1,3L-5,18L12,-4L1,-4Z',{l:3.5}));if(a.bdg)di(14,-76,.55,()=>sh('#ffd84a','M0,-14L4,-4L14,-4L6,3L9,13L0,7L-9,13L-6,3L-14,-4L-4,-4Z',{l:5}));if(a.butang)for(const y of[-78,-62,-46])el('#ffe9b8',0,y,3.6,3.6,{l:2.5});
- if(kiD&&!(sd>.3||o.L[2]<-20))LM(-1);
+ if(a.xh)MH.badan(a,a.xh,u,i);if(kiD&&!(sd>.3||o.L[2]<-20))LM(-1);
  if(o.kotak)kt('#c9965c',8,-108,58,50,4,{s:7}),kt('#e8c890',30,-108,12,50,0,{l:3.5});if(o.hadiah){const hx=(o.L[2]+o.R[2])/2+2,hy=o.R[3]-20;kt('#ee5a72',hx-20,hy-18,40,34,3,{s:5});kt('#ffd84a',hx-5,hy-18,10,34,0,{l:3});for(const s of[-1,1])el('#ffd84a',hx+s*8,hy-23,8,5,{r:s*20,l:3.4})}
  if(o.penyapu!=null){const x=o.R[2],y=o.R[3],x2=o.L[2],y2=o.L[3],d=Math.hypot(x-x2,y-y2)||1,ux=(x-x2)/d,uy=(y-y2)/d,k=(24-y)/Math.max(.45,uy);ln([[x2-ux*18,y2-uy*18],[x+ux*k,y+uy*k]],8.5);ln([[x2-ux*18,y2-uy*18],[x+ux*k,y+uy*k]],4,'#b9824a');di(x+ux*k,y+uy*k,1,()=>sh('#e8c050','M-9,-14H9L20,14Q0,20 -20,14Z',{l:4.5}),-Math.atan2(ux,uy)/D*.8)}
  if(kaD)LM(1);if(o.buku){const x=(o.L[2]+o.R[2])/2,y=(o.L[3]+o.R[3])/2-12;sh('#3f7fd0',`M${x-27},${y-15}L${x},${y-9}L${x+27},${y-15}V${y+15}L${x},${y+21}L${x-27},${y+15}Z`,{l:4.5});ln([[x,y-9],[x,y+21]],3.4)}
@@ -4403,9 +4684,9 @@ function orang(a,o,u,i,bc,fx,laut){if(a.kgm&&!KG){KG=1;try{return orang(a,o,u,i,
  if(a.td){sh(a.td,'M-68,-140C-74,-216 74,-216 68,-140C70,-112 58,-96 44,-88Q30,-66 0,-64Q-30,-66 -44,-88C-58,-96 -70,-112 -68,-140Z',{s:1});sh(sk,'M-46,-144C-46,-190 46,-190 46,-144C46,-114 26,-102 0,-102C-26,-102 -46,-114 -46,-144Z',{l:5});ln([[-44,-162],[0,-186,44,-162]],4,cp(a.td,'#000000',.28))}
  else{if(a.tlg)for(const s of[-1,1])sh(sk,`M${s*46},-164L${s*98},-186L${s*56},-128Z`,{l:5});else for(const s of[-1,1])el(sk,s*58-fx*8-o.gx*2.4,-142-o.gy*1.2,11,13);sh(sk,KG?KEPK:KEP,{s:1})}
  const X=cl(fx*15+o.gx*6,-24,24),Y=-140+o.gy*2.6;
- const hn=SRM&&a.hantu;if(!hn)for(const s of[-1,1])el(cp(sk,'#e8503f',KG?.42:.35),X*(KG?.8:1)+s*(KG?40:31),Y+(KG?21:15),KG?10:9,KG?7:6,{l:0});
+ const hn=a.mh||SRM&&a.hantu;if(!hn)for(const s of[-1,1])el(cp(sk,'#e8503f',KG?.42:.35),X*(KG?.8:1)+s*(KG?40:31),Y+(KG?21:15),KG?10:9,KG?7:6,{l:0});
  if(a.cm)c.save(),c.clip(PT(KEP)),kt(a.cm,-70,Y-14,140,26,0,{l:4}),c.restore();
- let m=o.m;const kd=(u*.37+i*.31)%1<.035&&m==='biasa';if(KG&&!hn){for(const s of[-1,1]){const x=X*.8+s*22;mataK(kd?'pejam':m,x,Y-3,X*.8,a,sk,u,i,cl(fx*.6+o.gx*.3,-1.2,1.2));const by=Y-(m==='besar'?35:m==='marah'?25:30)-(m==='riang'?4:0),b=m==='marah'?-8:m==='sayu'||m==='pejam'&&o.tg?8:0;ln([[x-12,by+(s<0?-b:b)*-.6],[x,by-5,x+12,by+(s<0?b:-b)*-.6]],a.kt||5,a.hc?cp(a.hc,'#000000',.25):'#2a1510')}}else if(hn){for(const s of[-1,1])mataHantu(X+s*21,Y,u);mulutHantu(X,Y+30,u)}else for(const s of[-1,1]){const x=X+s*21;mata(kd?'pejam':m==='sayu'||m==='marah'?a.mt2?'besar':'biasa':m==='biasa'&&a.mt2?'besar':m,x,Y,1.02);if(a.bm&&!['riang','pejam','kerut'].includes(m))ln([[x+s*6,Y-6],[x+s*13,Y-11]],3.6);const by=Y-(a.bm?23:19),b=m==='marah'?-7:m==='sayu'||m==='pejam'&&o.tg?6:m==='besar'?-1:0;ln([[x-8,by+(s<0?b*-1:b)*-.6],[x,by-4,x+8,by+(s<0?b:-b)*-.6]],a.kt||4.4,a.hc&&a.hc!=='#f3f1ec'?cp(a.hc,'#000000',.3):DK)}
+ let m=o.m;const kd=(u*.37+i*.31)%1<.035&&m==='biasa';if(KG&&!hn){for(const s of[-1,1]){const x=X*.8+s*22;mataK(kd?'pejam':m,x,Y-3,X*.8,a,sk,u,i,cl(fx*.6+o.gx*.3,-1.2,1.2));const by=Y-(m==='besar'?35:m==='marah'?25:30)-(m==='riang'?4:0),b=m==='marah'?-8:m==='sayu'||m==='pejam'&&o.tg?8:0;ln([[x-12,by+(s<0?-b:b)*-.6],[x,by-5,x+12,by+(s<0?b:-b)*-.6]],a.kt||5,a.hc?cp(a.hc,'#000000',.25):'#2a1510')}}else if(a.mh){for(const s of[-1,1]){MH.mata(a.mh,X+s*21,Y,u,a.mc,s);if(a.dr)MH.darah(X+s*21,Y,u,s,a.dr)}MH.mulut(a.uh,X,Y+31,u,bc)}else if(hn){for(const s of[-1,1])mataHantu(X+s*21,Y,u);mulutHantu(X,Y+30,u)}else for(const s of[-1,1]){const x=X+s*21;mata(kd?'pejam':m==='sayu'||m==='marah'?a.mt2?'besar':'biasa':m==='biasa'&&a.mt2?'besar':m,x,Y,1.02);if(a.bm&&!['riang','pejam','kerut'].includes(m))ln([[x+s*6,Y-6],[x+s*13,Y-11]],3.6);const by=Y-(a.bm?23:19),b=m==='marah'?-7:m==='sayu'||m==='pejam'&&o.tg?6:m==='besar'?-1:0;ln([[x-8,by+(s<0?b*-1:b)*-.6],[x,by-4,x+8,by+(s<0?b:-b)*-.6]],a.kt||4.4,a.hc&&a.hc!=='#f3f1ec'?cp(a.hc,'#000000',.3):DK)}
  if(KG&&!hn){sh(cp(sk,'#c4552e',.32),`M${X*.9-6},${Y+13}Q${X*.9+fx*6},${Y+4} ${X*.9+6},${Y+13}Q${X*.9},${Y+19} ${X*.9-6},${Y+13}Z`,{l:0});if(!a.jg)mulutK(o.q,X*.85,Y+31,bc)}else if(!hn){ln([[X-4,Y+9],[X+2+fx*5,Y+15,X-3,Y+17]],4,cp(sk,'#5a2314',.6));mulut(o.q,X,Y+28,bc,.95);if(a.hid){const h=a.hid,f=fx>=0?1:-1;sh(sk,`M${X+f*30},${Y-14}Q${X+f*(52+18*h)},${Y+2} ${X+f*(44+34*h)},${Y+14*h}Q${X+f*(48+6*h)},${Y+22} ${X+f*30},${Y+18}Z`,{l:4})}}
  if(a.gg)for(const s of[-1,1])sh('#fff',`M${X+s*7-3},${Y+27}l3,10l4,-9Z`,{l:2.5});
  if(a.jg)sh(a.jg,`M-52,-128C-50,-84 -26,-74 0,-72C26,-74 50,-84 52,-128C40,-112 26,-118 ${X+14},-120L${X-14},-120C-26,-118 -40,-112 -52,-128Z`,{l:5}),mulut(o.q,X,Y+31,bc,.8);if(a.ms)sh(a.ms,`M${X},${Y+19}C${X+12},${Y+13} ${X+24},${Y+18} ${X+28},${Y+25}C${X+16},${Y+28} ${X+6},${Y+27} ${X},${Y+23}C${X-6},${Y+27} ${X-16},${Y+28} ${X-28},${Y+25}C${X-24},${Y+18} ${X-12},${Y+13} ${X},${Y+19}Z`,{l:3});
@@ -4415,23 +4696,24 @@ function orang(a,o,u,i,bc,fx,laut){if(a.kgm&&!KG){KG=1;try{return orang(a,o,u,i,
  if(a.tp2==='songkok')sh('#2c2b38','M-48,-172L-42,-210Q0,-220 42,-210L48,-172Q0,-184 -48,-172Z',{s:1});if(a.tp2==='kopiah'){sh('#f7f1e4','M-52,-166C-50,-206 50,-206 52,-166Q0,-180 -52,-166Z',{s:1});ln([[-50,-173],[0,-187,50,-173]],3,'#c9b98d')}if(a.tp2==='topi'){sh(a.tc,'M-56,-160C-58,-214 58,-214 56,-160Q0,-176 -56,-160Z',{s:1});sh(a.tc,'M-10,-172Q40,-184 84,-160Q50,-154 20,-162Z',{});el(a.tc,0,-205,5,4,{l:4})}if(a.tp2==='caping'){sh('#e3bd6c','M-88,-164Q-30,-184 0,-232Q30,-184 88,-164Q0,-146 -88,-164Z',{s:1});for(const x of[-46,-16,16,46])ln([[x*.2,-222],[x,-160]],2.6,'#a87f36')}if(a.tp2==='polis'){sh('#24386b','M-62,-178C-72,-214 72,-214 62,-178Q0,-190 -62,-178Z',{s:1});kt('#1a2850',-52,-182,104,14,5);sh('#161a2c','M-46,-168Q0,-150 46,-168Q30,-178 0,-178Q-30,-178 -46,-168Z',{l:4});el('#ffd84a',0,-194,8,8,{l:3.5})}if(a.tp2==='chef'){for(const[x,y,q]of[[-28,-204,24],[28,-204,24],[0,-216,27]])el('#fff',x,y,q,q*.9);kt('#fff',-42,-196,84,28,4)}if(a.tp2==='kupluk'){sh(a.tc,'M-58,-158C-60,-214 60,-214 58,-158Z',{s:1});kt(cp(a.tc,'#ffffff',.35),-62,-172,124,18,9);el('#fff',0,-214,14,14)}if(a.tp2==='mahkota')sh('#ffd84a','M-38,-178L-44,-214L-20,-198L0,-222L20,-198L44,-214L38,-178Q0,-188 -38,-178Z',{s:1});
  if(laut){el('#bff0ff26',0,-150,80,76,{l:5,k:'#e6fbff'});ln([[-52,-190],[-40,-206,-22,-212]],7,'#ffffffcc')}
  if(o.tg)for(const s of[-1,1])for(let q=0;q<3;q++){const t=(u*1.5+q/3)%1;el('#7fd4ff',X+s*(26+t*20),Y+8+t*42,5.5*(1-t*.4),7.5*(1-t*.4),{l:3})}if(o.gl)for(const s of[-1,1])ln([[s*74,-186],[s*84,-170],[s*76,-160],[s*86,-146]],4);if(o.m==='sayu'){const t=(u*.5+i*.3)%1;el('#7fd4ff',X+24,Y+10+t*34,4.5,6.5,{l:2.8})}
- c.restore();if(!kiD)LM(-1);if(!kaD)LM(1);if(a.hantu)for(const s of[-1,1])lengan(s,[62+sn(u*2+s)*10,30],tp,sk);c.restore();
+ if(a.xh)MH.kepala(a,a.xh,u,i);
+ c.restore();if(!kiD)LM(-1);if(!kaD)LM(1);if(hb)for(const s of[-1,1])lengan(s,[62+sn(u*2+s)*10,30],tp,sk);c.restore();
  /* perabot di hadapan watak */
  if(o.alas===2)sh('#ee9a6a',`M-44,-84Q${8+sn(u*1.5)*2},-96 42,-82L38,8Q0,18 -44,10Z`,{s:6}),ln([[-44,-70],[4,-80,41,-68]],4,'#fff');
  if(o.meja){kt('#b9824a',18,-66,74,10,3);for(const x of[26,76])kt('#8a5a3c',x,-57,9,58,0,{l:4.5});if(o.laptop){sh('#8f97a5','M44,-68L56,-104L92,-104L82,-68Z',{l:4.5});el('#fff',70,-87,4,4,{l:0})}else kt('#fff',26,-71,34,5,1,{l:3})}
  if(o.kuali){kt('#e8e2d6',34,-52,62,54,4,{s:6});el('#33303f',50,-40,4,4,{l:0});el('#33303f',66,-40,4,4,{l:0});ln([[28,-59],[14,-63]],8);sh('#3a3a48','M30,-66H94Q92,-51 62,-51Q32,-51 30,-66Z',{l:4.8});for(let j=0;j<4;j++)el(['#7ac05a','#ff7a3d','#ffd23f','#e2403f'][j],43+j*11,-67-ab(sn(u*7+j*2))*7,5.5,5,{l:3});for(let j=0;j<3;j++){const t=(u*.55+j/3)%1;el('#ffffffa0',58+sn(u*2+j)*8,-82-t*44,5+t*9,5+t*8,{l:0})}}
  if(o.lont>=0&&o.lont<1)di(80+o.lont*240,-160+(-120*o.lont+170*o.lont*o.lont),1,()=>el('#ff7a3d',0,0,13,13,{l:4.5}),u*300)}
-function stik(a,o,u,i,bc,fx){const T=MD!==2,W=T?(a.hantu?a.wd||'#8a2438':'#1d1d2b'):a.hantu?a.wh||'#ff9d9d':'#f4f8ff',F0=T?'#ffffff':'#0b1130',t=hx(a.td||a.tc||a.tp)?(T?a.td||a.tc||a.tp:terang(a.td||a.tc||a.tp)):W,Z=(P,w=8.5,k=W)=>{c.strokeStyle=k;c.lineWidth=w;c.beginPath();P.forEach((p,j)=>j?c.lineTo(...p):c.moveTo(...p));c.stroke()};const px=o.hx,py=HP+o.hy;
+function stik(a,o,u,i,bc,fx){const T=MD!==2,W=T?(a.hantu?a.wd||'#8a2438':'#1d1d2b'):a.hantu?a.wh||'#ff9d9d':'#f4f8ff',F0=a.mh?(T?'#ffffff':'#c8d4ea'):T?'#ffffff':'#0b1130',t=hx(a.td||a.tc||a.tp)?(T?a.td||a.tc||a.tp:terang(a.td||a.tc||a.tp)):W,Z=(P,w=8.5,k=W)=>{c.strokeStyle=k;c.lineWidth=w;c.beginPath();P.forEach((p,j)=>j?c.lineTo(...p):c.moveTo(...p));c.stroke()};const px=o.hx,py=HP+o.hy,xk=a.xh?.includes('ikat');
  if(o.alas===1){Z([[px-34,-34],[px+34,-34]],6,'#6f86d8');Z([[px-26,-32],[px-26,0]],6,'#6f86d8');Z([[px+26,-32],[px+26,0]],6,'#6f86d8')}if(o.alas===2){Z([[-62,24],[62,24]],6,'#6f86d8')}
- for(const[s,F]of[[-1,o.fl],[1,o.fr]]){const[kx,ky]=ik(px,py,F[0],F[1]-3,o.sd>.3?1:s);Z([[px,py],[kx,ky],[F[0],F[1]-3],[F[0]+(o.sd>.3?12:s*10),F[1]-2]])}
- c.save();c.translate(px,py);c.rotate(o.br*D);c.translate(0,40);const kx=Math.tan(o.ch*D);c.transform(1,0,-kx,1,-36*kx,0);Z([[0,-40],[0,-104]],9);if(a.rok)sh(F0,'M0,-74L-26,-34Q0,-26 26,-34Z',{l:7});
- for(const P of[o.L,o.R])Z([[0,-90],[P[0]*.92,P[1]],[P[2],P[3]]]);for(const P of[o.L,o.R]){c.fillStyle=W;c.beginPath();c.arc(P[2],P[3],6,0,7);c.fill()}if(a.gm)Z([[-26,-90],[26,-90],[0,-56],[-26,-90]],7);if(a.tk)Z([[o.R[2],o.R[3]-14],[o.R[2]+6,40]],6,'#d9a45a');if(a.jb)Z([[0,-98],[-34-sn(u*4)*6,-50],[-46-sn(u*4)*9,-22]],8,t);
+ for(const[s,F]of xk?[]:[[-1,o.fl],[1,o.fr]]){const[kx,ky]=ik(px,py,F[0],F[1]-3,o.sd>.3?1:s);Z([[px,py],[kx,ky],[F[0],F[1]-3],[F[0]+(o.sd>.3?12:s*10),F[1]-2]])}
+ c.save();c.translate(px,py);c.rotate(o.br*D);c.translate(0,40);const kx=Math.tan(o.ch*D);c.transform(1,0,-kx,1,-36*kx,0);if(a.xh)MH.belakang(a,a.xh,u,i);Z([[0,-40],[0,-104]],9);if(xk)sh(F0,'M-20,-102C-34,-72 -32,-20 -16,6L16,6C32,-20 34,-72 20,-102Z',{l:6});if(a.rok)sh(F0,'M0,-74L-26,-34Q0,-26 26,-34Z',{l:7});
+ for(const P of[o.L,o.R])Z([[0,-90],[P[0]*.92,P[1]],[P[2],P[3]]]);for(const P of[o.L,o.R]){c.fillStyle=W;c.beginPath();c.arc(P[2],P[3],6,0,7);c.fill()}if(a.gm)Z([[-26,-90],[26,-90],[0,-56],[-26,-90]],7);if(a.tk)Z([[o.R[2],o.R[3]-14],[o.R[2]+6,40]],6,'#d9a45a');if(a.xh)MH.badan(a,a.xh,u,i);if(a.jb)Z([[0,-98],[-34-sn(u*4)*6,-50],[-46-sn(u*4)*9,-22]],8,t);
  c.save();c.translate(0,-104);c.rotate(o.hd*D);if(a.kp)c.scale(...a.kp);const y=-40;if(a.bl==='panjang')for(const q of a.hantu?[-1,-.7,.7,1]:[-1,1])Z([[q*36,y-6],[q*44+sn(u*2+q)*3,a.hantu?46:10]],a.hantu?5:7,a.hantu?a.rh||'#c9405a':t);if(a.bl==='ekor'||a.bl==='kuda')for(const s of a.bl==='ekor'?[-1,1]:[1])Z([[s*36,y-14],[s*(56+sn(u*3)*4),y+18]],8,t);c.fillStyle=F0;c.strokeStyle=W;c.lineWidth=8.5;c.beginPath();c.arc(0,y,40,0,7);c.fill();c.stroke();
  if(a.td){c.strokeStyle=t;c.lineWidth=9;c.beginPath();c.arc(0,y,50,PI*.86,PI*2.14);c.stroke();Z([[-43,y+26],[0,y+52],[43,y+26]],9,t)}if(a.tp2==='songkok'||a.tp2==='polis'||a.tp2==='chef')Z([[-32,y-34],[-28,y-58],[28,y-58],[32,y-34]],7,t);if(a.tp2==='kopiah'||a.tp2==='topi'||a.tp2==='kupluk'){c.strokeStyle=t;c.lineWidth=8;c.beginPath();c.arc(0,y-4,47,PI*1.12,PI*1.88);c.stroke();if(a.tp2==='topi')Z([[34,y-28],[62,y-22]],8,t)}if(a.tp2==='caping')Z([[-66,y-22],[0,y-78],[66,y-22]],7,t);if(a.tp2==='mahkota')Z([[-28,y-38],[-32,y-64],[-14,y-50],[0,y-68],[14,y-50],[32,y-64],[28,y-38]],6,T?'#d99a1c':'#ffe27a');
  if(a.tali){Z([[-38,y-14],[38,y-14]],9,t);Z([[36,y-14],[60,y-24+sn(u*5)*4]],6,t);Z([[36,y-14],[58,y-4+sn(u*5+1)*4]],6,t)}if(a.rb==='jambul')for(const q of[-20,-4,12])Z([[q,y-40],[q+10,y-64]],7,t);if(a.jg)for(const q of[-18,-6,6,18])Z([[q,y+38],[q*.7,y+58]],5,T?'#8a8f9d':'#dfe6ff');if(a.bl==='sanggul'){c.strokeStyle=t;c.lineWidth=8;c.beginPath();c.arc(0,y-54,12,0,7);c.stroke()}
- if(a.tlg)for(const s of[-1,1])Z([[s*36,y-14],[s*68,y-30],[s*39,y+6]],7,W);const sr=SRM&&a.hantu,X=cl(fx*11+o.gx*4,-15,15),m=o.m,kd=(u*.37+i*.31)%1<.035;for(const s of[-1,1]){const x=X+s*13;if(sr){c.save();c.shadowColor='#ff2020';c.shadowBlur=18;c.fillStyle='#ff2a22';c.beginPath();c.ellipse(x,y-3,7,8.5+sn(u*3),0,0,7);c.fill();c.restore();Z([[x,y+8],[x+s*2,y+26+sn(u*.8+s)*3]],3.6,'#d3172b')}else if(m==='riang')Z([[x-7,y],[x,y-7],[x+7,y]],5);else if(m==='pejam'||kd)Z([[x-7,y-2],[x+7,y-2]],5);else if(m==='kerut')Z([[x-6,y-7],[x+6,y+3]],5),Z([[x+6,y-7],[x-6,y+3]],5);else{c.fillStyle=W;c.beginPath();c.ellipse(x,y-3,m==='besar'?7:4.6,m==='besar'?9:7,0,0,7);c.fill();if(m==='marah'||m==='sayu')Z([[x-7,y-17+(m==='marah'?s:-s)*-4*-1],[x+7,y-17+(m==='marah'?-s:s)*4]],4.6)}}
+ if(a.tlg)for(const s of[-1,1])Z([[s*36,y-14],[s*68,y-30],[s*39,y+6]],7,W);const sr=SRM&&a.hantu,X=cl(fx*11+o.gx*4,-15,15),m=o.m,kd=(u*.37+i*.31)%1<.035;if(a.mh){c.save();c.translate(0,y+142*.68);c.scale(.68,.68);for(const s of[-1,1])MH.mata(a.mh,X/.68+s*21,-142,u,a.mc,s);MH.mulut(a.uh,X/.68,-113,u,bc);if(a.xh)MH.kepala(a,a.xh,u,i);c.restore()}else for(const s of[-1,1]){const x=X+s*13;if(sr){c.save();c.shadowColor='#ff2020';c.shadowBlur=18;c.fillStyle='#ff2a22';c.beginPath();c.ellipse(x,y-3,7,8.5+sn(u*3),0,0,7);c.fill();c.restore();Z([[x,y+8],[x+s*2,y+26+sn(u*.8+s)*3]],3.6,'#d3172b')}else if(m==='riang')Z([[x-7,y],[x,y-7],[x+7,y]],5);else if(m==='pejam'||kd)Z([[x-7,y-2],[x+7,y-2]],5);else if(m==='kerut')Z([[x-6,y-7],[x+6,y+3]],5),Z([[x+6,y-7],[x-6,y+3]],5);else{c.fillStyle=W;c.beginPath();c.ellipse(x,y-3,m==='besar'?7:4.6,m==='besar'?9:7,0,0,7);c.fill();if(m==='marah'||m==='sayu')Z([[x-7,y-17+(m==='marah'?s:-s)*-4*-1],[x+7,y-17+(m==='marah'?-s:s)*4]],4.6)}}
  if(a.cr){c.strokeStyle=t;c.lineWidth=3.6;for(const s of[-1,1]){c.beginPath();c.arc(X+s*13,y-3,11.5,0,7);c.stroke()}}
- c.strokeStyle=W;c.lineWidth=4.6;c.beginPath();if(bc>.12||o.q==='buka'){c.ellipse(X,y+17,9+bc*3,3+bc*9+(o.q==='buka'?6:0),0,0,7)}else if(o.q==='sedih')c.arc(X,y+27,10,PI*1.2,PI*1.8);else if(o.q==='o')c.arc(X,y+17,5,0,7);else if(o.q==='rata'){c.moveTo(X-8,y+17);c.lineTo(X+8,y+17)}else c.arc(X,y+9,11,PI*.18,PI*.82);c.stroke();
+ c.strokeStyle=W;c.lineWidth=4.6;c.beginPath();if(a.mh);else if(bc>.12||o.q==='buka'){c.ellipse(X,y+17,9+bc*3,3+bc*9+(o.q==='buka'?6:0),0,0,7)}else if(o.q==='sedih')c.arc(X,y+27,10,PI*1.2,PI*1.8);else if(o.q==='o')c.arc(X,y+17,5,0,7);else if(o.q==='rata'){c.moveTo(X-8,y+17);c.lineTo(X+8,y+17)}else c.arc(X,y+9,11,PI*.18,PI*.82);c.stroke();
  if(o.tg||m==='sayu')for(const s of[-1,1]){const q=(u*1.1+(s>0?.5:0))%1;c.fillStyle='#7fd4ff';c.beginPath();c.arc(X+s*16,y+6+q*36,4.6*(1-q*.4),0,7);c.fill()}c.restore();c.restore()}
 const O=(n,d,a)=>({n,d,a});
 const ORANG={
@@ -4500,7 +4782,7 @@ function robot(o,u,i,bc,fx){for(const s of[-1,1]){const k=o.k[s<0?0:1];ln([[s*16
 const kaki4=(col,X,h,o,u)=>{const L=h/2+1.5;X.map((x,j)=>[x,j]).sort((a,b)=>(a[1]%2?1:0)-(b[1]%2?1:0)).forEach(([x,j])=>{let fx=0,fy=0;if(o.jl){const q=(u*(o.lj?2.5:1.45)+[0,.5,.55,.05][j])%1,S=o.lj?26:18;if(q<.58)fx=S-2*S*q/.58;else{const e=smo((q-.58)/.42);fx=-S+2*S*e;fy=-sn((q-.58)/.42*PI)*(o.lj?15:9)}}else{fy=-Math.max(0,sn(u*.8+j*1.7)-.93)*70;if(o.rt4&&j>1){fx=16+sn(u*9)*8;fy=-26}}const dx=fx,dy=h-4+fy,q=Math.min(2*L-.3,Math.hypot(dx,dy)),A=Math.acos(cl(q/2/L,-1,1)),t=Math.atan2(dy,dx)+(j>1?-1:1)*A*.8,kx=x+cs(t)*L,ky=-h+sn(t)*L,f=j%2?col:cp(col,DK,.14);const lk=(w,k)=>{c.strokeStyle=k;c.lineWidth=w;c.beginPath();c.moveTo(x,-h);c.quadraticCurveTo(kx,ky,x+fx,fy-6);c.lineTo(x+fx+2,fy-4);c.stroke()};lk(19,DK);lk(9.5,f)})};
 const mukaH=(o,x,y,s,bc,jr=17)=>{for(const e of[-1,1])mata(o.m==='sayu'||o.m==='marah'?'biasa':(U*.4)%1<.03&&o.m==='biasa'?'pejam':o.m,x+e*jr,y,s);};
 const berkaki=(q)=>(o,u,i,bc)=>{const w=sn(u*4+i)*(8+EN*8),b=q.b||[52,36],y=-(q.h||26)-b[1]*.8;if(q.ek)di(-b[0]+4,y-6,1,()=>q.ek(w),w);kaki4(q.kk||q.c,[-b[0]*.62,-b[0]*.25,b[0]*.3,b[0]*.66],(q.h||26)+8,o,u);el(q.c,0,y,b[0],b[1],{s:1});if(q.co){c.save();const p=new Path2D;p.ellipse(0,y,b[0]-2,b[1]-2,0,0,7);c.clip(p);q.co(y);c.restore()}
- const hx=b[0]*.72,hy=y-b[1]*.95+sn(u*2.4+i)*2,r=q.r||38;c.save();c.translate(hx,hy);c.rotate((o.r*.6+sn(u*1.5+i)*2+(o.jl?sn(u*9)*3.5:0)+(o.q==='sedih'?12:0)+(o.mk?14+ab(sn(u*7))*9:0))*D);if(q.tl)q.tl(w,r);el(q.c,0,0,r*1.08,r,{s:1});if(q.dh)q.dh(r);if(q.mc)el(q.mc,9,r*.42,r*.52,r*.36,{l:4});mukaH(o,7,-4,.95,bc,r*.42);if(q.hd)q.hd(r);else el(DK,9,r*.24,6,4.5,{l:0});mulut(o.q,9,r*.5,bc,.7);for(const s of[-1,1])el('#ff7a6a66',7+s*r*.68,r*.32,6,4,{l:0});if(q.mi)for(const s of[-1,1])for(const e of[-3,5])ln([[7+s*r*.66,r*.38+e*.4],[7+s*(r*1.2),r*.32+e*1.6]],2.6);if(o.tg){const t=(u*1.5)%1;el('#7fd4ff',7-r*.5,6+t*30,5,7,{l:3})}c.restore()};
+ const hx=b[0]*.72,hy=y-b[1]*.95+sn(u*2.4+i)*2,r=q.r||38;c.save();c.translate(hx,hy);c.rotate((o.r*.6+sn(u*1.5+i)*2+(o.jl?sn(u*9)*3.5:0)+(o.q==='sedih'?12:0)+(o.mk?14+ab(sn(u*7))*9:0))*D);if(q.tl)q.tl(w,r);el(q.c,0,0,r*1.08,r,{s:1});if(q.dh)q.dh(r);if(q.mc)el(q.mc,9,r*.42,r*.52,r*.36,{l:4});if(!q.hn)mukaH(o,7,-4,.95,bc,r*.42);if(q.hd)q.hd(r);else el(DK,9,r*.24,6,4.5,{l:0});if(!q.hn)mulut(o.q,9,r*.5,bc,.7);for(const s of[-1,1])el('#ff7a6a66',7+s*r*.68,r*.32,6,4,{l:0});if(q.mi)for(const s of[-1,1])for(const e of[-3,5])ln([[7+s*r*.66,r*.38+e*.4],[7+s*(r*1.2),r*.32+e*1.6]],2.6);if(o.tg){const t=(u*1.5)%1;el('#7fd4ff',7-r*.5,6+t*30,5,7,{l:3})}c.restore()};
 const tel3=(f,d,g)=>(w,r)=>{for(const s of[-1,1])di(s*r*.62,-r*.68,1,()=>{sh(f,d,{l:5});g&&sh(g,'M-6,2L0,-14L7,2Z',{l:0})},s*18)};
 const ekP=(f,k=7)=>w=>{ln([[0,0],[-26,-4,-30,-34]],k+9);ln([[0,0],[-26,-4,-30,-34]],k,f)};
 const HAI={
@@ -4596,6 +4878,172 @@ J('sj_','stikjalan',{st:1,kp:[.92,1.06],wb:.9},[
 ['Stik Ustazah','stick teacher in a mint tudung',{td:'#4fd0b0',tp:'#4fd0b0',rok:1,cr:1},p],
 ['Stik Mentor','old stick mentor with a beard',{jg:1,cr:1,tk:1,tp:'#c4ccd8'},t],
 ['Stik Cilik Berani','tiny stick child with a cape',{jb:'#ff5a4d',rb:'jambul',tp:'#ff5a4d',z:.72},b]])}
+/* ---------- hantu 2D setiap gaya: muka, badan dan tambahan sendiri ---------- */
+const MH={/* mata */
+mata(m,x,y,u,k,s){const p=.6+.4*sn(u*3),gl=(col,b,f)=>{c.save();c.shadowColor=col;c.shadowBlur=b;f();c.restore()};if(m==='satu')m=s<0?'besar':'jahit';
+ switch(m){case'soket':el('#0b0710',x,y+1,15,19,{l:3});gl(k,24,()=>el(k,x,y+2,5.5,6.5+p,{l:0}));el('#fff2c8',x,y+1,2,2.4,{l:0});break;
+ case'kosong':el('#0b0710',x,y+4,14,23,{l:3});break;
+ case'putih':el('#f8faf6',x,y,14.5,17,{l:4.5,k:'#4a4456'});el(DK,x,y,2.6,2.6,{l:0});break;
+ case'pijar':gl(k,28,()=>el(k,x,y,13.5,15.5,{l:3}));el('#ffffff',x,y,6.5,7.5,{l:0});break;
+ case'silang':el('#0b0710',x,y,15.5,16.5,{l:3});ln([[x-8,y-8],[x+8,y+8]],6,k);ln([[x+8,y-8],[x-8,y+8]],6,k);break;
+ case'jahit':ln([[x-14,y+1],[x,y+5,x+14,y+1]],5);for(const q of[-9,0,9])ln([[x+q,y-5],[x+q,y+11]],3.4);break;
+ case'besar':el('#fbf6e6',x,y,20,22,{l:4.5});gl(k,10,()=>el(k,x+sn(Math.floor(u/1.6)*7)*4,y,8.5,9.5,{l:0}));el(DK,x+sn(Math.floor(u/1.6)*7)*4,y,3.6,4.2,{l:0});for(const q of[-1,0,1])ln([[x+q*9,y-18],[x+q*7,y-10]],2,'#d3404a');break;
+ case'belah':gl(k,16,()=>el(k,x,y,14,15.5,{l:4}));el('#0b0710',x,y,2.8,13.5,{l:0});break;
+ case'pusar':el('#fff',x,y,16,17,{l:4});for(const[r,q]of[[11.5,k],[6.5,DK]]){c.strokeStyle=q;c.lineWidth=3.4;c.beginPath();c.arc(x+cs(u*4)*1.5,y+sn(u*4)*1.5,r,u*5,u*5+5.2);c.stroke()}el(k,x,y,2.4,2.4,{l:0});break;
+ case'api':el('#0b0710',x,y+3,15,14,{l:3});gl(k,20,()=>{sh(k,`M${x-11},${y+9}Q${x-13},${y-8} ${x-5+sn(u*9)*2},${y-17}Q${x-3},${y-8} ${x+2},${y-26+sn(u*11+s)*4}Q${x+5},${y-9} ${x+9},${y-15}Q${x+14},${y} ${x+11},${y+9}Z`,{l:0});el('#ffeaa0',x,y+4,5.5,7,{l:0})});break;
+ case'statik':kt('#10141c',x-15,y-15,30,30,3,{l:3});for(let q=0;q<5;q++){const v=sn(u*17+q*5+s*3);kt(q%2?k:'#fff',x-11+v*2,y-12+q*5.4,14+7*ab(v),2.8,0,{l:0})}break;
+ case'garis':sh(k,`M${x-14},${y+(s<0?-9:3)}L${x+14},${y+(s<0?3:-9)}L${x+9},${y+10}L${x-9},${y+10}Z`,{l:4});el('#0b0710',x,y+3,3,4,{l:0});break}},
+/* mulut */
+mulut(m,x,y,u,bc){const h=bc*12,B='#1a060c';switch(m){
+ case'nganga':el(B,x,y+4+h*.4,10+h*.2,14+h*.6+sn(u*2)*1.5,{l:3.4});break;
+ case'sengih':sh(B,`M${x-30},${y-6}Q${x},${y+7} ${x+30},${y-6}Q${x+20},${y+14+h} ${x},${y+15+h}Q${x-20},${y+14+h} ${x-30},${y-6}Z`,{l:3.6});for(let q=-3;q<=3;q++)kt('#f6eed4',x+q*7-2.8,y-2+(3-ab(q))*1.4,5.6,6.5,1,{l:0});break;
+ case'jahit':ln([[x-22,y+2],[x,y+6+h*.4,x+22,y+2]],4.6);for(let q=-2;q<=2;q++)ln([[x+q*8.5-1.5,y-3],[x+q*8.5+1.5,y+10]],3);break;
+ case'taring':sh(B,`M${x-18},${y-3}Q${x},${y+5} ${x+18},${y-3}Q${x+12},${y+11+h} ${x},${y+11+h}Q${x-12},${y+11+h} ${x-18},${y-3}Z`,{l:3.4});for(const s of[-1,1])sh('#fff',`M${x+s*9-4},${y-1}L${x+s*9+4},${y-1}L${x+s*9},${y+12}Z`,{l:2.4});break;
+ case'lidah':{el(B,x,y+2,14,7+h*.4,{l:3.4});const w=sn(u*2.4)*7;sh('#d3344e',`M${x-7},${y+2}Q${x-8+w*.4},${y+26} ${x-5+w},${y+40}Q${x+w},${y+48} ${x+5+w},${y+40}Q${x+9+w*.4},${y+24} ${x+7},${y+2}Z`,{l:3.4});break}
+ case'gerigi':sh(B,`M${x-24},${y-5}Q${x},${y+3} ${x+24},${y-5}Q${x+18},${y+15+h} ${x},${y+15+h}Q${x-18},${y+15+h} ${x-24},${y-5}Z`,{l:3.6});for(let q=-2;q<=2;q++){sh('#fff6dc',`M${x+q*8.4-4},${y-3+(2-ab(q))*1.6}h8l-4,8Z`,{l:0});if(ab(q)<2)sh('#fff6dc',`M${x+q*8.4-4},${y+13+h}h8l-4,-7Z`,{l:0})}break;
+ case'kecil':el(B,x,y+2,4.5,5+h*.5,{l:3});break}},
+darah(x,y,u,s,k){ln([[x-4*s,y+18],[x-5*s,y+34+sn(u)*2]],5,k);ln([[x+5*s,y+17],[x+6*s,y+50+sn(u*.7+s)*3]],3.8,k)},
+/* tambahan di belakang badan */
+belakang(a,X,u,i){for(const x of X)switch(x){
+ case'sayap':for(const s of[-1,1])di(s*24,-86,1,()=>{if(s<0)c.scale(-1,1);sh(a.k2||'#2a1c34','M0,0C30,-46 74,-50 98,-34C86,-22 88,-8 78,6C66,-6 58,0 52,14C42,2 34,6 26,18C20,8 10,8 0,10Z',{s:1})},s*sn(u*6)*9);break;
+ case'sabit':ln([[58,8],[52,-196]],10);ln([[58,8],[52,-196]],4.5,'#7a5236');sh('#ccd6e0','M54,-202C10,-216 -30,-196 -48,-160C-18,-182 20,-186 54,-180Z',{l:5});break;
+ case'vel':sh(a.k2||'#f4eee8','M-70,-160C-84,-90 -78,-40 -70,-6Q0,14 70,-6C78,-40 84,-90 70,-160Z',{s:1});break;
+ case'api':for(let q=0;q<7;q++){const t=(q-3)/3;c.save();c.shadowColor=a.k2||'#4fd8ff';c.shadowBlur=18;sh(a.k2||'#4fd8ff',`M${t*66-16},-10Q${t*76},${-90-sn(u*8+q)*10} ${t*70+sn(u*7+q)*6},${-190+ab(t)*70+sn(u*10+q*2)*12}Q${t*60+10},-80 ${t*66+16},-10Z`,{l:0});c.restore()}break;
+ case'jambang':for(let q=0;q<11;q++)di(cs(q*.571+3.1)*66,-140+sn(q*.571+3.1)*66,1,()=>sh(a.k2||a.hc||'#33262a','M-14,10L0,-24L14,10Z',{l:4}),(q*.571+3.1)/D+90);break}},
+/* tambahan di hadapan badan */
+badan(a,X,u,i){for(const x of X)switch(x){
+ case'tulang':for(let q=0;q<4;q++)ln([[-22+q*3,-84+q*12],[0,-78+q*12,22-q*3,-84+q*12]],5,'#ece6d2');ln([[0,-92],[0,-38]],5,'#ece6d2');break;
+ case'rantai':for(let q=0;q<7;q++)el('#9aa2b0',-33+q*11,-76+sn(q*.52)*14,7.5,5,{l:3,r:q%2?70:0});break;
+ case'ikat':for(const y of[-88,-54,-20])sh(a.tk2||'#c9a45a',`M-40,${y}Q0,${y+8} 40,${y}L40,${y+8}Q0,${y+16} -40,${y+8}Z`,{l:3.4});break;
+ case'tangkal':kt('#ffe9a8',-13,-92,26,46,2,{l:4});ln([[0,-86],[0,-52]],4,'#c9302a');ln([[-8,-78],[8,-78]],3.6,'#c9302a');ln([[-6,-64],[7,-66]],3.6,'#c9302a');break;
+ case'balut':for(const[y,r]of[[-86,5],[-68,-4],[-50,5]])sh('#e9dfc6',`M-34,${y+r}L34,${y-r}L34,${y-r+9}L-34,${y+r+9}Z`,{l:3.2});break;
+ case'lumut':for(const[p,q]of[[-22,-80],[18,-66],[-12,-46],[24,-36]])el(a.k2||'#5a8a3a',p,q,12,7,{l:3.4});break;
+ case'tampal':kt(a.k2||'#c98a4a',6,-74,20,18,2,{l:3.4});for(const q of[9,16,23])ln([[q,-78],[q,-70]],2.4);break;
+ case'lentera':{const y=-46+sn(u*2)*2;ln([[-60,y-26],[-60,y-12]],4);c.save();c.shadowColor=a.k1||'#ffd23f';c.shadowBlur=30;kt(a.k1||'#ffd23f',-70,y-12,20,24,5,{l:4});c.restore();break}
+ case'roh':for(let q=0;q<4;q++){const g=u*1.1+q*1.57,rx=cs(g)*78,ry=-84+sn(g*1.3)*56;c.save();c.shadowColor=a.k2||'#a8e8ff';c.shadowBlur=16;el(a.k2||'#a8e8ff',rx,ry,7,8,{l:0});el(a.k2||'#a8e8ff',rx-sn(g)*-9,ry+7,4,4.6,{l:0});c.restore()}break;
+ case'air':for(let q=0;q<6;q++){const t=(u*.7+q/6)%1;el('#8fd6ff',-32+q*13,-92+t*92,3.6,6*(1-t*.4),{l:0})}break}},
+/* tambahan pada kepala */
+kepala(a,X,u,i){for(const x of X)switch(x){
+ case'tanduk':for(const s of[-1,1])sh(a.k1||'#f0e2c0',`M${s*26},-190C${s*34},-216 ${s*52},-226 ${s*68},-236C${s*66},-210 ${s*60},-190 ${s*46},-176Z`,{l:5});break;
+ case'tandukkerbau':for(const s of[-1,1])sh(a.k1||'#4a3f3a',`M${s*36},-184C${s*70},-190 ${s*96},-204 ${s*100},-236C${s*116},-200 ${s*90},-164 ${s*48},-164Z`,{l:5});break;
+ case'lilin':for(const[p,h]of[[-24,18],[0,28],[24,20]]){kt('#fbf3df',p-6,-196-h,12,h+6,2,{l:4});c.save();c.shadowColor='#ffb52f';c.shadowBlur=18;sh('#ffb52f',`M${p-6},${-200-h}Q${p+sn(u*9+p)*3},${-228-h} ${p+6},${-200-h}Q${p},${-192-h} ${p-6},${-200-h}Z`,{l:0});c.restore()}break;
+ case'nyala':for(let q=0;q<7;q++){const t=(q-3)/3;c.save();c.shadowColor=a.k3||'#ff7a1a';c.shadowBlur=16;sh(q%2?a.k3||'#ff7a1a':'#ffc83a',`M${t*46-15},${-184+ab(t)*24}Q${t*56-6},${-214+ab(t)*30} ${t*58+sn(u*8+q)*5},${-244+ab(t)*44+sn(u*11+q)*7}Q${t*52+12},${-206+ab(t)*26} ${t*46+15},${-184+ab(t)*24}Z`,{l:0});c.restore()}break;
+ case'simpul':sh(a.td||a.tp,'M-15,-202C-24,-222 24,-222 15,-202Z',{l:5});for(const s of[-1,1])sh(a.td||a.tp,`M${s*3},-214L${s*30},-246L${s*38},-222Z`,{l:4.5});ln([[-15,-203],[0,-198,15,-203]],7,a.tk2||'#c9a45a');break;
+ case'tirai':for(const p of[-46,-36,40,48])ln([[p*.9,-188],[p,-140,p*1.02+sn(u*2+p)*2,-92]],13,a.hc||'#17131c');break;
+ case'tiraipenuh':for(const p of[-46,-35,-24,-13,-2,32,43])ln([[p*.8,-192],[p,-140,p*1.04+sn(u*2+p)*2,-86]],14,a.hc||'#17131c');break;
+ case'retak':ln([[14,-196],[24,-180],[16,-170],[28,-156]],4);ln([[24,-180],[36,-176]],3.4);break;
+ case'bekas':for(const q of[0,9,18])ln([[26+q,-166],[14+q,-118]],4,'#8c1420');break;
+ case'balutmuka':for(const[y,r]of[[-190,4],[-172,-5],[-112,5]])sh('#e9dfc6',`M-54,${y+r}Q0,${y-6} 54,${y-r}L54,${y-r+12}Q0,${y+6} -54,${y+r+12}Z`,{l:3.4});ln([[50,-172],[68,-156,62+sn(u*3)*6,-134]],9,'#e9dfc6');break;
+ case'mata3':el('#0b0710',0,-172,13,9,{l:3.4});c.save();c.shadowColor=a.mc||'#ff2a22';c.shadowBlur=18;el(a.mc||'#ff2a22',0,-172,5,6.5,{l:0});c.restore();break;
+ case'kapak':ln([[24,-196],[72,-238]],11);ln([[24,-196],[72,-238]],5,'#8a5a34');sh('#ccd6e0','M8,-196L36,-218L48,-200L24,-176Q8,-180 8,-196Z',{l:4.5});el('#8c1420',20,-178,12,5,{l:0});break;
+ case'cendawan':for(const[p,q,z]of[[-28,-192,.9],[4,-204,1.1],[34,-188,.8]])di(p,q,z,()=>{kt('#f0e8d6',-4,-8,8,16,2,{l:3.6});sh(a.k2||'#c94f8a','M-17,-6C-15,-28 15,-28 17,-6Z',{l:4});el('#fff',-5,-14,3,3,{l:0});el('#fff',6,-12,2.4,2.4,{l:0})});break;
+ case'cabang':for(const s of[-1,1]){for(const w of[[12,DK],[6,'#6a4a34']]){ln([[s*24,-190],[s*42,-236]],w[0],w[1]);ln([[s*34,-214],[s*62,-224]],w[0],w[1]);ln([[s*38,-226],[s*28,-246]],w[0],w[1])}}break;
+ case'halo':c.save();c.shadowColor=a.k2||'#b8a0ff';c.shadowBlur=16;c.strokeStyle=a.k2||'#b8a0ff';c.lineWidth=6;c.beginPath();c.ellipse(0,-224+sn(u*2)*3,34,9,-.12,0,7);c.stroke();c.restore();break;
+ case'sarang':for(let q=0;q<4;q++)ln([[-52,-190],[-52+cs(q*.42+.2)*46,-190+sn(q*.42+.2)*46]],2.4,'#ffffff');for(const r of[18,32]){c.strokeStyle='#fff';c.lineWidth=2.2;c.beginPath();c.arc(-52,-190,r,.2,1.5);c.stroke()}break;
+ case'antena':ln([[14,-196],[34,-240]],5,'#8a94a2');ln([[-14,-196],[-26,-218],[-48,-212]],5,'#8a94a2');el(a.mc||'#ff2a22',34,-242,6,6,{l:3});break;
+ case'songket':sh(a.k1||'#d9a03a','M-52,-182Q0,-222 52,-182L46,-166Q0,-196 -46,-166Z',{l:4.5});for(const q of[-24,0,24])el('#a3142a',q,-188+ab(q)*.25,4,4,{l:0});break;
+ case'lubang':el('#0b0710',30,-178,12,14,{l:4});break}}};
+const H2D={};{const J=(g,gr,dasar,L)=>{H2D[g]=L.map(([n,jn,d,m,a,o],i)=>{const k='h_'+g+(i+1),[mt,mc,ul,dr]=m.split(',');ORANG[k]={n,d:'ghost: '+d,jn,a:{hantu:1,...dasar,...a,mh:mt,mc:mc||'#ff2a22',uh:ul,dr:dr?dr[0]==='#'?dr:'#a5131d':0,xh:(a.xh||'').split(' ').filter(Boolean)},gr,...o};return k})},p={j:'p'},b={um:'b'},t={um:'t'},kaki={bh:'kaki'};
+J('kg','Hantu 2D',{kgm:1},[
+['Langsuir Pokok Pisang','P','village ghost lady with very long hair, banana leaf green gown','besar,#c9302a,taring',{sk:'#dfe6d8',rb:'belah',bl:'panjang',hc:'#15131a',tp:'#7a9a6a',xh:'tirai'},p],
+['Toyol Botol','T','small green boy ghost with big ears','belah,#ffe04a,taring',{...kaki,sk:'#9ac46a',tlg:1,rb:'botak2',tp:'#5a4a34',bt:'#5a4a34',pd:1,z:.74},b],
+['Kafan Bukit','C','village shroud ghost with a top knot','kosong,,kecil',{sk:'#d8d2c0',td:'#f0ead8',tp:'#f0ead8',bh:'kafan',xh:'simpul ikat'}],
+['Tok Batin Kabut','B','misty old headman with a buffalo horn','pijar,#ffb52f,sengih',{sk:'#6a6a84',jg:'#d8d8e4',tp:'#3a3a54',bh:'ekor',xh:'tandukkerbau'},t],
+['Nek Sirih Merah','N','old ghost with a long red betel tongue','putih,,lidah',{sk:'#b8a890',rb:'belah',bl:'sanggul',hc:'#e8e4dc',tp:'#7a2a3a',bn:'#d9a03a',xh:'songket'},{...p,...t}],
+['Orang Minyak Hitam','L','dripping oily black figure','pijar,#ffffff,sengih',{...kaki,sk:'#1f1c26',rb:'botak2',tp:'#1f1c26',bt:'#15131a',ks:'#15131a',xh:'air'}]]);
+J('kampunglp','Hantu 2D',{kgm:1,kp:[1.06,.96]},[
+['Penunggu Perigi','P','wet well ghost with hair over her face','soket,#5ac8ff,nganga',{sk:'#c8dce0',rb:'poni',bl:'panjang',hc:'#10141c',tp:'#a8c8d8',bh:'compang',xh:'tiraipenuh air'},p],
+['Hantu Pokok Ara','B','huge tree spirit with branches on its head','belah,#d8ff5a,gerigi',{...kaki,sk:'#7a6a44',rb:'botak2',tp:'#4f5a2f',bt:'#3f3424',gm:1.3,z:1.12,xh:'cabang lumut'}],
+['Budak Lampin','T','baby ghost in a cloth nappy with one big eye','satu,#c9302a,sengih',{sk:'#e0d8d0',rb:'jambul',hc:'#26202a',tp:'#e8e0d0',bh:'gaun',z:.68},b],
+['Pocong Kebun','C','leaf wrapped ghost from the orchard','pijar,#8aff5a,jahit',{sk:'#a8b88a',td:'#5a7a3f',tp:'#5a7a3f',bh:'kafan',tk2:'#e0c88a',xh:'simpul ikat'}],
+['Nek Lampu Minyak','N','blind old lady with an oil lantern','jahit,,gerigi',{...kaki,sk:'#c0b4a4',rb:'belah',bl:'sanggul',hc:'#f0eee8',tp:'#4a4460',rok:1,xh:'lentera sarang'},{...p,...t}],
+['Pengantin Sampan','K','bride ghost from the river','kosong,,jahit,1',{sk:'#e8dcd8',rb:'belah',bl:'sanggul',hc:'#241418',tp:'#a83a4a',bh:'ekor',k2:'#f8e8d8',xh:'vel songket'},p]]);
+J('sawah','Desa Sawah',{kgm:1,kp:[1.1,.9]},[
+['Orang Jerami Hidup','B','living scarecrow with stitched mouth','silang,#7a1a1a,jahit',{...kaki,sk:'#d8b868',tp2:'caping',rb:'botak2',tp:'#8a5a34',bt:'#5a5a3a',xh:'tampal'}],
+['Puteri Padi Hitam','P','dark rice spirit with golden eyes','pijar,#ffd23f,nganga',{sk:'#4a3f5a',rb:'belah',bl:'panjang',hc:'#17131c',tp:'#6a5a24',bh:'compang',xh:'tirai'},p],
+['Lintah Kecil','T','small muddy paddy imp with sharp teeth','belah,#ff5a2a,gerigi',{sk:'#6a5a44',rb:'botak2',tlg:1,tp:'#4a3f2f',bh:'ekor',z:.74,xh:'air'},b],
+['Karung Beras Berjalan','C','rice sack ghost tied with rope','kosong,,jahit',{sk:'#d8c8a0',td:'#cbb98a',tp:'#cbb98a',bh:'kafan',tk2:'#7a5a34',xh:'simpul ikat tampal'}],
+['Mak Tua Penuai','N','old harvester with a sickle','putih,,sengih',{...kaki,sk:'#b8ae9a',td:'#3a3a4a',tp:'#3a3a4a',rok:1,xh:'sabit'},{...p,...t}],
+['Kerbau Malam','L','night buffalo man with big horns','soket,#ff2a22,gerigi',{...kaki,sk:'#3a3440',rb:'botak2',tp:'#2a2630',bt:'#1f1c24',gm:1.35,z:1.1,xh:'tandukkerbau rantai'}]]);
+J('kertas','Hantu 2D',{kp:[1,1]},[
+['Origami Gelap','B','folded black paper ghost with slanted eyes','garis,#ffd23f,gerigi',{sk:'#2f2c3a',rb:'botak2',tlg:1,tp:'#3f3a50',bh:'compang'}],
+['Anak Patung Kertas','T','torn paper doll child','silang,#c9302a,sengih',{...kaki,sk:'#f4ead8',rb:'poni',bl:'tocang2',hc:'#a83a3a',tp:'#e8c8a0',rok:1,z:.8,xh:'retak tampal'},{...p,...b}],
+['Surat Tak Sampai','C','envelope wrapped ghost with a red seal','kosong,,kecil',{sk:'#efe0c0',td:'#e0cda0',tp:'#e0cda0',bh:'kafan',tk2:'#a3142a',xh:'simpul ikat'}],
+['Puan Kipas Koyak','P','paper lady with a purple dress and white eyes','putih,,nganga',{sk:'#e8e0ec',rb:'belah',bl:'panjang',hc:'#4a2a6a',tp:'#8a6ab0',bh:'gaun',xh:'bekas'},p],
+['Tok Gunting','N','old paper man with a stitched face','jahit,,jahit',{...kaki,sk:'#cfc6b0',hc:'#f4f0e8',jg:'#f4f0e8',tp:'#5a6a7a',bt:'#3a4450',xh:'balutmuka'},t],
+['Hantu Tanglung','L','paper lantern ghost glowing inside','api,#ff7a1a,lidah',{sk:'#e8604a',rb:'botak2',tp:'#e8604a',bh:'ekor',k1:'#ffcf5a',xh:'lentera'}]]);
+J('komik','Hantu 2D',{},[
+['Doktor Petir','B','mad comic ghost scientist with static eyes','statik,#5affd0,sengih',{...kaki,sk:'#b8e08a',rb:'jambul',hc:'#e8f0f4',tp:'#f0f4f8',bt:'#3a4a7a',butang:1,xh:'antena'}],
+['Ratu Vampira','P','comic vampire queen with bat wings','belah,#ff2a4a,taring',{...kaki,sk:'#ecdcf0',rb:'belah',bl:'panjang',hc:'#2a1040',tp:'#a3143a',rok:1,k2:'#4a1a6a',xh:'sayap'},p],
+['Si Tengkorak Laju','L','skeleton rider with a flaming head','kosong,,gerigi',{...kaki,sk:'#f4eeda',rb:'botak2',tp:'#26242e',bt:'#26242e',xh:'nyala tulang'}],
+['Mumia Bintang','C','comic mummy with green eyes','soket,#5aff7a,kecil',{...kaki,sk:'#e0d2a8',rb:'botak2',tp:'#d8c89a',bt:'#d8c89a',xh:'balut balutmuka'}],
+['Imp Ungu','T','small purple flying imp','pusar,#ff3a8a,taring',{...kaki,sk:'#9a6ae0',rb:'botak2',tlg:1,tp:'#5a2aa0',bt:'#5a2aa0',z:.76,k2:'#5a2aa0',xh:'tanduk sayap'},b],
+['Madam Bola Kristal','N','fortune teller ghost with a third eye','putih,,sengih',{sk:'#c8b8d8',td:'#3a5ac0',tp:'#3a5ac0',bh:'ekor',mc:'#ffd23f',xh:'mata3 roh'},{...p,...t}]]);
+J('conteng','Hantu 2D',{},[
+['Contengan Marah','B','angry scribble ghost','garis,#e0304a,gerigi',{sk:'#e8e8ee',rb:'jambul',hc:'#3a3a44',tp:'#8a8a9a',bh:'compang',xh:'tanduk'}],
+['Budak Dakwat','T','ink stained school ghost','kosong,,nganga,#2a2a4a',{...kaki,sk:'#dfe4f0',rb:'pendek',hc:'#2a2a4a',tp:'#a8b4d0',bt:'#4a5a8a',z:.82},b],
+['Cikgu Kapur','P','chalk white teacher ghost with long hair','putih,,jahit',{sk:'#f4f4f0',rb:'belah',bl:'panjang',hc:'#8a8a94',cr:1,tp:'#d8dce4',bh:'gaun',xh:'tirai'},p],
+['Kertas Renyuk','C','crumpled paper ghost','silang,#3a3a44,kecil',{sk:'#ececdc',td:'#dcdccc',tp:'#dcdccc',bh:'kafan',tk2:'#8a8a94',xh:'simpul ikat retak'}],
+['Nenek Pustaka','N','old library ghost with cobwebs','besar,#4a7ae0,lidah',{sk:'#d8d0c4',rb:'belah',bl:'sanggul',hc:'#f4f4f4',tp:'#a89ab8',bh:'ekor',xh:'sarang'},{...p,...t}],
+['Pensel Patah','L','pencil headed ghost with an axe crack','satu,#e0304a,sengih',{...kaki,sk:'#ffe08a',rb:'botak2',tp:'#ffb0a0',bt:'#8a8a94',xh:'retak kapak'}]]);
+J('neon','Hantu 2D',{},[
+['Hologram Rosak','B','glitching blue hologram ghost','statik,#ff3ad0,sengih',{sk:'#2a4a8a',rb:'pendek',hc:'#3fd0ff',tp:'#2a6ab0',bh:'ekor',xh:'antena'}],
+['Gadis Disko Mati','P','neon pink dancer ghost','pusar,#ffe04a,nganga',{sk:'#e8b0e0',rb:'poni',bl:'panjang',hc:'#ff3aa0',tp:'#a02ad0',bh:'compang',xh:'halo'},p],
+['Toksik Kecil','T','small toxic green ghost','pijar,#b8ff3a,gerigi',{sk:'#5ad04a',rb:'botak2',tlg:1,tp:'#2f8a3a',bh:'ekor',z:.76,xh:'cendawan',k2:'#ff5ad0'},b],
+['Kafan Laser','C','wrapped ghost with laser bands','soket,#3affff,kecil',{sk:'#b0b8e0',td:'#6a7ad8',tp:'#6a7ad8',bh:'kafan',tk2:'#3affff',xh:'simpul ikat'}],
+['Mak Lampu Isyarat','N','traffic light grandmother with three eyes','belah,#ff7a2a,taring',{sk:'#c8a08a',rb:'belah',bl:'sanggul',hc:'#ffd23f',tp:'#8a3a2a',bh:'gaun',mc:'#3aff6a',xh:'mata3'},{...p,...t}],
+['Motosikal Terakhir','L','burning biker ghost','api,#ff5a1a,sengih',{...kaki,sk:'#4a3a4a',rb:'botak2',tp:'#2f2a4a',bt:'#26223a',k3:'#ff5a1a',xh:'nyala rantai'}]]);
+J('wayang','Hantu 2D',{},[
+['Bayang Bertanduk','B','shadow with large horns','pijar,#ffb52f,sengih',{hid:1.6,rb:'botak2',tp:'#5a2a1a',bh:'compang',xh:'tandukkerbau'}],
+['Bayang Bersayap','P','winged shadow lady with long hair','soket,#ff5a2a,nganga',{rb:'belah',bl:'panjang',hc:'#2a1a10',tp:'#7a2a2a',bh:'gaun',k2:'#3a1a10',xh:'sayap'},p],
+['Bayang Berikat','C','tied shroud shadow','kosong,,kecil',{td:'#4a2a1a',tp:'#4a2a1a',bh:'kafan',xh:'simpul ikat'}],
+['Bayang Telinga Runcing','T','small shadow imp with pointed ears','belah,#ffd23f,taring',{hid:2.2,rb:'botak2',tlg:1,tp:'#3a4a24',bh:'ekor',z:.76},b],
+['Bayang Penuai','L','shadow reaper with a scythe','pijar,#ff3a1a,gerigi',{td:'#2a1a10',tp:'#2a1a10',bh:'compang',xh:'sabit',z:1.08}],
+['Bayang Nenek Lidah','N','shadow grandmother with a long tongue','putih,,lidah',{hid:1.9,rb:'belah',bl:'sanggul',hc:'#2a1a10',tp:'#5a3a44',bh:'gaun',z:.9},{...p,...t}]]);
+J('pelita','Bayang Pelita',{kp:[.8,1.14],wb:.92},[
+['Lembaga Cabang','B','thin lamp shadow with branch antlers','pijar,#ffd23f,sengih',{hid:1.2,rb:'botak2',tp:'#4a2a1a',bh:'ekor',xh:'cabang',z:1.1}],
+['Puteri Vel Hitam','K','lamp shadow bride with a wide veil','soket,#ff7a2a,jahit',{tp2:'mahkota',hc:'#2a1a10',tp:'#5a2a3a',bh:'gaun',k2:'#3a1a10',xh:'vel'},p],
+['Anak Api Pelita','T','small shadow with a flame on its head','api,#ffb52f,gerigi',{rb:'botak2',tp:'#7a3a1a',bh:'ekor',z:.74,xh:'nyala'},b],
+['Rambut Labuh Tingkap','P','shadow woman whose hair covers her face','kosong,,nganga',{rb:'belah',bl:'panjang',hc:'#2a1a10',tp:'#4a2a34',bh:'compang',xh:'tiraipenuh'},p],
+['Gulungan Tikar','C','rolled mat shadow ghost','silang,#ff5a2a,kecil',{td:'#5a3a24',tp:'#5a3a24',bh:'kafan',xh:'simpul ikat',z:1.06}],
+['Tok Paruh','N','old shadow with an enormous beak nose','belah,#ffd23f,taring',{hid:3,rb:'botak2',jg:'#2a1a10',tp:'#3a2a1a',bh:'compang'},t]]);
+J('kisah25','Kisah Malam 2.5D',{kp:[.86,1.12],wb:.88},[
+['Gadis Tingkat Atas','P','upstairs ghost girl in a pale blue nightdress','kosong,,kecil,1',{sk:'#d8e0f0',rb:'poni',bl:'panjang',hc:'#141226',tp:'#a8b8e8',bh:'compang',xh:'tirai'},p],
+['Lelaki Topi Hitam','B','tall night visitor in a black hat','pijar,#ff4a3a,jahit',{...kaki,sk:'#7a7a94',tp2:'topi',tc:'#17151f',rb:'pendek',hc:'#17151f',tp:'#23202f',bt:'#17151f',jb:'#17151f',z:1.12}],
+['Budak Bawah Katil','T','small ghost from under the bed','besar,#ffd23f,gerigi',{sk:'#6a7ab0',rb:'kerinting',hc:'#26304a',tp:'#3f4a7a',bh:'ekor',z:.74},b],
+['Selimut Putih','C','white blanket ghost','soket,#5ac8ff,nganga',{sk:'#eceef8',td:'#e4e8f4',tp:'#e4e8f4',bh:'compang',xh:'roh'}],
+['Nenek Jam Dinding','N','grandfather clock granny with a halo','pusar,#c98a2a,jahit',{sk:'#cbbca8',rb:'belah',bl:'sanggul',hc:'#e4e0ea',tp:'#6a4a3a',bh:'gaun',k2:'#ffcf7a',xh:'halo sarang'},{...p,...t}],
+['Tuan Lilin Malam','L','candle headed gentleman','api,#ffb03a,sengih',{...kaki,sk:'#f0e0b4',rb:'botak2',tp:'#7a4a34',bt:'#3a2a34',butang:1,xh:'lilin'}]]);
+/* stikman hantu */
+J('stik',GS,{st:1},[
+['Stik Kain Putih','C','stick shroud ghost with a top knot','kosong,,kecil',{tp:'#f0f4ff',wh:'#f0f4ff',wd:'#4a4a5a',xh:'simpul ikat'}],
+['Stik Api Biru','B','stick ghost with a burning blue head','pijar,#4fd8ff,gerigi',{tp:'#4fd8ff',wh:'#8fe6ff',wd:'#1f6a8a',k3:'#4fd8ff',xh:'nyala'}],
+['Stik Rangka','L','stick skeleton with ribs','kosong,,sengih',{tp:'#fff6d8',wh:'#fff6d8',wd:'#5a5040',xh:'tulang'}]]);
+H2D.stik=['s_ponti','s_hantu','s_toyol','s_kebaya','s_bayang',...H2D.stik];
+J('stikkampung','Stik Kampung',{st:1,kp:[1.12,1.02]},[
+['Stik Kafan Kampung','C','stick village shroud ghost','soket,#d3172b,kecil',{tp:'#c9b68a',wd:'#6a5a3a',xh:'simpul ikat'}],
+['Stik Langsuir','P','stick lady ghost with very long hair','silang,#d3172b,nganga',{bl:'panjang',rok:1,tp:'#5a7a4a',wd:'#26402a',rh:'#17131c',xh:'tirai'},p],
+['Stik Toyol Sawah','T','tiny green stick goblin','belah,#e0a01a,taring',{tlg:1,tp:'#5a9a3a',wd:'#3d7a26',z:.7},b],
+['Stik Kerbau Hitam','B','stick ghost with buffalo horns','garis,#d3172b,gerigi',{gm:1.2,tp:'#2a2a34',wd:'#17151f',z:1.1,xh:'tandukkerbau'}],
+['Stik Nek Tongkat','N','old stick ghost with a long tongue','putih,,lidah',{bl:'sanggul',tk:1,rok:1,tp:'#8a6ab0',wd:'#4c3a80',z:.94},{...p,...t}],
+['Stik Pokok Tua','L','stick tree spirit with branches','kosong,,sengih',{tp:'#7a5a34',wd:'#5a3f24',xh:'cabang'}]]);
+J('stikjalan','Stikman Motivasi',{st:1,kp:[.92,1.06],wb:.9},[
+['Stik Bayang Malas','B','cloaked stick shadow with a scythe','pijar,#8a5cff,sengih',{td:'#3b2380',jb:'#3b2380',tp:'#3b2380',wd:'#2a1a5a',xh:'sabit'}],
+['Stik Peragu','L','stick ghost with spinning eyes and a halo','pusar,#e05a2a,jahit',{tp:'#e08a3a',wd:'#7a4a1a',k2:'#e0a01a',xh:'halo'}],
+['Stik Bersayap Gelap','P','winged stick lady ghost','soket,#ff2a4a,taring',{bl:'panjang',rok:1,tp:'#a3143a',wd:'#6a1026',rh:'#6a1026',k2:'#4a1a34',xh:'sayap'},p],
+['Stik Rantai Lama','C','stick ghost held by chains','silang,#c9302a,kecil',{tp:'#6a7484',wd:'#3a4454',xh:'rantai balutmuka'}],
+['Stik Imp Merah','T','tiny red horned stick imp','belah,#ffd23f,gerigi',{tp:'#d9302a',wd:'#a31a1a',z:.72,xh:'tanduk'},b],
+['Stik Tok Lentera','N','old stick ghost with a lantern','besar,#c9302a,lidah',{jg:1,tp:'#4a8a8a',wd:'#1f5a5a',xh:'lentera'},t]]);
+}
+/* haiwan hantu untuk Haiwan Mod Permainan */
+{const hh=(m,k,u2,xs=[],w)=>r=>{for(const s of[-1,1])MH.mata(m,7+s*r*.44,-4,U,k,s);MH.mulut(u2,9,r*.5,U,.4);for(const f of xs)f(r)},bek=r=>{for(const q of[0,8,16])ln([[r*.35+q,-r*.8],[r*.1+q,-r*.1]],3.6,'#8c1420')},tdk=col=>(w,r)=>{for(const s of[-1,1])sh(col,`M${s*r*.3},${-r*.8}C${s*r*.5},${-r*1.4} ${s*r*.9},${-r*1.6} ${s*r*1.2},${-r*1.7}C${s*r*1.1},${-r*1.2} ${s*r},${-r*.8} ${s*r*.75},${-r*.6}Z`,{l:5})},tl=y=>{for(const x of[-28,-14,0,14])ln([[x,y-28],[x+6,y,x,y+24]],5,'#f4eeda')};
+const A={kucing:['Kucing Tiga Nyawa','T','black ghost cat with green slit eyes',{c:'#2a2634',ek:ekP('#2a2634'),tl:tel3('#2a2634','M-14,8L0,-26L15,8Z','#7a4a8a'),hd:hh('belah','#5aff7a','taring')}],
+harimau:['Rimau Rangka','L','skeleton tiger',{c:'#e8e0c8',b:[62,40],h:30,r:42,ek:ekP('#e8e0c8',9),tl:tel3('#e8e0c8','M-13,6C-14,-22 14,-22 13,6Z','#8a7a5a'),co:tl,hd:hh('kosong','','gerigi')}],
+arnab:['Arnab Bulan Merah','P','pale ghost rabbit crying red',{c:'#d8dce8',b:[42,34],r:34,ek:()=>el('#fff',-4,2,14,13),tl:(w,r)=>{for(const s of[-1,1])di(s*13,-r*.8,1,()=>sh('#d8dce8','M-10,6C-16,-52 16,-52 10,6Z',{l:5}),s*20+w*.5)},hd:hh('soket','#ff2a22','kecil',[r=>{for(const s of[-1,1])MH.darah(7+s*r*.44,-8,U,s,'#a5131d')}])}],
+gajah:['Gajah Kubur','B','dark grey ghost elephant with violet eyes',{c:'#4a4660',b:[78,56],h:40,r:48,ek:w=>ln([[0,0],[-14,14,-12,34]],8),tl:(w,r)=>{for(const s of[-1,1])di(s*r*.95,-4,1,()=>{el('#4a4660',s*8,0,30,36);el('#2f2a44',s*8,2,18,24,{l:0})},s*w*.8)},hd:r=>{for(const s of[-1,1])MH.mata('pijar',7+s*r*.5,-8,U,'#b06bff',s);const w=sn(U*2)*14,P=[[9,r*.18],[12+w*.2,r*1.1,34+w,r*1.5]];ln(P,33);ln(P,22,'#4a4660')}}],
+beruang:['Beruang Jahit','C','patched brown ghost bear with one eye',{c:'#7a5a5a',b:[56,44],r:44,ek:()=>el('#7a5a5a',-2,0,11,11),tl:(w,r)=>{for(const s of[-1,1])el('#7a5a5a',s*r*.74,-r*.74,16,15)},co:y=>{el('#c9a48a',-14,y-6,24,18,{l:4});for(const q of[-26,-14,-2])ln([[q,y-26],[q+3,y-18]],3)},hd:hh('satu','#c9302a','jahit',[bek])}],
+kambing:['Kambing Bertanduk Api','N','old goat ghost with fire eyes and huge horns',{c:'#5a5048',b:[50,34],h:32,r:32,ek:()=>sh('#5a5048','M4,4C-14,-2 -14,-22 -4,-28C4,-18 8,-6 4,4Z',{l:5}),tl:tdk('#d8c8a0'),hd:r=>{hh('api','#ff7a1a','sengih')(r);sh('#e8e4dc',`M-3,${r*.95}L9,${r*1.8}L22,${r*.95}Z`,{l:4})}}]};
+H2D.permainan=Object.entries(A).map(([k,[n,jn,d,q]])=>{HAI['h_'+k]=[n,'ghost animal: '+d,berkaki({...q,hn:1})];return'h_'+k});H2D.JN=Object.fromEntries(Object.entries(A).map(([k,v])=>['h_'+k,v[1]]))}
 const semua={};for(const k in ORANG)semua[k]={n:ORANG[k].n,d:ORANG[k].d};for(const S of[HAI,LAUT])for(const k in S)semua[k]={n:S[k][0],d:S[k][1]};
 for(const k in semua)window.WATAK[k]={n:semua[k].n,g:ORANG[k]?.gr?ORANG[k].gr:k[0]==='k'?GK:k[0]==='s'?GS:ORANG[k]?G:HAI[k]?G+': haiwan':G+': laut',d:'2D flat cartoon: '+semua[k].d,a:{kind:'person',...(ORANG[k]?.j==='p'?{perempuan:1}:{}),...(ORANG[k]?.um?{um:ORANG[k].um}:{})}};
 /* ---------- watak 3D dipadankan apabila gaya ini dipakai ---------- */
@@ -4856,9 +5304,10 @@ for(const k of GX.dua)DUA.push(k);for(const k of GX.tiga)G3[k]=GX.T[k].b;
 R3.render=(s,u,sec,W,H,mv,look,live,deko)=>XASAS[s.place]&&!GX.T[look]&&!R3.IMG[s.bg]&&['','r2','kg','komik','kertas'].includes(look||'')&&(DUA.includes(look)||(s.actors||[]).some(a=>semua[a.kind]))?(()=>{const d=r0({...s,actors:[]},u,sec,W,H,mv,'k3',live,null);if(!d)return render(s,u,sec,W,H,mv,look,live,deko);const a=R3.xdua??=document.createElement('canvas');if(a.width!==W||a.height!==H){a.width=W;a.height=H}const x=a.getContext('2d');x.drawImage(d,0,0,W,H);const r=render({...s,telus:1,light:undefined,mlm:0,takut:0},u,sec,W,H,mv,look,live,null);x.drawImage(r,0,0);return a})():GX.T[look]?GX.lukis(s,u,sec,W,H,mv,look,live,deko):G3[look]&&!(s.actors||[]).some(a=>semua[a.kind])?pasca3(r0(s,u,sec,W,H,mv,G3[look],live,deko),look,W,H,u):DUA.includes(look)||/^b_bengkel|^k_/.test(s.place)||(s.actors||[]).some(a=>semua[a.kind])?render(s,u,sec,W,H,mv,look,live,deko):r0(s,u,sec,W,H,mv,look,live,deko);R3.potret=(k,sz,u)=>semua[k]?potret(k,sz,u):p0(k,sz,u);
 const BALIK={k_awang:'hadi',k_seri:'lili',k_bidin:'wafi',k_rosnah:'emi',k_limah:'makteh',k_seman:'samad',k_tok:'tokwan',k_nek:'wan'};for(const k in PT3)BALIK[PT3[k]]??=k;Object.assign(BALIK,{b_acik:'hadi',b_minah:'lili',b_pian:'wafi',b_leha:'emi',b_mei:'nani',b_kucing:'cat',b_putih:'langsuir',b_cong:'pocong'});
 {const D2={pb:['b_minah','b_mei'],pt:['b_opah'],p:['b_leha','b_anita','b_senah','b_zah'],lb:['b_acik'],lt:['b_tokki'],l:['b_pian','b_dolah','b_joe','b_raju']},D3={pb:['lili','nani'],pt:['wan'],p:['emi','safiya','nora','makteh'],lb:['hadi','zikri'],lt:['tokwan'],l:['wafi','samad','faris','kevin']},q=(a,T,k)=>{const A=T[(a.perempuan?'p':'l')+(a.um||'')];return A[(+k.match(/\d+$/)||0)%A.length]};for(const k in window.WATAK){const w=window.WATAK[k];if(w.gx)PT3[k]=q(w.a,D2,k);else if(ORANG[k]?.gr)BALIK[k]=q(w.a,D3,k)}}
+for(const k in window.WATAK){const w=window.WATAK[k];if(w.a?.hn)PT3[k]={P:'b_ponti',C:'b_cong',T:'b_toyol',N:'b_nenek',B:'b_lembaga',K:'b_pengantin'}[w.jn]||'b_putih'}for(const k in ORANG)if(k[0]==='h')BALIK[k]={P:'langsuir',C:'pocong',T:'toyol',N:'nenekputih',B:'penunggu',K:'pengantin'}[ORANG[k].jn]||'zombi';
 /* watak Geng Bulat ditukar kepada watak kampung apabila gaya ini dipakai */
 const KK={b_acik:'k_awang',b_minah:'k_seri',b_pian:'k_bidin',b_leha:'k_rosnah',b_dolah:'k_seman',b_senah:'k_limah',b_tokki:'k_tok',b_opah:'k_nek',b_boy:'k_man',b_joe:'k_salleh'};
-return{GX,DUA,G3,KK,GK,G,AKN,AH,M3:{fix:'sit',eat:'sit',drink:'talk',sleep:'sit',phone:'think',call:'talk',read:'sit',write:'sit',work:'sit',sweep:'walk',cook:'talk',carry:'walk',swim:'walk',pray:'think',hug:'comfort',laugh:'cheer',clap:'cheer',angry:'point',search:'think',pickup:'sit',give:'point',bow:'sad',sing:'dance',throw:'punch',kneel:'sit',sick:'sad',stop:'scared'},NP:{fix:'Membaiki',eat:'Makan',drink:'Minum',sleep:'Tidur',phone:'Main telefon',call:'Menelefon',read:'Membaca',write:'Menulis',work:'Guna komputer',sweep:'Menyapu',cook:'Memasak',carry:'Angkat barang',swim:'Berenang',pray:'Berdoa',hug:'Memeluk',laugh:'Ketawa',clap:'Bertepuk',angry:'Marah',search:'Mencari',pickup:'Ambil barang',give:'Beri hadiah',bow:'Tunduk salam',sing:'Menyanyi',throw:'Membaling',kneel:'Berlutut',sick:'Sakit',stop:'Terkejut'},GR:[GS,GK,G,G+': haiwan',G+': laut',...new Set(Object.values(ORANG).map(o=>o.gr).filter(Boolean))],balik:k=>semua[k]?(BALIK[k]&&R3.KINDS.includes(BALIK[k])?BALIK[k]:HAI[k]||LAUT[k]?'mouse':'person'):k,ada:k=>!!semua[k],peta,render,PIL,ORANG,HAI,LAUT,PL,DP}})();
+return{GX,DUA,G3,KK,GK,G,AKN,AH,M3:{fix:'sit',eat:'sit',drink:'talk',sleep:'sit',phone:'think',call:'talk',read:'sit',write:'sit',work:'sit',sweep:'walk',cook:'talk',carry:'walk',swim:'walk',pray:'think',hug:'comfort',laugh:'cheer',clap:'cheer',angry:'point',search:'think',pickup:'sit',give:'point',bow:'sad',sing:'dance',throw:'punch',kneel:'sit',sick:'sad',stop:'scared'},NP:{fix:'Membaiki',eat:'Makan',drink:'Minum',sleep:'Tidur',phone:'Main telefon',call:'Menelefon',read:'Membaca',write:'Menulis',work:'Guna komputer',sweep:'Menyapu',cook:'Memasak',carry:'Angkat barang',swim:'Berenang',pray:'Berdoa',hug:'Memeluk',laugh:'Ketawa',clap:'Bertepuk',angry:'Marah',search:'Mencari',pickup:'Ambil barang',give:'Beri hadiah',bow:'Tunduk salam',sing:'Menyanyi',throw:'Membaling',kneel:'Berlutut',sick:'Sakit',stop:'Terkejut'},GR:[GS,GK,G,G+': haiwan',G+': laut',...new Set(Object.values(ORANG).map(o=>o.gr).filter(Boolean))],balik:k=>semua[k]?(BALIK[k]&&R3.KINDS.includes(BALIK[k])?BALIK[k]:HAI[k]||LAUT[k]?'mouse':'person'):k,ada:k=>!!semua[k],peta,render,PIL,ORANG,HAI,LAUT,PL,DP,H2D}})();
 </script>
 <script>
 /* Cerita siap yang dimasukkan sekali ke dalam "Video saya". */
@@ -6299,7 +6748,7 @@ const glBina=()=>{const r=$('leretR');for(const k in STY){const im=el('img',{alt
 const glTanda=()=>{for(const b of glKad()){const p=b.dataset.k===sty;b.setAttribute('aria-pressed',p);b.lastElementChild.textContent=p?'✓ Dipilih':GBARU.includes(b.dataset.k)?'BARU':''}glK='';glTuju(sty);glLukis()};
 /* ---------- gaya kampung: watak dan tempat kampung ---------- */
 /* ---------- setiap gaya ada wataknya sendiri: keluar terus dan terus dipilih ---------- */
-const blokM=()=>R3.KINDS.filter(k=>KA[k]?.a?.kotak),WG={
+const blokM=()=>R3.KINDS.filter(k=>KA[k]?.a?.kotak&&!KA[k].a.hn),WG={
 kg:()=>[...R3.KINDS.filter(k=>/^k_/.test(k)),'b_kucing','b_ayam','b_kambing','b_putih'],
 stik:()=>R3.KINDS.filter(k=>/^s_/.test(k)&&!/^s_(ponti|toyol|kebaya|bayang)$/.test(k)),stik3:()=>['stik','stikmerah','stikbiru','stikgadis','stikbos','stikhantu'],
 kertas:()=>['b_minah','b_acik','b_leha','b_pian','b_senah','b_dolah','b_mei','b_raju','b_opah','b_tokki','b_puteri','b_cong','b_arnab','b_kucing','b_burung','b_lembu'],
@@ -6313,16 +6762,22 @@ pks:()=>['wirabintang','hadi','iman','adiksofea','kevin','meiling','raju','devi'
 k3:()=>R3.KINDS.filter(k=>KA[k]?.g==='Mata bulat'),clay:()=>R3.KINDS.filter(k=>['Cantik','Kelakar'].includes(KA[k]?.g)),low:blokM,r2:()=>R3.KINDS.filter(k=>/^b_/.test(k)&&!/^b_(ponti|toyol|nenek|merah|pengantin|lembaga)$/.test(k))},
 /* gaya lama kekal mengikut cerita; gaya baharu hanya guna watak yang ditunjukkan */
 seramK=()=>/^Seram/.test($('kind')?.value||''),HANTU={stik:['s_ponti','s_hantu','s_toyol','s_kebaya','s_bayang'],stik3:['stikponti','stikhantu','stiktoyol','stiknenek','stikbayang'],d2:['b_ponti','b_putih','b_cong','b_toyol','b_nenek','b_merah','b_pengantin','b_lembaga'],d3:['langsuir','pocong','nenekputih','pengantin','gaunmerah','penunggu','toyol','jurubayang','ponti','sunyi','sunyidarah','lentera','selimut','patung','drakul','zombi','mumia','rangka','labu','serigala']},
-hantuG=(k=sty)=>(HANTU[k]||HANTU[BULAT.GX.T[k]?.kw||BULAT.GX.T[k]?.k]||HANTU[d2(k)?'d2':'d3']).filter(x=>KN[x]&&R3.KINDS.includes(x)),
+/* setiap gaya ada kumpulan hantu sendiri; hantu daripada gaya lain ditukar kepada hantu gaya ini yang sejenis */
+HANTUGAYA={...window.HANTUGAYA,...BULAT.H2D},
+jenisH=k=>KA[k]?.jn||BULAT.ORANG[k]?.jn||BULAT.H2D.JN[k]||(/pocong|cong$|selimut|mumia|b_putih/.test(k)?'C':/toyol/.test(k)?'T':/nenek|kebaya/.test(k)?'N':/pengantin/.test(k)?'K':/penunggu|jurubayang|lembaga|bayang|lentera|drakul/.test(k)?'B':/ponti|langsuir|gaunmerah|sunyi|merah|s_hantu/.test(k)?'P':'L'),
+hantuIkut=S=>{const C=hantuG(sty);if(!C.length||!S?.length)return;
+ /* jenis hantu yang disebut dalam ayat mesti muncul dalam adegan itu */
+ if(seramK()&&!pkSendiri)for(const s of S){const A=s.d3?.actors,t=(s.say||'').toLowerCase(),j=/\bpocong/.test(t)?'C':/\btoyol/.test(t)?'T':/\b(pontianak|langsuir)/.test(t)?'P':/nenek (hantu|kebaya|bongkok|tua itu)/.test(t)?'N':/pengantin hantu|hantu pengantin/.test(t)?'K':'';if(!A||!j||s.d3.bg)continue;const g=C.find(k=>jenisH(k)===j)||C.find(k=>jenisH(k)==='P');if(!g)continue;const h=A.filter(a=>sifat(a.kind).n);if(h.some(a=>jenisH(a.kind)===j))continue;if(h.length)h[0].kind=g;else if(A.length<4){A.forEach((a,q)=>{if(!a.to)a.pos=[-.75-q*1.05,.2]});A.push({kind:g,pose:'stand',pos:[.85,-.4],face:-20});if(!s.d3.shot||s.d3.shot==='close')s.d3.shot='medium';delete s.d3.focus}}const guna=new Set(S.flatMap(s=>(s.d3?.actors||[]).map(a=>a.kind)).filter(k=>C.includes(k))),pt={},h=[...S.map(s=>s.say).join('')].reduce((a,x)=>a*31+x.charCodeAt(0)>>>0,7);for(const s of S)for(const a of s.d3?.actors||[]){const k=a.kind;if(C.includes(k)||!sifat(k).n||R3.IMG[k]||pkSendiri&&pk.includes(k))continue;if(!pt[k]){const L=C.filter(q=>!guna.has(q)),j=jenisH(k),A=L.length?L:C,sama=A.filter(q=>jenisH(q)===j),p=sifat(k).p,G=sama.length?sama:A.filter(q=>sifat(q).p===p),M=G.length?G:A;pt[k]=M[h%M.length];guna.add(pt[k])}a.kind=pt[k]}},
+hantuG=(k=sty)=>(HANTUGAYA[k]||HANTU[k]||HANTU[BULAT.GX.T[k]?.kw||BULAT.GX.T[k]?.k]||HANTU[d2(k)?'d2':'d3']).filter(x=>KN[x]&&R3.KINDS.includes(x)),
 /* hantu yang sama dalam dunia stikman */
 KEMBAR=(()=>{const o={};for(const[a,b,c]of[['s_ponti','stikponti','ponti langsuir sunyidarah b_ponti gaunmerah pengantin b_merah b_pengantin'],['s_toyol','stiktoyol','toyol b_toyol'],['s_kebaya','stiknenek','nenekputih b_nenek'],['s_bayang','stikbayang','penunggu jurubayang lentera b_lembaga drakul'],['s_hantu','stikhantu','sunyi b_putih pocong b_cong selimut zombi mumia rangka patung']]){for(const x of[...c.split(' '),b])(o[x]??={}).stik=a;for(const x of[...c.split(' '),a])(o[x]??={}).stik3=b}return o})(),
 WGX=(()=>{for(const[k,g]of Object.entries(BULAT.GX.T))WG[k]=typeof g.k==='string'?()=>WG[g.k]():()=>g.k})(),
-WGTET=k=>GBARU.includes(k),ahli=(k=sty)=>{const H=k===sty&&seramK()&&!(d2(k)&&/^(haiwan|laut)$/.test(gbs))?hantuG(k):[],A=ahliAsas(k).filter(x=>!H.includes(x));return[...H.slice(0,8),...A,...H.slice(8)]},ahliAsas=(k=sty)=>[...new Set(k===sty&&d2(k)&&gbs==='haiwan'?Object.keys(BULAT.HAI):k===sty&&d2(k)&&gbs==='laut'?Object.keys(BULAT.LAUT):WG[k]?.()||[])].filter(x=>KN[x]&&R3.KINDS.includes(x));
-const sifat=k=>({h:!KA[k]||!!BULAT.HAI[k]||!!BULAT.LAUT[k]||/^(oyen|koko|putih|bobo|gebu)$/.test(k),n:!!BULAT.ORANG[k]?.a.hantu||KA[k]?.g==='Seram'||/^sunyi|^stik(hantu|ponti|toyol|nenek|bayang)$/.test(k),p:SN.jantina(k)==='p'||/^(dahlia|hana|lina|emi|lela|nana|mei|boba)$/.test(k),
+WGTET=k=>GBARU.includes(k),ahli=(k=sty)=>{const H=k===sty&&seramK()&&!(d2(k)&&/^(haiwan|laut)$/.test(gbs))?hantuG(k):[],A=ahliAsas(k).filter(x=>!H.includes(x));return[...H.slice(0,8),...A,...H.slice(8)]},ahliAsas=(k=sty)=>[...new Set(k===sty&&d2(k)&&gbs==='haiwan'?Object.keys(BULAT.HAI).filter(k=>k[0]!=='h'):k===sty&&d2(k)&&gbs==='laut'?Object.keys(BULAT.LAUT):WG[k]?.()||[])].filter(x=>KN[x]&&R3.KINDS.includes(x));
+const sifat=k=>({h:!KA[k]||!!BULAT.HAI[k]||!!BULAT.LAUT[k]||/^(oyen|koko|putih|bobo|gebu)$/.test(k),n:!!BULAT.ORANG[k]?.a.hantu||!!KA[k]?.a.hn||/^h_/.test(k)||KA[k]?.g==='Seram'||/^sunyi|^stik(hantu|ponti|toyol|nenek|bayang)$/.test(k),p:SN.jantina(k)==='p'||/^(dahlia|hana|lina|emi|lela|nana|mei|boba)$/.test(k),
  b:SN.budak(k)||/^(b_acik|b_minah|b_mei|b_pian|s_kecil|s_comel|k_awang|k_seri|hadi|lili|iman|adiksofea|zikri|nani)$/.test(k),t:/^(b_tokki|b_opah|k_tok|k_nek|s_tok|s_nek|tokwan|wan|datuk|nenda|nenekputih|paklong)$/.test(k)||KA[k]?.a.um==='t',w:/wira|puteri|raja|polis|_din$|^(durian|wau|ombak|kilat|bayu)$/.test(k),x:['Kelakar'].includes(KA[k]?.g)||/^(b_gong|b_tin)$/.test(k)});
 /* watak paling serupa dalam gaya ini: jantina, umur, hantu atau wira */
 const cocok=(k,C,guna)=>{const a=sifat(k);let r=null,m=-1e9;C.forEach((q,i)=>{if(guna?.has(q))return;const b=sifat(q);if(b.h||a.n!==b.n)return;const v=(a.p===b.p)*8+(a.b===b.b)*4+(a.t===b.t)*4+(a.w===b.w)*3-(b.x&&!a.x)*9+(BULAT.KK[k]===q)*20-i*.05;if(v>m){m=v;r=q}});return r};
-const ikutAhli=S=>{if(!WGTET(sty))return;const C=[...new Set([...ahli(),...hantuG()])],set=pkSendiri&&pk.some(k=>C.includes(k))?pk:C,K=[...new Set(S.flatMap(s=>(s.d3?.actors||[]).map(a=>a.kind)))],guna=new Set(K.filter(k=>C.includes(k))),t={};for(const k of K){if(C.includes(k)||R3.IMG[k]||pkSendiri&&pk.includes(k)||sifat(k).h)continue;const kb=KEMBAR[k]?.[BULAT.GX.T[sty]?.kw||(typeof BULAT.GX.T[sty]?.k==='string'?BULAT.GX.T[sty].k:sty)],q=BULAT.GX.T[sty]?.hw&&!pkSendiri?C.find(x=>!guna.has(x)&&sifat(x).h)||'':(kb&&C.includes(kb)&&!guna.has(kb)?kb:'')||cocok(k,set,guna)||cocok(k,C,guna);if(q){t[k]=q;guna.add(q)}}
+const ikutAhli=S=>{if(!WGTET(sty))return;const C=[...new Set([...ahli(),...hantuG()])],set=pkSendiri&&pk.some(k=>C.includes(k))?pk:C,K=[...new Set(S.flatMap(s=>(s.d3?.actors||[]).map(a=>a.kind)))],guna=new Set(K.filter(k=>C.includes(k))),t={};for(const k of K){if(C.includes(k)||R3.IMG[k]||pkSendiri&&pk.includes(k)||sifat(k).h)continue;const kb=KEMBAR[k]?.[BULAT.GX.T[sty]?.kw||(typeof BULAT.GX.T[sty]?.k==='string'?BULAT.GX.T[sty].k:sty)],q=BULAT.GX.T[sty]?.hw&&!pkSendiri?C.find(x=>!guna.has(x)&&sifat(x).h&&!sifat(x).n)||'':(kb&&C.includes(kb)&&!guna.has(kb)?kb:'')||cocok(k,set,guna)||cocok(k,C,guna);if(q){t[k]=q;guna.add(q)}}
  for(const s of S)for(const a of s.d3?.actors||[])if(t[a.kind]){a.kind=t[a.kind];}};
 /* gambar watak dilukis dalam gaya yang dipilih */
 const mukaS={},mukaGaya=(k,u=.6)=>{const D=d2(sty),n=sifat(k).n,p=D?{place:{kg:n?'malam':'k_sawah',stik:'malam',wayang:'kampung',neon:'bandar',komik:'bandar',conteng:'sekolah',kertas:'n_sakura'}[sty]||(BULAT.LAUT[k]?'dasar':n?'kubur':'padang')}:R3.place(sty==='sinema'?'hutan':sty==='pks'?'pantai':'taman');return R3.render({...p,shot:'medium',props:[],...(n&&seramK()?{takut:1,...(D?{}:{light:'night'})}:{}),actors:[{kind:k,pose:n?'stand':'wave',pos:[0,0]}]},u,60,272,310,'none',(q=>q?q.siluet?'wayang':q.b:sty)(BULAT.GX.T[sty]))},
@@ -6351,7 +6806,7 @@ let wgN=0,sr0=false;const kemasSeram=()=>{if(seramK()!==sr0)window.paparW?.()};c
  $('wgG').replaceChildren(...L.map(k=>{const im=el('img',{alt:'',width:168,height:192}),b=el('button',{type:'button'},im,el('span',{textContent:KN[k]}));b.dataset.k=k;b.setAttribute('aria-pressed',M.length?M.includes(k):true);b.classList.toggle('malap',!!M.length&&!M.includes(k));b.onclick=()=>{const m=pkSendiri?pk:[];pk=m.includes(k)?m.filter(x=>x!==k):[...m.slice(-4),k];pkSendiri=pk.length?1:0;showPk()};if(mukaS[kk(k)])im.src=mukaS[kk(k)];return b}));
  (async()=>{for(const b of[...$('wgG').children]){if(no!==wgN||sty!==S0)return;const k=b.dataset.k,im=b.querySelector('img');if(!im)continue;try{if(!mukaS[kk(k)]){await new Promise(r=>setTimeout(r,d2(S0)?8:30));if(no!==wgN||sty!==S0)return;const c=el('canvas',{width:168,height:192}),r=mukaGaya(k);if(r)tampalMuka(c.getContext('2d'),r,k);mukaS[kk(k)]=c.toDataURL('image/jpeg',.84)}im.src=mukaS[kk(k)];if(d2(S0)){await im.decode?.().catch(()=>{});if(no===wgN)HIDUP.tukar(im,168,192,(x,u)=>{if(sty!==S0)return;const r=mukaGaya(k,u);if(r)tampalMuka(x,r,k)})}}catch(e){console.error(e)}}})()};
 $('wlL').onclick=()=>$('bgb').click();$('wlV').onclick=async()=>{const b=$('wlV');if(gen)return;halt();b.disabled=true;try{await tukarLatar(bgv||'auto_n')}finally{b.disabled=false;paparL()}$('cv').scrollIntoView({behavior:'smooth',block:'center'})};$('wgS').onclick=()=>{pk=[];pkSendiri=0;showPk()};$('wgL').onclick=()=>$('pkb').click();$('wgV').onclick=()=>{$('restyle').click();$('cv').scrollIntoView({behavior:'smooth',block:'center'});papar()};
-const kampungkan=S=>{ikutAhli(S);try{ragamLatar(S)}catch(e){console.error(e)}if(sty!=='kg')return;const kk={},guna=new Set,semua=[...new Set(S.flatMap(s=>(s.d3?.actors||[]).map(a=>a.kind)))].filter(k=>!pk.includes(k)),L2={b_zah:['k_rosnah','k_limah'],b_mei:['k_seri'],b_anita:['k_rosnah','k_limah'],b_raju:['k_bidin','k_man'],b_ali:['k_salleh','k_bidin'],b_itam:['k_man','k_seman']};semua.forEach(k=>guna.add(k));for(const p of[1,2])for(const k of semua){const q=p<2?BULAT.KK[k]:L2[k]?.find(x=>!guna.has(x));if(q&&!guna.has(q)){kk[k]=q;guna.add(q)}}for(const s of S){const d=s.d3;if(!d)continue;for(const a of d.actors||[])if(kk[a.kind])a.kind=kk[a.kind];if(bgv==='auto_n'||!bgv){const g=d.light==='night'||d.takut;if(!g&&['kampung','n_sawah','n_kampungpagi'].includes(d.place))d.place='k_sawah';if(d.place==='kedai')d.place='k_warung'}}};
+const kampungkan=S=>{try{hantuIkut(S)}catch(e){console.error(e)}ikutAhli(S);try{ragamLatar(S)}catch(e){console.error(e)}if(sty!=='kg')return;const kk={},guna=new Set,semua=[...new Set(S.flatMap(s=>(s.d3?.actors||[]).map(a=>a.kind)))].filter(k=>!pk.includes(k)),L2={b_zah:['k_rosnah','k_limah'],b_mei:['k_seri'],b_anita:['k_rosnah','k_limah'],b_raju:['k_bidin','k_man'],b_ali:['k_salleh','k_bidin'],b_itam:['k_man','k_seman']};semua.forEach(k=>guna.add(k));for(const p of[1,2])for(const k of semua){const q=p<2?BULAT.KK[k]:L2[k]?.find(x=>!guna.has(x));if(q&&!guna.has(q)){kk[k]=q;guna.add(q)}}for(const s of S){const d=s.d3;if(!d)continue;for(const a of d.actors||[])if(kk[a.kind])a.kind=kk[a.kind];if(bgv==='auto_n'||!bgv){const g=d.light==='night'||d.takut;if(!g&&['kampung','n_sawah','n_kampungpagi'].includes(d.place))d.place='k_sawah';if(d.place==='kedai')d.place='k_warung'}}};
 /* ---------- permintaan tambahan: ayat biasa diterjemah kepada tetapan video ---------- */
 const MW=[['biru','#2f6bff','blue'],['merah','#ff3b3b','red'],['hijau','#2fbf5a','green'],['kuning','#ffd23f','yellow'],['jingga|oren','#ff8a2b','orange|oranye'],['ungu','#8f4dff','purple'],['merah jambu|pink|jambu','#ff6fae','merah muda'],['coklat|perang','#9a5a2f','brown|cokelat'],['emas','#f2b632','gold'],['hitam','#1a1a22','black'],['putih','#ffffff','white'],['kelabu','#8b93a5','grey|gray|abu-abu'],['turquoise|firus|tosca','#22b8b0','teal']];
 const minta=x=>{x=' '+x.toLowerCase().replace(/[.,;!?]/g,' , ')+' ';const T=[],o={T},ada=q=>new RegExp('(?<!\\p{L})(?:'+q+')(?!\\p{L})','iu').exec(x);
@@ -6407,7 +6862,7 @@ IDE.push(...CERPEN.I.map(([t,k,x,j])=>[k,x,j]));
 let cg='Semua';
 function guna(t){const c=CERPEN.I.find(x=>x[0]===t);const pn=CERPEN.S[t]?.teks;pk=pn?[]:c[1].slice(0,3);pkSendiri=0;showPk();$('idea').value=pn?c[0]+'\n'+pn:c[0]+'. '+c[2];if(pn)$('len').value='60';$('kind').value=c[3];keep();window.kemasS?.();$('crd').close();$('cost').textContent='Cerita "'+t+'" sudah dimasukkan. Tekan Jana video.';$('make').scrollIntoView({behavior:'smooth',block:'center'})}
 /* cerita penuh: watak ikut gaya yang dipilih, dan watak pilihan pengguna mengambil peranan utama */
-function pelakonKisah(S,c){const r2=d2(sty),H=k=>KA[k]?.g==='Seram'||/^sunyi/.test(k)||['monster','stikbos'].includes(k),asal=[...new Set(S.flatMap(s=>s.d3.actors.map(a=>a.kind)))],peta={},guna=new Set,pil=[...pk],set=r2&&gbs==='laut'?Object.keys(BULAT.LAUT):r2&&gbs==='haiwan'?Object.keys(BULAT.HAI):null,siap=r2?['b_acik','b_minah','b_pian','b_leha','b_boy','b_mei','b_raju','b_anita']:['lili','hadi','emi','wafi','nani'];
+function pelakonKisah(S,c){const r2=d2(sty),H=k=>KA[k]?.g==='Seram'||/^sunyi/.test(k)||['monster','stikbos'].includes(k),asal=[...new Set(S.flatMap(s=>s.d3.actors.map(a=>a.kind)))],peta={},guna=new Set,pil=[...pk],set=r2&&gbs==='laut'?Object.keys(BULAT.LAUT):r2&&gbs==='haiwan'?Object.keys(BULAT.HAI).filter(k=>k[0]!=='h'):null,siap=r2?['b_acik','b_minah','b_pian','b_leha','b_boy','b_mei','b_raju','b_anita']:['lili','hadi','emi','wafi','nani'];
  for(const k of asal){let q=!H(k)&&pil.length?pil.shift():set&&!H(k)?set.find(x=>!guna.has(x)):r2?BULAT.peta(k):k;if(!KN[q]&&!KA[q])q=r2?'b_boy':'hadi';if(guna.has(q)){const w=KA[k]?.a||{},pr=w.perempuan||w.dress||['tudung','long','pony','bun'].includes(w.hair),L=r2?(pr?['b_minah','b_leha','b_mei','b_anita','b_zah']:['b_acik','b_pian','b_boy','b_raju','b_joe']):(pr?['lili','emi','nani','safiya']:['hadi','wafi','tamtam','zikri']);q=L.find(x=>!guna.has(x)&&KN[x])||siap.find(x=>!guna.has(x)&&KN[x])||q}guna.add(q);peta[k]=q}
  for(const s of S)for(const a of s.d3.actors){a.kind=peta[a.kind];a.pose=r2?a.aksi:R3.POSES.includes(a.aksi)?a.aksi:BULAT.M3[a.aksi]||'stand';delete a.aksi}}
 async function buatVideo(t){if(gen)return note($('status'),'Tunggu video siap dibina, atau tekan Henti dahulu.');const terus=!!$('autoS')?.checked;if(!CERPEN.S[t]){guna(t);$('make').click();return}jaga();audio(true);$('kind').value=CERPEN.I.find(x=>x[0]===t)[3];await tonton(t);if(terus&&MIME&&cv.captureStream)$('rec').click();else $('play').click()}
@@ -6478,7 +6933,7 @@ const NF=new Set('nina ana anis aina aini aisyah aishah siti sarah sara mira ami
 const perempuan=w=>NF.has(w)||(!NL.has(w)&&/(ah|a|i|ina|ira|iti|nur|wati|ie|yn|in)$/.test(w));
 const kocok=(L,n)=>L.map((x,i)=>[Math.abs(Math.sin((i+1)*12.9898+n*78.233)*43758.5453)%1,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 /* gaya Geng Bulat 2D: watak dan tempatnya sendiri */
-const ORGB=[...[['b_paus','ikan paus|paus'],['b_jerung','jerung|ikan jerung|yu'],['b_lumba','lumba-lumba|dolphin'],['b_buntal','buntal|ikan buntal'],['b_kudalaut','kuda laut'],['b_sotong','sotong|gurita'],['b_obor','obor-obor|ubur-ubur'],['b_bintang','tapak sulaiman'],['b_ketam','ketam'],['b_udang','udang'],['b_penyu','penyu|kura-kura'],['b_ikan','ikan(?! paus| jerung| buntal)'],['b_kambing','kambing|biri-biri'],['b_itik','itik|angsa'],['b_burung','burung'],['b_kancil','kancil|sang kancil|rusa'],['b_harimau','harimau|singa'],['b_wira','wira|adiwira']].map(([k,x])=>[k,kata(x)]),...ORG3.map(([k,r])=>[BULAT.peta(k),r]).filter(o=>!['b_kancil','b_harimau'].includes(o[0]))],TPTB=[['b_bengkel',kata('bengkel|mekanik|baiki motor|baiki kereta')],...[...TPT3].map(o=>o[0]==='pantai'?['pantai',kata('pantai|tepi laut|pasir|ombak|perahu|nelayan|memancing')]:o),['laut',kata('laut|lautan|ikan|jerung|paus|sotong|terumbu')]],KOLAM={campur:['b_acik','b_minah','b_pian','b_leha','b_boy','b_mei','b_raju','b_anita'],orang:['b_acik','b_minah','b_pian','b_leha','b_boy','b_mei','b_raju','b_anita'],haiwan:Object.keys(BULAT.HAI),laut:Object.keys(BULAT.LAUT)},NMB=(()=>{const o={};for(const k in BULAT.ORANG){if(BULAT.ORANG[k].gr||/^s_|^b_(ponti|toyol|nenek|merah|pengantin|lembaga)$/.test(k))continue;const n=BULAT.ORANG[k].n.toLowerCase().split(' ').at(-1);if(n.length>2&&!['bungkus','putih','bengkel'].includes(n))o[n]=k}return o})();
+const ORGB=[...[['b_paus','ikan paus|paus'],['b_jerung','jerung|ikan jerung|yu'],['b_lumba','lumba-lumba|dolphin'],['b_buntal','buntal|ikan buntal'],['b_kudalaut','kuda laut'],['b_sotong','sotong|gurita'],['b_obor','obor-obor|ubur-ubur'],['b_bintang','tapak sulaiman'],['b_ketam','ketam'],['b_udang','udang'],['b_penyu','penyu|kura-kura'],['b_ikan','ikan(?! paus| jerung| buntal)'],['b_kambing','kambing|biri-biri'],['b_itik','itik|angsa'],['b_burung','burung'],['b_kancil','kancil|sang kancil|rusa'],['b_harimau','harimau|singa'],['b_wira','wira|adiwira']].map(([k,x])=>[k,kata(x)]),...ORG3.map(([k,r])=>[BULAT.peta(k),r]).filter(o=>!['b_kancil','b_harimau'].includes(o[0]))],TPTB=[['b_bengkel',kata('bengkel|mekanik|baiki motor|baiki kereta')],...[...TPT3].map(o=>o[0]==='pantai'?['pantai',kata('pantai|tepi laut|pasir|ombak|perahu|nelayan|memancing')]:o),['laut',kata('laut|lautan|ikan|jerung|paus|sotong|terumbu')]],KOLAM={campur:['b_acik','b_minah','b_pian','b_leha','b_boy','b_mei','b_raju','b_anita'],orang:['b_acik','b_minah','b_pian','b_leha','b_boy','b_mei','b_raju','b_anita'],haiwan:Object.keys(BULAT.HAI).filter(k=>k[0]!=='h'),laut:Object.keys(BULAT.LAUT)},NMB=(()=>{const o={};for(const k in BULAT.ORANG){if(BULAT.ORANG[k].gr||/^s_|^b_(ponti|toyol|nenek|merah|pengantin|lembaga)$/.test(k))continue;const n=BULAT.ORANG[k].n.toLowerCase().split(' ').at(-1);if(n.length>2&&!['bungkus','putih','bengkel'].includes(n))o[n]=k}return o})();
 const AKSI=[['cry','menangis|nangis|air mata|sebak|teresak'],['fall','jatuh|pengsan|rebah|tumbang'],['punch','tumbuk|bertarung|berlawan|lawan|serang|memukul'],['kick','tendang|sepak'],['block','menahan|tahan|bertahan'],['power','kuasa|marah|mengamuk|bersinar'],['scared','takut|hantu|menggigil|terkejut|menjerit|jerit|seram'],['run','lari|berlari|kejar|mengejar|bergegas|melarikan'],['dance','menari|joget'],['cheer','menang|gembira|bersorak|berjaya|hore|raikan|lulus|suka'],['jump','lompat|melompat'],['comfort','peluk|memeluk|memujuk|pujuk|menenangkan|usap'],['sad','sedih|kecewa|rindu|sakit|hilang|kehilangan|sunyi|meninggal|susah|miskin|lapar|penat|menyesal|maaf'],['sit','duduk|makan|termenung|menunggu|tunggu'],['think','fikir|berfikir|tertanya|hairan|keliru|ingat|teringat|bingung|melihat|nampak|menyedari'],['point','tunjuk|menunjuk|di sana'],['wave','lambai|melambai|selamat|hai|helo|salam|jumpa|berjumpa'],['walk','jalan|berjalan|pergi|balik|pulang|datang|menuju|mencari|cari|masuk|keluar|berangkat'],['talk','kata|berkata|cakap|bercakap|tanya|jawab|cerita|beritahu|panggil|pesan|bisik']].map(([k,x])=>[k,kata(x)]);
 const BNY=[['siren','polis|ambulans|kecemasan|bomba'],['petir','petir|kilat|ribut'],['ombakpecah','ombak|tsunami'],['percik','berenang|menyelam|percik|terjun'],['gempa','gempa|bergegar|runtuh'],['apibakar','api|terbakar|kebakaran|membakar'],['kucing','kucing'],['anjing','anjing'],['ayam','ayam|subuh'],['lembu','lembu|kerbau'],['kambing','kambing'],['gajah','gajah'],['singa','singa|harimau'],['serigala','serigala|purnama'],['burunghantu','burung hantu'],['katakbunyi','katak'],['camar','camar'],['kepak','burung|terbang|sayap'],['telefon','berdering|menelefon|panggilan|telefon'],['mesej','mesej|whatsapp|pesanan'],['locengrumah','loceng'],['ketuk','ketuk|ketukan|mengetuk'],['pintututup','menutup pintu|hempas pintu'],['kunci','kunci|mengunci'],['pintu','pintu|tingkap'],['suis','lampu'],['kacapecah','kaca|cermin|pecah|pinggan'],['goreng','goreng|menggoreng|memasak|masak'],['minum','minum|air|kopi|teh'],['jamloceng','bangun|lewat|terlajak'],['kamera','gambar|kamera|selfie'],['menaip','menaip|komputer|laptop'],['kertas','surat|buku|kertas|membaca|baca'],['motor','motor|motosikal'],['brek','brek|kemalangan|langgar|terlanggar'],['keretalalu','kereta|lori|bas|teksi'],['basikal','basikal'],['keretapi','kereta api|tren'],['roket','roket|angkasa'],['kapal','kapal|bot|feri|perahu'],['pedang','pedang|keris|parang'],['panah','panah'],['hentamkuat','tumbuk|bertarung|lawan|hentam|serang|memukul'],['letup','letup|meletup|bom'],['cas','kuasa|sakti'],['jatuh','jatuh|terjatuh|rebah|pengsan'],['gelongsor','tergelincir|licin'],['laripantas','lari|berlari|kejar|mengejar'],['lompat','lompat|melompat'],['duit','duit|wang|ringgit|rm|gaji|bayar|jual|beli'],['menang','menang|juara|berjaya|lulus'],['tepuk','tepuk|bersorak|tahniah'],['kompang','kahwin|pengantin|majlis|raya'],['kejutseram','hantu|pontianak|langsuir|pocong|lembaga'],['bisikan','bisik|berbisik|suara halus'],['nafas','takut|bersembunyi|menggigil'],['jantung','berdebar|gementar'],['biola','menangis|air mata|teresak'],['pianosedih','sedih|rindu|meninggal|pergi selamanya|kehilangan|sakit|hospital'],['cinta','cinta|sayang|peluk|memeluk|suami|isteri'],['harpa','ajaib|bermimpi|mimpi|puteri'],['kelakar2','lawak|kelakar|ketawa|gelak'],['pianogembira','gembira|senyum|tersenyum|suka|bahagia'],['terkejut','terkejut|tiba-tiba|rupanya'],['jam','jam|waktu|menunggu|tunggu'],['langkah','berjalan|jalan|melangkah|pulang|balik']].map(([k,x])=>[k,kata(x)]);
 /* setiap adegan ada kesan yang sesuai: kalau tiada perkataan sepadan, ikut suasana cerita */
@@ -6656,7 +7111,7 @@ akar=w=>w.replace(/(nya|kan|lah|kah)$/,'').replace(/^(menge|meng|meny|mem|men|be
 beza1=(a,b)=>{if(a===b)return true;if(Math.min(a.length,b.length)<5||Math.abs(a.length-b.length)>1)return false;let i=0,j=0,n=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++n>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return n+(a.length-i)+(b.length-j)<=1};
 let IDX=null,IDW=null,nC=0,nW=0;
 const idx=()=>{if(IDX&&nC===CERPEN.I.length)return IDX;nC=CERPEN.I.length;const u=new Set;return IDX=CERPEN.I.filter(x=>!u.has(x[0])&&u.add(x[0])).map(x=>({t:x[0],j:x[3],x:x[2],p:!!CERPEN.S[x[0]],a:nrm(x[0]).split(' '),b:nrm(x[2]+' '+x[1].map(k=>KN[k]).join(' ')).split(' '),c:nrm(CERPEN.S[x[0]]?.teks||'').split(' ')}))},
-rupa=k=>KA[k]?.gx==='plaza'?'Stikman 3D':/^s[kj]_/.test(k)?'Stikman 2D':/^stik/.test(k)?'Stikman 3D':/^s_/.test(k)?'Stikman 2D':/^k_/.test(k)?'Kampung 2D':BULAT.ada(k)?'2D':'3D',
+rupa=k=>KA[k]?.a?.stick&&KA[k].a.hn?'Stikman 3D':BULAT.ORANG[k]?.a.st&&k[0]==='h'?'Stikman 2D':KA[k]?.gx==='plaza'?'Stikman 3D':/^s[kj]_/.test(k)?'Stikman 2D':/^stik/.test(k)?'Stikman 3D':/^s_/.test(k)?'Stikman 2D':/^k_/.test(k)?'Kampung 2D':BULAT.ada(k)?'2D':'3D',
 idw=()=>{if(IDW&&nW===R3.KINDS.length)return IDW;nW=R3.KINDS.length;return IDW=R3.KINDS.filter(k=>KN[k]&&!R3.IMG[k]&&k!=='__uji').map(k=>{const s=sifat(k);return{k,n:KN[k],r:rupa(k),s,a:nrm(KN[k]).split(' '),d:nrm((KA[k]?.d||'')+' '+KN[k]+' '+(KA[k]?.g||''))}})};
 /* fahamkan permintaan: berapa, cerita atau watak, jenis, rupa dan kata kunci */
 const baca=t=>{const x=nrm(t),W=x.split(' '),n0=x.match(/\b(\d{1,2})\b/),n=Math.min(20,Math.max(1,n0?+n0[1]:/dua puluh/.test(x)?20:ANG[W.find(w=>ANG[w]&&w!=='satu')]||0))*(n0||W.some(w=>ANG[w]&&w!=='satu')?1:0),
@@ -6676,7 +7131,7 @@ const butir=(d,t)=>d.append(el('p',{textContent:t}));
 const kadCerita=c=>{const v=el('button',{type:'button',className:'go',textContent:'Buat video'}),b=el('button',{type:'button',textContent:c.p?'Baca':'Guna idea ini'}),ig=el('img',{className:'crg',alt:'',width:264,height:190}),k=el('div',{className:'gmk1'},(setTimeout(()=>lukisJ(ig,'c:'+c.t,()=>adeganC(CERPEN.I.find(y=>y[0]===c.t)||[c.t,[],'',c.j])),0),ig),el('b',{textContent:c.t}),el('small',{textContent:c.j+(c.p?', cerita penuh':', idea pendek')}),el('p',{textContent:c.x}),el('div',{className:'gmkb'},v,b));
  v.onclick=()=>{$('gmD').close();buatVideo(c.t)};b.onclick=()=>{if(!c.p){$('gmD').close();guna(c.t);$('idea').scrollIntoView({behavior:'smooth',block:'center'});return}const a=k.querySelector('.gmpt');if(a){a.remove();b.textContent='Baca'}else{k.append(el('p',{className:'gmpt',textContent:CERPEN.S[c.t].teks||CERPEN.S[c.t].scenes.map(s=>s.say).join('\n')}));b.textContent='Tutup cerita'}};return k};
 /* guna watak: gaya ditukar kepada gaya yang boleh melukis watak itu */
-const gayaW=k=>{const r=rupa(k),kini=ahli();if(kini.includes(k)||hantuG().includes(k))return sty;return r==='Stikman 3D'?'stik3':r==='Stikman 2D'?'stik':r==='Kampung 2D'?'kg':r==='2D'?'r2':d2(sty)||sty==='stik3'?'k3':sty};
+const gayaW=k=>{const r=rupa(k),kini=ahli();if(kini.includes(k)||hantuG().includes(k))return sty;const gh=Object.keys(HANTUGAYA).find(g=>STY[g]&&HANTUGAYA[g].includes(k));if(gh)return gh;return r==='Stikman 3D'?'stik3':r==='Stikman 2D'?'stik':r==='Kampung 2D'?'kg':r==='2D'?'r2':d2(sty)||sty==='stik3'?'k3':sty};
 const gunaW=k=>{const g=gayaW(k),tukar=g!==sty;if(tukar)pilihGaya(g);const m=pkSendiri?pk.filter(x=>BULAT.ada(x)===BULAT.ada(k)):[];pk=m.includes(k)?m:[...m.slice(-4),k];pkSendiri=1;const s=sifat(k);let sr=false;if(s.n&&!seramK()){$('kind').value='Seram';keep();sr=true}showPk();return(tukar?'Gaya ditukar kepada '+STY[g][0]+'. ':'')+(sr?'Jenis cerita ditukar kepada Seram. ':'')+'Watak dipilih: '+pk.map(x=>KN[x]).join(', ')+'.'};
 const jubin=(L,kt)=>el('div',{className:'gmw'},...L.map(({w})=>{const im=el('img',{alt:'',width:150,height:172}),b=el('button',{type:'button'},im,el('b',{textContent:w.n}),el('small',{textContent:w.r}));setTimeout(()=>{try{im.src=face3(w.k)}catch{}},0);b.onclick=()=>{kt.textContent=gunaW(w.k);kt.hidden=false;b.setAttribute('aria-pressed','true')};return b}));
 /* senarai yang boleh disambung tanpa had */
