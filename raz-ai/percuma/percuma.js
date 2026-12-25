@@ -53,7 +53,7 @@ async function space(A,api,data,kt){
  try{for(;;){const{done,value}=await rd.read();if(value)b+=de.decode(value,{stream:true});let i;while((i=b.indexOf('\n'))>=0){const l=b.slice(0,i).trim();b=b.slice(i+1);if(!l.startsWith('data:'))continue;const m=JSON.parse(l.slice(5));
    if(m.msg==='estimation'&&kt&&m.rank>0)kira(kt+', giliran ke-'+(m.rank+1));else if(m.msg==='process_starts'&&kt)kira(kt);
    else if(m.msg==='process_completed'){if(m.success)return m.output.data;const o=m.output||{},x=[o.title,o.error].filter(Boolean).join(': ').replace(/<[^>]*>/g,' ')||'ralat tanpa butiran';throw /quota|exceeded/i.test(x)?new Had(x):Error(x)}
-   else if(m.msg==='unexpected_error')throw Error(m.message||'ralat pelayan')}}
+   else if(m.msg==='unexpected_error')throw Error(m.message||'ralat pelayan')}
   if(done)throw Error('terputus')}}finally{rd.cancel().catch(()=>{})}}
 async function ambil(A,o){const f=o?.video||o,p=f?.path;if(!p&&!f?.url)throw Error('tiada fail');const r=await fetch(f.url||A+'/gradio_api/file='+p);if(!r.ok)throw Error('fail '+r.status);return r.blob()}
 async function hantar(A,blob){const f=new FormData;f.append('files',blob,'gambar.jpg');const r=await fetch(A+'/gradio_api/upload',{method:'POST',body:f});if(!r.ok)throw Error('muat naik '+r.status);return{path:(await r.json())[0],orig_name:'gambar.jpg',mime_type:'image/jpeg',meta:{_type:'gradio.FileData'}}}
