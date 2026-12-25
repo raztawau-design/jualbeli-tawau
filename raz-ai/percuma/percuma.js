@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=i=>document.getElementById(i),tidur=m=>new Promise(r=>setTimeout(r,m));
-let buka=true;
+let buka=false;try{buka=sessionStorage.razfolder==='1'}catch{}
 if(!buka){$('pintu').hidden=false;return}
 $('isi').hidden=false;
 const GAYA=[['Kartun 3D','cute 3D animated cartoon film style, soft lighting, detailed'],['Anime','original anime style, vibrant colours, clean line art'],['Cat air','soft watercolour storybook illustration'],['Tanah liat','clay stop-motion style, handmade texture'],['Komik','colourful comic book illustration, bold ink lines'],['Seram','spooky moody cartoon style, misty night, dramatic light'],['Pemandangan','beautiful realistic landscape, cinematic light, highly detailed']];
