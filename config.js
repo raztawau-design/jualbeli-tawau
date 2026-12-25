@@ -9,6 +9,7 @@ window.JB_CONFIG = {
     messagingSenderId: "711004001352",
     appId: "1:711004001352:web:2aff6e1a08d360d88c747d"
   },
-  adminEmail: "",
+  // ID akaun admin (bukan e-mel), supaya e-mel pemilik tidak kelihatan di sini.
+  adminUid: "3MrBi2iblxdOzhOlrnDbKUFDl212",
   adminWhatsApp: "0138655364"
 };

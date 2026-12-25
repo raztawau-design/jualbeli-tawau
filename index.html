@@ -1030,7 +1030,7 @@ const ago = t => { if (!t) return ''; const m = Math.floor((Date.now() - t) / 60
 const img = u => typeof u === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u) ? u : '';
 const phoneWa = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '6' + d; else if (d.startsWith('1')) d = '60' + d; return d.length >= 10 ? d : ''; };
 const byNew = (a, b) => (b.createdAt || 0) - (a.createdAt || 0);
-const isAdmin = () => !!(S.me && CFG.adminEmail && S.me.email && S.me.email.toLowerCase() === String(CFG.adminEmail).toLowerCase());
+const isAdmin = () => !!(S.me && CFG.adminUid && S.me.uid === CFG.adminUid) || !!(S.me && CFG.adminEmail && S.me.email && S.me.email.toLowerCase() === String(CFG.adminEmail).toLowerCase());
 const canAdmin = () => !!(S.api && S.me && (S.api.live ? isAdmin() : true));
 const canEdit = it => !!(S.me && !it.sample && (it.uid === S.me.uid || isAdmin()));
 const areaSrc = a => img(S.areaPh[a]) || areaArt(a);
