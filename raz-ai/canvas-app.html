@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raz Ai Gambar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color:#ffeee6;font:16px/1.45 Figtree,system-ui,sans-serif;background:repeating-linear-gradient(90deg,#2a050c 0 16px,#4d0a17 34px 48px,#2a050c 66px) fixed}
+main{max-width:640px;margin:auto;padding:14px 12px 40px;display:grid;gap:14px}
+.atas{display:flex;justify-content:space-between;align-items:center;gap:10px}.atas b{font:400 21px "Bowlby One",sans-serif;color:#ffd23f}.atas span{background:#1b0408;border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600}.atas i{font-style:normal;color:#ffd23f;font-weight:800}
+.wira{border-radius:22px;text-align:center;padding:40px 16px;background:radial-gradient(circle at 50% 0,#c8203a,#6d0c1d 70%);position:relative;overflow:hidden}
+.wira::before,.wira::after{content:"";position:absolute;left:0;right:0;height:13px;background:repeating-linear-gradient(90deg,transparent 0 12px,#ffe9dd 12px 32px,transparent 32px 44px);opacity:.75}.wira::before{top:9px}.wira::after{bottom:9px}
+.wira h1{font:400 40px/1.05 "Bowlby One",sans-serif;color:#ffd23f;margin:0 0 8px}.wira p{margin:0;font-weight:600;font-size:17px}.wira q{display:block;margin:14px auto 0;max-width:330px;background:#0005;border-radius:12px;padding:10px 14px;font-size:14.5px}
+.kad{background:#1b0408;border:1px solid #7a2433;border-radius:20px;padding:14px;display:grid;gap:12px}
+textarea,input[type=number]{width:100%;font:16px/1.45 Figtree,sans-serif;color:#fff;background:#2c0911;border:1px solid #7a2433;border-radius:14px;padding:12px}textarea{resize:vertical}::placeholder{color:#d9a6a6}
+button,.f{font:600 16px Figtree,sans-serif;color:#ffeee6;background:#3d0e18;border:1px solid #7a2433;border-radius:13px;min-height:46px;padding:9px 15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:disabled{opacity:.45}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}[aria-pressed=true]{background:#ffd23f;color:#2b0910;border-color:#ffd23f;font-weight:800}
+.go{background:#ffd23f;color:#2b0910;font-size:19px;font-weight:800;min-height:56px;padding:0 26px;flex:1 1 170px}.s{font-size:14px;color:#e9bdb6}.f input{position:absolute;opacity:0;width:1px;height:1px}
+#rj{display:flex;gap:8px}#rj img{width:60px;height:60px;object-fit:cover;border-radius:10px;display:block}#rj button{padding:0;border:0;min-height:0;position:relative}
+#bar{height:10px;border-radius:9px;background:#3d0e18;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#ffd23f;transition:width .4s}
+#hs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g{background:#1b0408;border:1px solid #7a2433;border-radius:16px;overflow:hidden}.g .p{display:grid;place-items:center;background:#3d0e18;text-align:center;padding:10px;font-size:14px}.g .p.k{animation:k 1.1s infinite alternate}@keyframes k{to{background:#7a1c2d}}.g img{display:block;width:100%}.g div.t{padding:9px;display:grid;gap:8px;font-size:13.5px}.g .b button{flex:1;min-height:44px;padding:6px;font-size:14px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+@media(prefers-reduced-motion:reduce){.g .p.k{animation:none}}
+</style></head><body><main>
+<div class="atas"><b>Raz Ai</b><span><i id="n">0</i> gambar siap</span></div>
+<div class="wira"><h1>Raz Ai Gambar</h1><p>Tulis idea, gambar setiap adegan terus jadi.</p><q id="c">seorang budak berlari di sawah waktu senja</q></div>
+<div class="kad"><textarea id="t" rows="5" aria-label="Senarai gambar" placeholder="Tampal senarai daripada Raz Ai di sini. Satu baris, satu gambar."></textarea>
+<div class="b"><label class="f">📎 Foto rujukan<input id="r" type="file" accept="image/*" multiple></label><button id="sm" aria-pressed="true">Samakan antara adegan</button><button id="br">Cerita baru</button></div><div id="rj"></div>
+<div class="b" id="ns" role="group" aria-label="Saiz gambar"></div>
+<div class="b"><button class="go" id="go">Buat Gambar</button><button id="st" disabled>Hentikan</button><button id="ul" disabled>Ulangi yang belum jadi</button></div>
+<div class="b s"><span id="k">0 baris</span><label class="b">Dibuat serentak <input id="sr" type="number" min="1" max="8" value="6" style="width:74px"></label></div>
+<details><summary>Gaya dan watak</summary><textarea id="gy" rows="3" aria-label="Gaya dan watak" placeholder="Gaya lukisan dan rupa watak untuk semua gambar"></textarea></details></div>
+<div class="kad" id="pr" hidden><b id="ps" role="status"></b><div id="bar"><i></i></div><button class="go" id="zp" hidden>Muat turun semua (ZIP)</button><span class="s">Jangan tutup halaman ini semasa gambar dibuat.</span></div>
+<div id="hs"></div></main>
+<script>
+/* GANTI ISI FUNGSI INI SAHAJA: panggil model gambar Gemini yang disediakan dalam Canvas.
+   arahan = teks, rujukan = senarai data URL (boleh kosong), nisbah = "9:16" dan sebagainya.
+   Pulangkan satu data URL gambar. Jika gagal, throw Error dengan kod status dalam mesejnya. */
+async function janaGambar(arahan, rujukan, nisbah) {
+  throw new Error("belum disambung");
+}
+/* JANGAN UBAH APA-APA DI BAWAH INI */
+const $=i=>document.getElementById(i),tidur=m=>new Promise(r=>setTimeout(r,m)),N=["16:9","4:3","1:1","3:4","9:16"];
+let nis="9:16",ruj=[],L=[],jalan=false,henti=false,sama=true,had=0;
+const papN=()=>$("ns").replaceChildren(...N.map(n=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",n===nis);b.onclick=()=>{nis=n;papN()};return b}));papN();
+function baca(){const o=[];for(let x of $("t").value.split("\n")){x=x.trim();if(!x)continue;let m;if(m=x.match(/^NISBAH:\s*(\d+:\d+)/i)){if(N.includes(m[1])){nis=m[1];papN()}}else if(m=x.match(/^GAYA:\s*(.+)/i))$("gy").value=m[1];else o.push(x.replace(/^\d+[.)]\s*/,""))}return o}
+$("t").oninput=()=>$("k").textContent=baca().length+" baris";
+const kecil=f=>new Promise((r,j)=>{const i=new Image;i.onload=()=>{const k=Math.min(1,1024/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.9))};i.onerror=j;i.src=typeof f==="string"?f:URL.createObjectURL(f)});
+const papR=()=>$("rj").replaceChildren(...ruj.map((u,i)=>{const b=document.createElement("button"),g=new Image;g.src=u;g.alt="Tekan untuk buang foto rujukan";b.append(g);b.onclick=()=>{ruj.splice(i,1);papR()};return b}));
+$("r").onchange=async e=>{for(const f of [...e.target.files].slice(0,3))try{ruj.push(await kecil(f))}catch{}ruj=ruj.slice(-3);e.target.value="";papR()};
+$("sm").onclick=()=>{sama=!sama;$("sm").setAttribute("aria-pressed",sama)};
+$("br").onclick=()=>{if(jalan)return;L=[];ruj=[];$("t").value=$("gy").value="";$("k").textContent="0 baris";papR();papar()};
+const nama=i=>String(i+1).padStart(2,"0")+".png";
+function muat(u,n){const a=document.createElement("a");a.href=u;a.download=n;document.body.append(a);a.click();a.remove()}
+function papar(){const s=L.filter(x=>x.u).length,g=L.filter(x=>x.s==="gagal").length;$("n").textContent=s;$("pr").hidden=!L.length;$("ps").textContent=jalan?"Membuat gambar, "+s+" daripada "+L.length+" siap":s+" daripada "+L.length+" siap"+(g?", "+g+" belum jadi":"");$("bar").firstChild.style.width=(L.length?s/L.length*100:0)+"%";$("zp").hidden=!s||jalan;$("go").disabled=jalan;$("st").disabled=!jalan;$("ul").disabled=jalan||!L.some(x=>!x.u);
+ L.forEach((x,i)=>{const kn=x.s+(x.u||"").length;if(x.k===kn&&x.e)return;x.k=kn;const e=document.createElement("div");e.className="g";if(x.u){const m=new Image;m.src=x.u;m.alt=x.t;e.append(m)}else{const p=document.createElement("div");p.className="p"+(x.s==="buat"?" k":"");p.style.aspectRatio=nis.replace(":","/");p.textContent=x.s==="buat"?"Melukis...":x.s==="gagal"?"Belum jadi":"Menunggu";e.append(p)}
+  const t=document.createElement("div"),q=document.createElement("span"),b=document.createElement("div"),u=document.createElement("button");t.className="t";q.textContent=(i+1)+". "+x.t.slice(0,90);b.className="b";u.textContent="Ubah";u.onclick=()=>ubah(x,t);b.append(u);if(x.u){const d=document.createElement("button");d.textContent="Simpan";d.onclick=()=>muat(x.u,nama(i));b.append(d)}t.append(q,b);e.append(t);x.e?x.e.replaceWith(e):$("hs").append(e);x.e=e});if(!L.length)$("hs").replaceChildren()}
+function ubah(x,t){const a=document.createElement("textarea"),b=document.createElement("button");a.value=x.t;a.rows=4;b.textContent="Lukis semula";b.className="go";b.onclick=()=>{x.t=a.value.trim()||x.t;x.u="";x.s="tunggu";papar();mula([x])};t.replaceChildren(a,b);a.focus()}
+async function satu(x){x.s="buat";papar();const utama=sama&&L.find(y=>y.u&&y!==x);const R=[...ruj,...(utama?[utama.ref||(utama.ref=await kecil(utama.u))]:[])];const p=x.t+"\n"+$("gy").value+(R.length?"\nUse the attached reference image(s) only to keep the same character design and art style. Draw a new scene as described.":"")+"\nAspect ratio "+nis+". No text, no logo.";
+ for(let c=0;c<4&&!henti;c++){try{while(Date.now()<had&&!henti)await tidur(400);x.u=await janaGambar(p,R,nis);if(!x.u)throw Error("kosong");x.s="siap";papar();return}catch(e){console.warn(e);if(/429|quota|exhaust|503|overload/i.test(e.message||""))had=Date.now()+6000*(c+1);else await tidur(900*(c+1))}}x.s="gagal";papar()}
+async function mula(K){if(jalan)return tambah.push(...K);jalan=true;henti=false;papar();const q=[...K];if(sama&&!ruj.length&&!L.some(x=>x.u)&&q.length>1)await satu(q.shift());const n=Math.max(1,Math.min(8,+$("sr").value||6));await Promise.all(Array.from({length:n},async()=>{let x;while(!henti&&(x=q.shift()||tambah.shift()))await satu(x)}));jalan=false;for(const x of L)if(x.s!=="siap"&&!x.u)x.s="gagal";papar();if(tambah.length&&!henti)mula(tambah.splice(0))}
+const tambah=[];
+$("go").onclick=()=>{const b=baca();if(!b.length){$("t").focus();$("k").textContent="Tampal atau tulis senarai dahulu";return}L=b.map(t=>({t,s:"tunggu",u:""}));$("hs").replaceChildren();papar();$("pr").scrollIntoView({behavior:"smooth"});mula(L)};
+$("st").onclick=()=>{henti=true;$("ps").textContent="Menghentikan..."};$("ul").onclick=()=>mula(L.filter(x=>!x.u));
+/* ZIP ringkas tanpa pustaka luar */
+const J=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0});
+$("zp").onclick=()=>{const F=[],D=[];let o=0;L.forEach((x,i)=>{if(!x.u)return;const s=atob(x.u.split(",")[1]),d=Uint8Array.from(s,c=>c.charCodeAt(0)),nm=new TextEncoder().encode(nama(i));let c=-1;for(const v of d)c=J[(c^v)&255]^c>>>8;c=(c^-1)>>>0;const h=(sig,z)=>{const b=new DataView(new ArrayBuffer(z?46:30)),k=z?2:0;b.setUint32(0,sig,true);if(z)b.setUint16(4,20,true);b.setUint16(4+k,20,true);b.setUint32(14+k,c,true);b.setUint32(18+k,d.length,true);b.setUint32(22+k,d.length,true);b.setUint16(26+k,nm.length,true);if(z)b.setUint32(42,o,true);return b.buffer};F.push(h(0x04034b50),nm,d);D.push(h(0x02014b50,1),nm);o+=30+nm.length+d.length});const n=D.length/2,z=D.reduce((a,b)=>a+(b.byteLength||b.length),0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,n,true);e.setUint16(10,n,true);e.setUint32(12,z,true);e.setUint32(16,o,true);const u=URL.createObjectURL(new Blob([...F,...D,e.buffer],{type:"application/zip"}));muat(u,"raz-ai-gambar.zip")};
+const C=["seorang budak berlari di sawah waktu senja","kucing oren memakai songkok di tepi pantai","nenek menjual kuih di pasar pagi"];let ci=0;setInterval(()=>$("c").textContent=C[++ci%C.length],4000);
+</script></body></html>
