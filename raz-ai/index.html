@@ -7130,7 +7130,7 @@ function d2(k,o){const id='2'+k;if(m[id]!==undefined&&m[id].o===o)return m[id].b
  m[id]={o,b};return b}
 return{on:0,d3:(k,a)=>d3(k,a,window.WATAK?.[k]),d2}})();
 </script>
-<link rel="stylesheet" href="studio.css?v=4"><script src="studio-data.js?v=1"></script><script src="studio.js?v=6"></script>
+<link rel="stylesheet" href="studio.css?v=5"><script src="studio-data.js?v=1"></script><script src="studio.js?v=7"></script>
 <script>
 window.mulaApp=()=>{
 {const w=document.querySelector('#pagar canvas,#pagar img');if(w)document.getElementById('wira').prepend(w)}
@@ -8832,8 +8832,8 @@ async function salinS(b,x){const o=b.textContent;let ok=false;try{await navigato
  b.textContent=ok?'Sudah disalin':'Tekan lama teks di bawah';if(!ok){$('saiT').hidden=false;$('saiT').value=x;$('saiT').focus();$('saiT').select()}setTimeout(()=>b.textContent=o,1800)}
 $('sai').addEventListener('toggle',papar);$('saiG').onclick=e=>salinS(e.target,$('saiA').value);
 $('saiX').onclick=()=>{for(const s of P.scenes)if(s.sai){delete s.aud;delete s.sai}resound();list();changed();papar();nota('Suara AI Studio sudah dikeluarkan. Video guna suara pencerita semula.')};
-return{papar,buka(){$('work').hidden=false;$('sai').open=true;papar();setTimeout(()=>$('sai').scrollIntoView({behavior:'smooth',block:'start'}),60)}}})();
-window.SAIB=()=>SAI.buka();window.SAIP=()=>SAI.papar();$('fvoice').onchange=e=>{const f=e.target.files[0];if(f){P.voice=f;resound()}};$('novoice').onclick=()=>{delete P.voice;$('fvoice').value='';resound()};
+return{papar,semua:f=>masuk(f,S(),{textContent:'',classList:{add(){},remove(){}}}),gaya:(m,l)=>{const g=G[m]||G.ceria;return[g[0],g[3]+(BHS[l]?' Speak in '+BHS[l]+'.':'')]},buka(){$('work').hidden=false;$('sai').open=true;papar();setTimeout(()=>$('sai').scrollIntoView({behavior:'smooth',block:'start'}),60)}}})();
+window.SAIB=()=>SAI.buka();window.SAIM=f=>SAI.semua(f);window.SAIG=(m,l)=>SAI.gaya(m,l);window.SAIP=()=>SAI.papar();$('fvoice').onchange=e=>{const f=e.target.files[0];if(f){P.voice=f;resound()}};$('novoice').onclick=()=>{delete P.voice;$('fvoice').value='';resound()};
 const copy=async(b,x)=>{const o=b.textContent;try{await navigator.clipboard.writeText(x);b.textContent='Sudah disalin'}catch{b.textContent='Tekan lama pada teks untuk salin'}setTimeout(()=>b.textContent=o,1800)};
 $('cpscript').onclick=e=>copy(e.target,$('script').textContent);$('cppost').onclick=e=>copy(e.target,$('post').value);
 async function lib(){const a=((await idb('getAll'))||[]).filter(p=>p.id!=='__watak').sort((a,b)=>b.at-a.at);$('lib').replaceChildren(...(a.length?a.map(p=>{const S=p.scenes||[],th=S.find(q=>typeof q.th==='string')?.th,kini=p.id===P.id&&P.scenes.length,o=el('button',{className:'o'},th?el('img',{src:th,alt:''}):el('span',{className:'no'}),el('span',{},el('b',{textContent:p.title||'Tanpa tajuk'}),el('small',{textContent:(STY[p.style]?.[0]||'Kartun')+', '+S.length+' adegan, '+mmss(S.reduce((a,q)=>a+(+q.sec||0),0))}),el('small',{textContent:(kini?'Sedang dibuka. ':'')+'Diedit '+RW.jam(p.at)}))),sb=el('button',{type:'button',className:'go',textContent:kini?'Teruskan':'Sambung'}),d=el('button',{type:'button',textContent:'Padam'});d.setAttribute('aria-label','Padam '+(p.title||'Tanpa tajuk'));sb.onclick=o.onclick=()=>{if(!kini){load(p);persist();RW.balik()}$('dlg').close();$('work').hidden=false;note($('status'),'Video "'+(p.title||'Tanpa tajuk')+'" dibuka. Sambung edit, atau tekan Simpan video.');$('res').scrollIntoView({behavior:'smooth'})};d.onclick=()=>pastiP(d,async()=>{if(p.id===P.id){clearTimeout(sv);sv=0;P.scenes=[];load(blank())}await idb('delete',p.id,1);await RW.buang(p.id);lib()});return el('div',{},o,el('div',{className:'rwb'},sb,d))}):[el('p',{className:'soft',textContent:'Belum ada video disimpan.'})]))}
