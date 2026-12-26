@@ -6,8 +6,8 @@ const FS=`precision highp float;varying vec2 v;uniform sampler2D tx,mk;uniform f
 uniform vec4 eA[3],eB[3],mu[3],hd[3];uniform vec4 st[3];/* st: kelip, mulut, senget kepala, sudut muka */
 vec2 pus(vec2 d,float a){float c=cos(a),s=sin(a);return vec2(c*d.x+s*d.y,-s*d.x+c*d.y);}
 vec3 kelopak(vec3 c,vec2 q,vec4 e,float a,float b){if(e.z<.001||b<.02)return c;vec2 d=pus((q-e.xy)*vec2(asp,1.),a);vec2 n=d/vec2(e.z*asp,e.w);float el=length(n*vec2(1.,.9));if(el>1.25)return c;
- float yL=mix(-1.15,.55,b)+n.x*n.x*.35*(1.-b)-n.x*n.x*.18*b;float dal=1.-smoothstep(.98,1.2,el);
- vec2 s=pus(vec2(d.x*.8,e.w*1.5),-a)/vec2(asp,1.)+e.xy;vec3 kulit=texture2D(tx,s).rgb;kulit*=1.-.10*smoothstep(-1.,yL,n.y);
+ float yL=mix(-1.15,.55,b)+n.x*n.x*.35*(1.-b)-n.x*n.x*.18*b;float dal=1.-smoothstep(n.y<0.?.74:.98,1.16,el);
+ vec2 s=pus(vec2(d.x*.8,e.w*1.5),-a)/vec2(asp,1.)+e.xy;vec3 kulit=texture2D(tx,s).rgb;vec2 s2=pus(vec2(d.x*.5,-e.w*1.75),-a)/vec2(asp,1.)+e.xy;vec3 k2=texture2D(tx,s2).rgb;float t1=dot(kulit,vec3(.333)),t2=dot(k2,vec3(.333));kulit=mix(kulit,k2,.35*smoothstep(.45,.8,t2/max(t1,.01)));kulit*=mix(.86,1.,smoothstep(.4,.9,t2/max(t1,.01)));kulit*=1.-.10*smoothstep(-1.,yL,n.y);
  float atas=1.-smoothstep(yL-.06,yL+.06,n.y);c=mix(c,kulit,atas*dal);float g=exp(-pow((n.y-yL)/.10,2.))*dal*smoothstep(1.05,.75,abs(n.x));return mix(c,kulit*.28,g*.8);}
 void main(){vec2 u=(v-.5)/zm+.5;float M=texture2D(mk,clamp(u,0.,1.)).r;
  /* kamera: orang di depan bergerak lebih daripada latar */
@@ -18,8 +18,8 @@ void main(){vec2 u=(v-.5)/zm+.5;float M=texture2D(mk,clamp(u,0.,1.)).r;
  for(int i=0;i<3;i++){if(hd[i].z<.001)continue;vec2 d=(u-hd[i].xy)*vec2(asp,1.);float w=1.-smoothstep(hd[i].z*.95,hd[i].z*2.1,length(d*vec2(1.,.85)));vec2 lh=vec2(d.x,d.y-hd[i].z*1.15);vec2 r=pus(lh,st[i].z*w);u+=(r-lh)/vec2(asp,1.);}
  float buka[3];float gb=0.;vec3 dlm=vec3(0.);
  for(int i=0;i<3;i++){if(mu[i].z<.001||st[i].y<.02)continue;float a=st[i].w;vec2 d=pus((u-mu[i].xy)*vec2(asp,1.),a);float R=mu[i].z*asp,B=st[i].y*R*.62;
-  float lb=1.-smoothstep(R*1.15,R*2.0,abs(d.x));float bw=1.-smoothstep(R*1.2,R*2.6,max(d.y,0.));
-  float tepi=sqrt(max(0.,1.-pow(d.x/(R*.92),2.)));float a0=-B*.18*tepi,b0=B*.82*tepi;
+  float bw=1.-smoothstep(R*1.2,R*2.6,max(d.y,0.));
+  float tepi=sqrt(max(0.,1.-pow(d.x/(R*.92),2.)));float lb=tepi;float a0=-B*.18*tepi,b0=B*.82*tepi;
   float dalam=step(.001,tepi)*smoothstep(a0-.0025,a0+.0015,d.y)*(1.-smoothstep(b0-.0015,b0+.0025,d.y));
   if(dalam>0.){float yy=(d.y-a0)/max(b0-a0,.0005);vec3 k=mix(vec3(.17,.03,.04),vec3(.62,.2,.2),smoothstep(.55,.95,yy)*(1.-smoothstep(.3,.95,abs(d.x)/R)));k=mix(vec3(.93,.9,.87),k,smoothstep(.12,.2,yy+abs(d.x)/R*.12)*1.0);dlm=mix(dlm,k,dalam);gb=max(gb,dalam*smoothstep(.08,.24,st[i].y));}
   float sy=d.y>0.?min(d.y,B*.82*lb)*bw:max(d.y,-B*.18*lb)*(1.-smoothstep(R*.3,R*1.1,-d.y));
