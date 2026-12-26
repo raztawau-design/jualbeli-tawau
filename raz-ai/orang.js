@@ -2,7 +2,7 @@
    Skrip dibaca di sini; hanya gerakan yang dikenali dalam kamus dihantar. */
 window.ORANG=(()=>{'use strict';
 const LTX='https://lightricks-ltx-2-5.hf.space',WAN='https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space';
-const JAGA=' Keep the same person, face, clothes and place. Fully clothed, family friendly. Natural realistic body motion, camera follows smoothly. No text.';
+const JAGA=' Keep the same person, face, clothes and place. Fully clothed, family friendly. Natural realistic body motion, camera follows smoothly. No text. Silent video: no voice, no music, no sound.';
 /* kamus gerakan: [nama, ayat Inggeris untuk AI, perkataan dalam skrip (Melayu, Indonesia, Inggeris)] */
 const AKSI={
  jalan:['Berjalan','walks forward naturally with full walking steps, legs stepping one after the other, arms swinging','(?:ber)?jalan(?:-jalan| kaki)?|melangkah|mara|menghampiri|mendekat\\w*|datang|pergi|beredar|masuk|keluar|walk\\w*'],
@@ -75,7 +75,11 @@ async function space(A,api,data,kt,sg){
    else if(m.msg==='process_completed'){if(m.success)return m.output.data;const o=m.output||{},x=[o.title,o.error].filter(Boolean).join(': ').replace(/<[^>]*>/g,' ')||'ralat tanpa butiran';throw /quota|exceeded/i.test(x)?new Had(x):Error(x)}
    else if(m.msg==='unexpected_error')throw Error(m.message||'ralat pelayan')}
   if(done)throw Error('terputus')}}finally{rd.cancel().catch(()=>{})}}
-async function ambil(A,o){const f=o?.video||o,p=f?.path;if(!p&&!f?.url)throw Error('tiada fail');const r=await fetch(f.url||A+'/gradio_api/file='+p);if(!r.ok)throw Error('fail '+r.status);const b=await r.blob();return b.type.startsWith('video')?b:new Blob([b],{type:'video/mp4'})}
+/* buang trek suara: kotak 'trak' suara dalam MP4 ditukar menjadi 'free', dan data gambar tidak disentuh */
+function bisu(buf){const b=new Uint8Array(buf),d=new DataView(b.buffer,b.byteOffset,b.length),nama=i=>String.fromCharCode(b[i+4],b[i+5],b[i+6],b[i+7]),
+ anak=(a,z)=>{const L=[];for(let i=a;i+8<=z;){let n=d.getUint32(i),k=8;if(n===1){n=d.getUint32(i+8)*4294967296+d.getUint32(i+12);k=16}else if(n===0)n=z-i;if(n<k||i+n>z)break;L.push({i,t:nama(i),a:i+k,z:i+n});i+=n}return L},cari=(x,t)=>anak(x.a,x.z).find(y=>y.t===t);
+ let n=0;for(const m of anak(0,b.length).filter(x=>x.t==='moov'))for(const k of anak(m.a,m.z).filter(x=>x.t==='trak')){const md=cari(k,'mdia'),h=md&&cari(md,'hdlr');if(h&&String.fromCharCode(...b.subarray(h.a+8,h.a+12))==='soun'){b.set([102,114,101,101],k.i+4);n++}}return n}
+async function ambil(A,o){const f=o?.video||o,p=f?.path;if(!p&&!f?.url)throw Error('tiada fail');const r=await fetch(f.url||A+'/gradio_api/file='+p);if(!r.ok)throw Error('fail '+r.status);const b=await r.blob(),u=await b.arrayBuffer();try{bisu(u)}catch(e){console.warn('bisu',e)}return new Blob([u],{type:b.type.startsWith('video')?b.type:'video/mp4'})}
 async function hantar(A,blob,sg){const f=new FormData;f.append('files',blob,'gambar.jpg');const r=await fetch(A+'/gradio_api/upload',{method:'POST',body:f,signal:sg});if(!r.ok)throw Error('muat naik '+r.status);return{path:(await r.json())[0],orig_name:'gambar.jpg',mime_type:'image/jpeg',meta:{_type:'gradio.FileData'}}}
 /* gambar dijadikan JPEG pada saiz yang enjin terima */
 async function sedia(blob){const u=URL.createObjectURL(blob),i=new Image;i.src=u;try{await i.decode();const r=i.naturalWidth/i.naturalHeight,[W,H]=r>1.2?[1024,576]:r<.83?[576,1024]:[768,768],c=document.createElement('canvas');c.width=W;c.height=H;const k=Math.max(W/i.naturalWidth,H/i.naturalHeight),a=i.naturalWidth*k,b=i.naturalHeight*k;c.getContext('2d').drawImage(i,(W-a)/2,(H-b)/2,a,b);return{W,H,blob:await new Promise(q=>c.toBlob(q,'image/jpeg',.92))}}finally{URL.revokeObjectURL(u)}}
@@ -86,4 +90,4 @@ async function jana(gambar,skrip,kt=()=>{},sg){const B=baca(skrip),saat=B.saat;i
  catch(e){if(sg?.aborted)throw e;console.warn('ltx',e);if(e instanceof Had)had=e;api.ralat=String(e.message||e)}
  try{kt('Mencuba enjin kedua');return{blob:await ambil(WAN,(await space(WAN,'generate_video',[await hantar(WAN,g.blob,sg),p,4,NEG,saat,1,1,42,true],kt,sg))[0]),enjin:'Wan'}}
  catch(e){if(sg?.aborted)throw e;console.warn('wan',e);api.ralat+=' | '+String(e.message||e);throw had||e}}
-const api={AKSI,Had,baca,jana,ralat:''};return api})();
+const api={AKSI,Had,baca,bisu,jana,ralat:''};return api})();
