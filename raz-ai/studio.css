@@ -37,3 +37,12 @@
 .ztgk{display:grid;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px}.ztgk h4,.ztgk p{margin:0}
 
 .ztsk{display:grid;gap:8px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:10px;padding:10px 12px;margin:0 0 10px;color:var(--ink)}.ztsk p{margin:0!important;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.ztsk b{font-size:14.5px}.ztsk button{min-height:46px;width:100%}
+/* ---------- susunan kemas ---------- */
+.row.dua{align-items:stretch}.row.dua>button,.row.dua>.file{font-size:15px;line-height:1.2;padding:9px 8px;border-radius:12px}.row.dua>[data-logo]::before{margin-inline-end:.4em}
+.row.dua.urus>:last-child{grid-column:auto}.row.dua.urus>:first-child{min-height:54px;font-size:16.5px}
+#ztG .zstr .row{align-items:stretch}#ztG .zstr .row [data-logo]{flex-direction:column;gap:5px;font-size:13.5px;line-height:1.2;padding:9px 6px;border-radius:12px}#ztG .zstr .row [data-logo]::before{margin:0;width:20px;height:20px}
+#ztG>summary{padding-block:8px}#ztGm:not(:empty){margin:0 0 12px}#ztG .ztsk{margin-bottom:10px}
+.zstk>.row>button.go,.zstk>.row>button:not([aria-pressed]):not(#ztGa):not(#ztTb){flex:1 1 150px;min-height:50px}
+#newp{width:100%;min-height:52px}.rwb button{border-radius:12px}
+.sc>button[aria-expanded]>span:last-child{flex:none;align-self:center;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;font-weight:600}
+#ztGb{margin-top:-20px}
