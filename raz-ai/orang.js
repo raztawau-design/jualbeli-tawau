@@ -27,11 +27,11 @@ const AKSI={
  takut:['Takut','looks frightened, eyes wide, body tense and stepping back','(?:ke)?takut(?:an)?|gerun|scared|afraid'],
  kejut:['Terkejut','suddenly looks surprised, eyes wide, mouth open','terkejut|kaget|terperanjat|surprised'],
  fikir:['Berfikir','thinks, one hand on the chin, eyes looking up','(?:ber)?fikir|berpikir|pikir|termenung|think\\w*'],
- kiri:['Toleh kiri','turns the head to the left','(?:me)?(?:n?toleh|pandang|mandang|lihat)\\w* (?:ke )?(?:sebelah )?kiri|ke kiri'],
- kanan:['Toleh kanan','turns the head to the right','(?:me)?(?:n?toleh|pandang|mandang|lihat)\\w* (?:ke )?(?:sebelah )?kanan|ke kanan'],
- belakang:['Toleh belakang','looks back over the shoulder','(?:me)?(?:n?toleh|pandang|mandang|lihat)\\w* (?:ke )?belakang'],
+ kiri:['Toleh kiri','turns the head to the left','(?:me)?(?:[nt]oleh|pandang|mandang|lihat)\\w* (?:ke )?(?:sebelah )?kiri|ke kiri'],
+ kanan:['Toleh kanan','turns the head to the right','(?:me)?(?:[nt]oleh|pandang|mandang|lihat)\\w* (?:ke )?(?:sebelah )?kanan|ke kanan'],
+ belakang:['Toleh belakang','looks back over the shoulder','(?:me)?(?:[nt]oleh|pandang|mandang|lihat)\\w* (?:ke )?belakang'],
  atas:['Pandang atas','slowly looks up','(?:me)?(?:mandang|pandang|lihat|dongak|ndongak)\\w* (?:ke )?(?:atas|langit)|mendongak|dongak|look up'],
- toleh:['Toleh','turns the head and looks around','(?:me)?n?toleh|berpaling|menengok|melihat|memandang|pandang|look around'],
+ toleh:['Toleh','turns the head and looks around','(?:me)?[nt]oleh|berpaling|menengok|melihat|memandang|pandang|look around'],
  angguk:['Angguk','nods the head','(?:meng)?angguk\\w*|nod|nods'],
  geleng:['Geleng','shakes the head','(?:meng)?geleng\\w*'],
  tunduk:['Tunduk','lowers the head','(?:me)?nunduk|tunduk'],
@@ -60,7 +60,19 @@ function baca(teks){let t=' '+String(teks||'').replace(/\s+/g,' ')+' ',dialog=fa
   if(L.some(x=>x.k===h.k))continue;h.sama=!!z&&/(sambil|seraya|serta|while|dan)\s/i.test(t.slice(z.b,h.a))&&!/[.!?;]|kemudian|lepas|lalu|selepas/i.test(t.slice(z.b,h.a));L.push(h)}
  const G=L.slice(0,5),nama=G.map((h,i)=>(i?(h.sama?' sambil ':', kemudian '):'')+(i?AKSI[h.k][0].toLowerCase():AKSI[h.k][0])).join('');
  const p=G.length?'The person in the picture '+G.map((h,i)=>(i?(h.sama?' while at the same time the person ':'. Then the person '):'')+AKSI[h.k][1]).join('')+'.':'';
- const n=G.filter(h=>!h.sama).length;return{n:G.length,lebih:L.slice(5).map(h=>AKSI[h.k][0]),nama,p,saat:n<2?3:n<3?4:5}}
+ const n=G.filter(h=>!h.sama).length;return{n:G.length,G:G.map(h=>({k:h.k,sama:!!h.sama})),semua:L.map(h=>({k:h.k,sama:!!h.sama})),lebih:L.slice(5).map(h=>AKSI[h.k][0]),nama,p,saat:n<2?3:n<3?4:5}}
+/* Karang skrip gerakan daripada cerita. Satu hasil untuk satu klip. Berjalan dalam telefon, tiada had. */
+const sebut=k=>({kerja:'bekerja',telefon:'menelefon',kiri:'menoleh ke kiri',kanan:'menoleh ke kanan',belakang:'menoleh ke belakang',atas:'memandang ke atas',toleh:'menoleh',angguk:'mengangguk',geleng:'menggeleng',lambai:'melambai'}[k]||AKSI[k][0].toLowerCase()),
+ tulisG=L=>'Dia '+L.map((h,i)=>(i?(h.sama?' sambil ':', kemudian '):'')+sebut(h.k)).join('')+'.';
+const RASA=[[/rindu|hilang|mati|meninggal|pergi selama|sakit|miskin|sendirian|kesunyian|sunyi|gagal|maaf|menyesal|lapar/i,['tunduk','sedih']],[/menang|berjaya|juara|syukur|hadiah|lulus|akhirnya|kejayaan|untung/i,['senyum','angkat']],[/gelap|misteri|bunyi|hantu|seram|bahaya|bayang|malam/i,['belakang','takut']],[/tiba-tiba|rupanya|terbongkar|rahsia/i,['kejut','toleh']],[/kenapa|mengapa|bagaimana|siapa|keliru|soalan/i,['fikir','geleng']],[/bohong|tipu|khianat|curi|bergaduh/i,['marah','geleng']],[/selamat|hai|hello|kawan|semua/i,['senyum','lambai']]],
+ BIASA=[['kelip','senyum'],['toleh','angguk'],['atas','senyum'],['cakap','angguk']],
+ IDEA=[['senyum','lambai+','cakap'],['kelip','kiri','senyum','angguk'],['jalan','cakap+','senyum'],['fikir','atas','senyum'],['cakap','tunjuk','angguk'],['tunduk','sedih','nangis'],['kejut','belakang','takut'],['ketawa','tepuk','angguk']];
+const buatL=a=>a.map((k,i)=>({k:k.replace('+',''),sama:i>0&&(k.endsWith('+'))}));
+function karang(cerita){const t=String(cerita||'').trim();if(!t)return[...IDEA].sort(()=>Math.random()-.5).slice(0,4).map(a=>({skrip:tulisG(buatL(a)),cerita:''}));
+ const A=(t.match(/(?:["“][^"”]*["”]|[^.!?\n"“])+[.!?]*|["“][^"”]*["”]/g)||[t]).map(x=>x.trim()).filter(x=>/\p{L}/u.test(x)),O=[];let kini=null,bs=0;
+ for(const a of A){let L=baca(a).semua.slice(0,5);if(!L.length){const m=RASA.find(([r])=>r.test(a));L=buatL(m?m[1]:BIASA[bs++%BIASA.length])}
+  const baru=kini?L.filter(h=>!kini.L.some(x=>x.k===h.k)):L;if(kini&&kini.L.length+baru.length<=4&&kini.n<2){baru.forEach((h,i)=>kini.L.push({k:h.k,sama:i>0&&h.sama}));kini.c+=' '+a;kini.n++}else{kini={L:L.map((h,i)=>({k:h.k,sama:i>0&&h.sama})),c:a,n:1};O.push(kini)}}
+ return O.slice(0,12).map(x=>({skrip:tulisG(x.L),cerita:x.c}))}
 class Had extends Error{}
 const TETAP={};
 async function space(A,api,data,kt,sg){
@@ -90,4 +102,4 @@ async function jana(gambar,skrip,kt=()=>{},sg){const B=baca(skrip),saat=B.saat;i
  catch(e){if(sg?.aborted)throw e;console.warn('ltx',e);if(e instanceof Had)had=e;api.ralat=String(e.message||e)}
  try{kt('Mencuba enjin kedua');return{blob:await ambil(WAN,(await space(WAN,'generate_video',[await hantar(WAN,g.blob,sg),p,4,NEG,saat,1,1,42,true],kt,sg))[0]),enjin:'Wan'}}
  catch(e){if(sg?.aborted)throw e;console.warn('wan',e);api.ralat+=' | '+String(e.message||e);throw had||e}}
-const api={AKSI,Had,baca,bisu,jana,ralat:''};return api})();
+const api={AKSI,Had,baca,karang,sebut,bisu,jana,ralat:''};return api})();
