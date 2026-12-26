@@ -4147,6 +4147,7 @@ org=(L,gaya,kata)=>gaya==='kpg3'?[['wkpg_belang','kucing'],['wkpg_jagung','ayam|
 saring=(nm,t)=>{for(const q of SM)if(penuh(t,q)){const lain=q[2]===q[0]?q[1]:q[0],i=nm.findIndex(w=>w[0]===lain);if(i>=0)nm.splice(i,1);if(!nm.some(w=>w[0]===q[2]))nm.push([q[2],t.toLowerCase().indexOf(q[2])])}};
 return{pasang,L,L2,nama,saring,org,gaya}})();
 </script>
+<script src="watak100.js?v=1"></script>
 <script>
 /* Watak 3D Asli: 44 watak 3D pemilik Raz Ai, dipaparkan daripada render asal. Rupa, warna dan baju tidak pernah diubah oleh gaya, tema atau baju raya. */
 window.ASLI3D=(()=>{
@@ -4197,12 +4198,12 @@ const D=[
 ['singa-suria','Singa Suria','l','','h',['singa','suria','singa'],'singa','lion in a red vest'],
 ['buaya-sungai','Buaya Sungai','l','','h',['buaya','sungai','buaya'],'buaya','crocodile'],
 ['burung-hantu-bijak','Burung Hantu Bijak','l','t','h',['burung','hantu\\s+bijak','bijak'],'burung hantu','wise owl with a graduation cap']];
-const IDS=[],SM=[],KATA=[];
-for(const[f,n,j,um,t,q,w,d]of D){const id='asli_'+f;IDS.push(id);SM.push([...q,id]);if(w)KATA.push([id,w]);
- A[id]={n,g:G,gx:'asli',...(t==='s'?{jn:f==='cik-kabus'?'P':'B'}:{}),d:'original 3D character, never describe or change its looks: '+d,a:{kind:'person',sp:f,...(j==='p'?{perempuan:1}:{}),...(um?{um}:{}),...(t==='h'?{bin:1}:{}),...(t==='s'?{hantuL:1}:{})}}}
+const IDS=[],SM=[],KATA=[],G100='100 Watak Baharu',D100=window.WATAK100||[],LAMA=new Set(D.map(q=>q[0]));
+for(const[f,n,j,um,t,q,w,d]of[...D,...D100]){const id='asli_'+f;IDS.push(id);SM.push([...q,id]);if(w)KATA.push([id,w]);
+ A[id]={n,g:LAMA.has(f)?G:G100,gx:'asli',...(t==='s'?{jn:f==='cik-kabus'?'P':'B'}:{}),d:'original 3D character, never describe or change its looks: '+d,a:{kind:'person',sp:f,...(j==='p'?{perempuan:1}:{}),...(um?{um}:{}),...(t==='h'?{bin:1}:{}),...(t==='s'?{hantuL:1}:{})}}}
 const SP=id=>A[id]?.a.sp;
 /* ---- helaian gerakan: dimuat hanya apabila watak dipakai ---- */
-const LAJUR=4,GB={},apung=f=>/^(cik-kabus|duyung-mutiara|ikan-sinar)$/.test(f),
+const LAJUR=4,GB={},apung=f=>/^(cik-kabus|duyung-mutiara|ikan-sinar|jerung-biru|paus-biru|lumba-lumba|sotong-kurita|ikan-karang|ikan-buntal)$/.test(f),
 P2={stand:['diri','cakap'],talk:['cakap'],wave:['lambai'],walk:['jalan'],run:['lari'],jump:['lompat'],cheer:['lompat'],power:['lompat'],dance:['menari'],point:['tunjuk'],sit:['duduk'],sad:['sedih'],cry:['sedih'],think:['fikir'],punch:['tumbuk'],block:['tumbuk'],kick:['tendang'],scared:['takut'],hit:['takut'],fall:['takut'],comfort:['cakap']},
 AH={fix:'punch',eat:'sit',drink:'talk',sleep:'sit',phone:'think',call:'talk',read:'sit',write:'sit',work:'sit',sweep:'walk',cook:'talk',carry:'walk',swim:'walk',pray:'think',hug:'comfort',laugh:'cheer',clap:'cheer',angry:'point',search:'think',pickup:'sit',give:'point',bow:'sad',sing:'dance',throw:'punch',kneel:'sit',sick:'sad',stop:'scared'};
 /* helaian gerakan berterusan: [bilangan bingkai, 1 = ulang-alik] ; hanya yang tersenarai di SIAP dipakai */
@@ -4254,7 +4255,7 @@ const muka=k=>SP(k)?'watak/'+SP(k)+'/muka2.webp':null;
 /* tanda supaya seluruh aplikasi tahu gambar watak ini tidak boleh ditukar rupa */
 function pasang(R){const c=document.createElement('canvas');c.width=60;c.height=69;for(const k of IDS)R.setImg(k,c)}
 /* ---- nama watak dalam cerita ---- */
-const L0=window.LAPAN,o={nama:L0.nama,gaya:L0.gaya,org:L0.org,saring:L0.saring},penuh=(t,q)=>new RegExp('(?<!\\p{L})'+q[0]+'\\s+'+q[1]+'(?!\\p{L})','iu').test(t),BARU=SM.slice(20).filter(q=>q[2]!=='ros');
+const L0=window.LAPAN,o={nama:L0.nama,gaya:L0.gaya,org:L0.org,saring:L0.saring},penuh=(t,q)=>new RegExp('(?<!\\p{L})'+q[0]+'\\s+'+q[1]+'(?!\\p{L})','iu').test(t),BARU=SM.slice(20,D.length).filter(q=>q[2]!=='ros');
 const ky=(q,g)=>g==='asli'?q[2]:q[1].split('\\s+').pop();
 L0.nama=(t,g)=>{const r=o.nama(t,g);for(const q of g==='asli'?SM:BARU)if(penuh(t,q)||g==='asli'&&new RegExp('(?<!\\p{L})'+q[2][0].toUpperCase()+q[2].slice(1)+'(?!\\p{L})','u').test(t))r[ky(q,g)]=q[3];return r};
 L0.gaya=t=>BARU.some(q=>penuh(t,q))?'asli':o.gaya(t);
@@ -4262,8 +4263,8 @@ let gk='';const SEBUT=KATA.map(([k,w])=>[k,new RegExp('(?<!\\p{L})(?:'+w+')(?!\\
 L0.org=(L,g,kata)=>(gk=g)==='asli'?KATA.map(([k,w])=>[k,kata('(?:'+w+')')]).concat(L):o.org(L,g,kata);
 /* nama penuh yang sudah dikenali melalui perkataan umum (contoh: naga, penyu) tidak dikira sebagai orang lain */
 L0.saring=(nm,t)=>{o.saring(nm,t);const buang=w=>{const i=nm.findIndex(x=>x[0]===w);if(i>=0)nm.splice(i,1)};for(const q of gk==='asli'?SM:BARU)if(penuh(t,q)){const w3=[q[0],...q[1].split('\\s+')],kenal=gk==='asli'&&SEBUT.some(([k,x])=>k===q[3]&&x.test(q[0]+' '+q[1].replace('\\s+',' ')));const kk=ky(q,gk);for(const w of w3)if(kenal||w!==kk)buang(w);if(!kenal&&!nm.some(w=>w[0]===kk))nm.push([kk,t.toLowerCase().indexOf(w3.join(' '))])}};
-window.HANTUGAYA.asli=['asli_cik-kabus','asli_zombi-lapar','asli_tuan-malam'];
-return{IDS,G,TG,CW,CH:CH2,SP,muat,muatBabak,bingkai,muka,pasang}})();
+window.HANTUGAYA.asli=['asli_cik-kabus','asli_zombi-lapar','asli_tuan-malam',...D100.filter(q=>q[4]==='s').map(q=>'asli_'+q[0])];
+return{IDS,G,G100,N0:D.length,TG,CW,CH:CH2,SP,muat,muatBabak,bingkai,muka,pasang}})();
 </script>
 <script>
 /* Dunia Haiwan 3D: setiap haiwan dibina daripada acuan jenisnya (kaki empat, tegak, burung, ikan, ular, serangga, laut). Reka bentuk asal Raz Ai. */
@@ -6273,7 +6274,7 @@ namaV=(k,n)=>{const g=T[k];return(g?.siluet||SETD.includes(g?.s)?DLM:LUAR)[n]?.[
 bilV=k=>{const g=T[k];return!g?0:g.siluet||SETD.includes(g.s)?DLM.length:g.s&&g.s!=='harian'?LUAR.length:0};
 /* b asas, k watak, s set, sh syot, g warna [cara, kuat, warna...], h paparan, bl kabur atas bawah, jd campuran 2D di atas 3D */
 const H2=['soft-light',.5],T={
-asli:{n:'Geng 3D Asli',d:'44 watak 3D dengan rupa asal: Awie, Lili, Naga Delima, Duyung Mutiara, ayam, ikan dan ramai lagi',c:'#ff8a3d',b:'k3',k:window.ASLI3D.IDS,q:['asli_awie-wau','asli_puteri-melur']},
+asli:{n:'Geng 3D Asli',d:window.ASLI3D.IDS.length+' watak 3D: Awie, Lili, Naga Delima, Duyung Mutiara dan 100 watak baharu, kucing, kambing, dinosaur dan ramai lagi',c:'#ff8a3d',b:'k3',k:window.ASLI3D.IDS,q:['asli_awie-wau','asli_puteri-melur']},
 lapan:{n:'Geng Lapan 3D',d:'Damak, Mira, Tok Awan, Raka, Suri, Puteri Melur, Cik Kabus dan Cef Utan',c:'#16c4cc',b:'k3',k:window.LAPAN.L,q:['wlapan_damak','wlapan_mira']},
 kpg3:{n:'Geng Kampung 3D',d:'Awie, Lili, Pak Udin, Nek Pandan, Dodo dan haiwan kampung',c:'#ffb52f',b:'k3',k:window.LAPAN.L2,q:['wkpg_awie','wkpg_lili']},
 haiwan3:{n:'Dunia Haiwan 3D',d:HAIWAN.IDS.length+' haiwan: ayam, ikan, burung, harimau, serangga dan banyak lagi',c:'#5fbf4a',b:'k3',hw:1,k:HAIWAN.IDS,q:['hw_harimau','hw_ayamjantan']},
@@ -8194,7 +8195,7 @@ Reply with only JSON: {"title":string,"post":string (caption for social media wi
 ASLI3D.pasang(R3);ASLI3D.muat([{kind:'asli_awie-wau',pose:'wave'},{kind:'asli_puteri-melur',pose:'talk'}]);
 const KA=window.WATAK||{},KN={cat:'Kucing',dog:'Anjing',rabbit:'Arnab',bear:'Beruang',fox:'Musang',mouse:'Tikus',panda:'Panda',cow:'Lembu',monkey:'Monyet',chick:'Anak ayam',frog:'Katak',dino:'Dinosaur',monster:'Raksasa comel',robot:'Robot',elephant:'Gajah',lion:'Singa',person:'Orang biasa',...Object.fromEntries(Object.entries(KA).map(([k,v])=>[k,v.n]))};
 const KND=()=>R3.KINDS.filter(k=>BULAT.ada(k)===(d2(sty)));
-const GRP=[...BULAT.GR,ASLI3D.G,'Mata bulat','Cantik','Realistik','Ciptaan saya','Budak','Dewasa','Wira','Orang','Seram','Kelakar','Stikman','Haiwan',...new Set(Object.values(KA).filter(v=>v.gx&&v.gx!=='asli').map(v=>v.g)),'Gambar saya'],grp=k=>KA[k]?.g||(k==='person'?'Orang':'Haiwan'),pt={};
+const GRP=[...BULAT.GR,ASLI3D.G,ASLI3D.G100,'Mata bulat','Cantik','Realistik','Ciptaan saya','Budak','Dewasa','Wira','Orang','Seram','Kelakar','Stikman','Haiwan',...new Set(Object.values(KA).filter(v=>v.gx&&v.gx!=='asli').map(v=>v.g)),'Gambar saya'],grp=k=>KA[k]?.g||(k==='person'?'Orang':'Haiwan'),pt={};
 const hidupW=(im,k)=>{if(ASLI3D.SP(k))return;if(KA[k]||k.length<12)HIDUP.tukar(im,150,172,(x,u)=>{const r=R3.potret(k,110,u);if(r)potong(x,r,k)})};HIDUP.sibuk(()=>!dipulih||playing||!!recd||!!gen||SN.kerja());setTimeout(()=>dipulih=true,8000);
 const potong=(x,r,k)=>KA[k]?.a?.hw&&!/gajah$|zirafah|merak|brachio|moose|unta|flamingo/.test(k)?x.drawImage(r,r.width*.18,r.height*.29,r.width*.64,r.height*.64,0,0,150,172):KA[k]?.a?.kotak?x.drawImage(r,r.width*.13,r.height*.09,r.width*.74,r.height*.74,0,0,150,172):x.drawImage(r,0,0,150,172);
 function face3(k){{const m=ASLI3D.muka(k);if(m)return pt[k]=m}if(!pt[k]){const c=document.createElement('canvas');c.width=150;c.height=172;const r=window.R3?.potret(k);if(r)potong(c.getContext('2d'),r,k);pt[k]=c.toDataURL('image/jpeg',.8)}return pt[k]}
@@ -8366,7 +8367,7 @@ let wlN=0,wlK='';const paparL=()=>{const L=senaraiLatar(),c=L.includes(bgv)?bgv:
  $('wlG').replaceChildren(...L.map(v=>{const im=el('img',{alt:'',width:170,height:150}),b=el('button',{type:'button'},im,el('span',{textContent:v==='auto_n'?'Ikut cerita':bgName(v)}));b.dataset.v=v;b.setAttribute('aria-pressed',v===c);b.onclick=()=>{bgv=v;showBg();paparL();stTuju(b)};return b}));$('wlG').scrollLeft=0;stSusun();
  (async()=>{for(const b of[...$('wlG').children]){await new Promise(r=>setTimeout(r,d2(sty)?12:34));while(nn===wlN&&(playing||recd||gen))await new Promise(r=>setTimeout(r,500));if(nn!==wlN)return;try{const v=b.dataset.v;b.firstChild.src=v==='auto_n'?thA():bgThumb(v)}catch(e){console.error(e)}}})()},
  thA=()=>{const k='auto'+sty;if(bt3[k])return bt3[k];const c=el('canvas',{width:170,height:150}),g=gambarKad(sty,.8);if(g)c.getContext('2d').drawImage(g,(g.width-g.height*170/150)/2,0,g.height*170/150,g.height,0,0,170,150);return bt3[k]=c.toDataURL('image/jpeg',.82)};
-let wgN=0,sr0=false;const kemasSeram=()=>{if(seramK()!==sr0)window.paparW?.()};const papar=()=>{const S0=sty,no=++wgN,SR=seramK(),kk=k=>S0+k+(SR&&sifat(k).n?'!':''),A=ahli(),tet=WGTET(sty),L=sty==='haiwan3'?['ayamjantan','ikanbadut','harimau','gajah','kucing','burunghantu','singa','rama','lumba','zirafah','kuda','katak','jerung','merak','kudabelang','penyu','panda','monyet','kurita','trex'].map(k=>'hw_'+(k==='rama'?'ramarama':k)):A.slice(0,30),M=pkSendiri?pk.filter(k=>KN[k]):[];sr0=SR;$('wgT').textContent=(SR?'Watak cerita hantu: ':'Watak ')+STY[sty][0];const nh=SR?A.filter(k=>hantuG().includes(k)).length:0;
+let wgN=0,sr0=false;const kemasSeram=()=>{if(seramK()!==sr0)window.paparW?.()};const papar=()=>{const S0=sty,no=++wgN,SR=seramK(),kk=k=>S0+k+(SR&&sifat(k).n?'!':''),A=ahli(),tet=WGTET(sty),L=sty==='haiwan3'?['ayamjantan','ikanbadut','harimau','gajah','kucing','burunghantu','singa','rama','lumba','zirafah','kuda','katak','jerung','merak','kudabelang','penyu','panda','monyet','kurita','trex'].map(k=>'hw_'+(k==='rama'?'ramarama':k)):sty==='asli'&&!SR?[...A.slice(0,14),...A.filter(k=>KA[k]?.g===ASLI3D.G100).slice(0,30)]:A.slice(0,30),M=pkSendiri?pk.filter(k=>KN[k]):[];sr0=SR;$('wgT').textContent=(SR?'Watak cerita hantu: ':'Watak ')+STY[sty][0];const nh=SR?A.filter(k=>hantuG().includes(k)).length:0;
  $('wgP').textContent=M.length?`${M.length} daripada 5 dipilih: ${M.map(k=>KN[k]).join(', ')}.`:SR&&nh?`${nh} hantu dan ${A.length-nh} watak lain sedia. Hantu masuk sendiri ke dalam cerita. Mahu watak tertentu? Tekan gambarnya, sehingga 5.`:tet?`${A.length} watak sudah dipilih. Awak tidak perlu pilih apa-apa, terus buat video. Mahu watak tertentu? Tekan gambarnya, sehingga 5.`:`${A.length} watak sedia. Watak dipilih sendiri ikut cerita awak. Mahu watak tertentu? Tekan gambarnya, sehingga 5.`;
  $('wgS').hidden=!M.length;$('wgL').hidden=A.length<=16;$('pkb').textContent=pk.length?'Tukar watak':A.length>16?`Lihat semua ${A.length} watak`:'Pilih watak';$('wgV').hidden=!P.scenes.length||sty===P.style;$('wgV').textContent='Tukar video sekarang ke '+STY[sty][0];
  const sl=$('wgG').scrollLeft,sg=$('wgG').dataset.g===S0+SR;$('wgG').dataset.g=S0+SR;$('wgG').replaceChildren(...L.map(k=>{const im=el('img',{alt:'',width:168,height:192}),b=el('button',{type:'button'},im,el('span',{textContent:KN[k]}));b.dataset.k=k;b.setAttribute('aria-pressed',M.length?M.includes(k):true);b.classList.toggle('malap',!!M.length&&!M.includes(k));b.onclick=()=>{const m=pkSendiri?pk:[];pk=m.includes(k)?m.filter(x=>x!==k):[...m.slice(-4),k];pkSendiri=pk.length?1:0;showPk()};if(mukaS[kk(k)])im.src=mukaS[kk(k)];return b}));$('wgG').scrollLeft=sg?sl:0;stSusun();
