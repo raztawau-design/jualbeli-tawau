@@ -52,13 +52,13 @@ const aksi=t=>(AKSI.find(a=>a[1].test(t||''))||['biasa'])[0];
 const kelip=(u,i)=>{let b=0;for(const T of[3.1,5.3]){const x=(u+i*1.37+.9)%T;if(x<.24)b=Math.max(b,Math.sin(x/.24*Math.PI))}return Math.min(1,b*1.25)};
 const cakap=u=>{const a=Math.sin(u*17.3)*.5+Math.sin(u*11.1+1)*.35+Math.sin(u*5.7)*.35;return Math.max(0,Math.min(1,.32+a*.6))};
 /* lukis satu bingkai ke kanvas c; pulangkan false jika telefon tidak menyokong */
-function lukis(c,W,H,g,s,u){if(!mula())return false;try{const e=ambil(g,s.mk),L=s.gk==='2'?.5:1,f=Math.min(1,Math.max(0,u/s.sec)),k=aksi(s.say),m=s.move;
+function lukis(c,W,H,g,s,u){if(!mula())return false;try{const e=ambil(g,s.mk),L=s.gk==='2'?.5:1,f=Math.min(1,Math.max(0,u/s.sec)),k=s.ak||aksi(s.say),m=s.move;
  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}gl.viewport(0,0,W,H);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,e.a);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,e.b);
  const S=Math.sin,o={sw:S(u*1.5)*.017,bob:S(u*2.1)*.003,br:S(u*2.4)*.013,lean:S(u*.7)*.008,trem:0};
  if(k==='jalan'){o.bob=-Math.abs(S(u*5.6))*.014+.007;o.sw=S(u*5.6)*.014;o.lean=.012*S(u*2.8)}if(k==='getar'){o.trem=S(u*47)*.0022+S(u*61)*.0014;o.sw*=.5}if(k==='gelak'){o.bob=-Math.abs(S(u*7.5))*.011+.005;o.br=S(u*15)*.007;o.sw=S(u*3.7)*.02}if(k==='sedih'){o.sw*=.6;o.br=S(u*1.7)*.015}
  let z=1.12,cx=S(u*.55)*.006,cy=S(u*.8)*.004,dz=.04;if(m==='zoom_in'){z+=.10*f;dz=.02+.09*f}else if(m==='zoom_out'){z+=.10*(1-f);dz=.11-.09*f}else if(m==='rise'){z=1.16;cy+=(.5-f)*.045}else{z=1.15;cx+=(m==='pan_right'?1:-1)*(f-.5)*.05;dz=.06}
  gl.uniform1f(U.asp,W/H);gl.uniform1f(U.zm,z);gl.uniform1f(U.dz,dz);for(const q in o)gl.uniform1f(U[q],o[q]*L);gl.uniform2f(U.cam,cx,cy);gl.uniform2f(U.kaki,e.k[0],e.k[1]);
- const A=new Float32Array(12),B=new Float32Array(12),M=new Float32Array(12),D=new Float32Array(12),T=new Float32Array(12),dg=/["“][^"”]{2,}["”]/.test(s.say||'')||s.ck;
+ const A=new Float32Array(12),B=new Float32Array(12),M=new Float32Array(12),D=new Float32Array(12),T=new Float32Array(12),dg=s.ck!==0&&(s.ck||/["“][^"”]{2,}["”]/.test(s.say||''));
  e.F.forEach((q,i)=>{A.set(q.a,i*4);B.set(q.b,i*4);M.set(q.m,i*4);D.set(q.h,i*4);const n=(k==='sedih'?.5:1)*L;T.set([kelip(u,i),dg&&i===0&&u<s.sec-.35?cakap(u):0,(S(u*1.1+i*2)*.035+S(u*2.3+i)*.016+(dg&&!i?S(u*5.1)*.014:0))*n,q.s],i*4)});
  gl.uniform4fv(U.eA,A);gl.uniform4fv(U.eB,B);gl.uniform4fv(U.mu,M);gl.uniform4fv(U.hd,D);gl.uniform4fv(U.st,T);gl.drawArrays(gl.TRIANGLES,0,3);c.drawImage(cv,0,0,W,H);return true}catch(x){console.warn('gerak',x);return false}}
 /* ---- cari muka: MediaPipe Face Landmarker (Google, sumber terbuka), berjalan dalam telefon ---- */
