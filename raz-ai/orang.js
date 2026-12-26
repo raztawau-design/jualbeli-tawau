@@ -1,18 +1,66 @@
 /* Raz Ai: Orang bergerak. Satu gambar dihantar kepada enjin AI video percuma di Hugging Face (LTX, kemudian Wan) dan pulang sebagai klip.
-   Pergerakan dipilih daripada senarai tetap sahaja. */
+   Skrip dibaca di sini; hanya gerakan yang dikenali dalam kamus dihantar. */
 window.ORANG=(()=>{'use strict';
 const LTX='https://lightricks-ltx-2-5.hf.space',WAN='https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space';
 const JAGA=' Keep the same person, face, clothes and place. Fully clothed, family friendly. Natural realistic body motion, camera follows smoothly. No text.';
+/* kamus gerakan: [nama, ayat Inggeris untuk AI, perkataan dalam skrip (Melayu, Indonesia, Inggeris)] */
 const AKSI={
- jalan:['Berjalan','The character walks forward naturally toward the camera with full walking steps: legs step one after the other, arms swing, body weight shifts.'],
- cakap:['Bercakap','The character talks to the viewer: the mouth opens and closes clearly as in speech, eyes blink, the head nods and the hands gesture naturally.'],
- jalancakap:['Berjalan sambil bercakap','The character walks forward with full natural steps, arms swinging, while talking: the mouth moves clearly as in speech.'],
- lari:['Berlari','The character runs forward with full running strides, arms pumping, hair and clothes moving.'],
- lambai:['Melambai','The character smiles, raises one hand and waves hello to the viewer.'],
- senyum:['Senyum dan toleh','The character slowly turns the head, looks at the viewer and smiles warmly, eyes blinking.'],
- sedih:['Sedih','The character looks down sadly, sighs, shoulders drop, and wipes the eyes with one hand.'],
- terkejut:['Terkejut','The character suddenly looks up in surprise, eyes wide, steps back and raises both hands.'],
- menari:['Menari','The character does a cheerful simple dance on the spot, moving arms and legs to a beat.']};
+ jalan:['Berjalan','walks forward naturally with full walking steps, legs stepping one after the other, arms swinging','(?:ber)?jalan(?:-jalan| kaki)?|melangkah|mara|menghampiri|mendekat\\w*|datang|pergi|beredar|masuk|keluar|walk\\w*'],
+ turun:['Turun','steps down carefully, one foot after the other','(?:me)?nurun\\w*|turun|step down'],
+ naik:['Naik','climbs up step by step','(?:me)?naik\\w*|(?:me)?nanjak|climb\\w*'],
+ lari:['Berlari','runs forward with full running strides, arms pumping','(?:ber)?lari|mengejar|kejar|run|runs|running'],
+ cakap:['Bercakap','talks: the mouth opens and closes clearly as in speech, the head nods and the hands gesture naturally','(?:ber)?cakap|berkata|kata|bicara|berbicara|berbual|ngobrol|ngomong|bercerita|beritahu|menerangkan|menjelaskan|jelaskan|bertanya|tanya|menjawab|jawab|berucap|menyapa|sapa|ucap\\w*|talk\\w*|speak\\w*|say|says'],
+ jerit:['Menjerit','shouts with the mouth wide open','(?:men)?jerit|berteriak|teriak|laung|melaung|shout\\w*'],
+ nyanyi:['Menyanyi','sings with clear mouth movement, swaying gently','(?:me)?nyanyi|bernyanyi|sing|sings|singing'],
+ lambai:['Melambai','raises one hand and waves','(?:me)?lambai\\w*|wave|waves|waving'],
+ tunjuk:['Menunjuk','raises one arm and points ahead','(?:men)?unjuk\\w*|tunjuk\\w*|point|points|pointing'],
+ angkat:['Angkat tangan','raises both hands','angkat (?:kedua )?(?:belah )?tangan|mengangkat (?:kedua )?tangan'],
+ tepuk:['Tepuk tangan','claps the hands','(?:ber)?tepuk(?: tangan)?|clap\\w*'],
+ salam:['Beri salam','places one hand on the chest and bows the head politely','salam|menunduk hormat|tunduk hormat'],
+ doa:['Berdoa','raises both open palms in prayer','(?:ber)?doa'],
+ senyum:['Senyum','smiles warmly','(?:ter)?senyum|smil\\w*'],
+ ketawa:['Ketawa','laughs happily, shoulders shaking','ketawa|tertawa|tergelak|gelak|laugh\\w*'],
+ gembira:['Gembira','looks joyful, face bright, body lively','gembira|girang|riang|happy|bahagia'],
+ sedih:['Sedih','looks sad, eyes lowered, shoulders dropping','(?:ber)?sedih|kecewa|murung|sad'],
+ nangis:['Menangis','cries, tears falling, wiping the eyes with one hand','(?:me)?nangis|cry|cries|crying|air mata'],
+ marah:['Marah','looks angry, brows lowered, breathing heavily','marah|geram|berang|angry'],
+ takut:['Takut','looks frightened, eyes wide, body tense and stepping back','(?:ke)?takut(?:an)?|gerun|scared|afraid'],
+ kejut:['Terkejut','suddenly looks surprised, eyes wide, mouth open','terkejut|kaget|terperanjat|surprised'],
+ fikir:['Berfikir','thinks, one hand on the chin, eyes looking up','(?:ber)?fikir|berpikir|pikir|termenung|think\\w*'],
+ kiri:['Toleh kiri','turns the head to the left','(?:me)?(?:n?toleh|pandang|mandang|lihat)\\w* (?:ke )?(?:sebelah )?kiri|ke kiri'],
+ kanan:['Toleh kanan','turns the head to the right','(?:me)?(?:n?toleh|pandang|mandang|lihat)\\w* (?:ke )?(?:sebelah )?kanan|ke kanan'],
+ belakang:['Toleh belakang','looks back over the shoulder','(?:me)?(?:n?toleh|pandang|mandang|lihat)\\w* (?:ke )?belakang'],
+ atas:['Pandang atas','slowly looks up','(?:me)?(?:mandang|pandang|lihat|dongak|ndongak)\\w* (?:ke )?(?:atas|langit)|mendongak|dongak|look up'],
+ toleh:['Toleh','turns the head and looks around','(?:me)?n?toleh|berpaling|menengok|melihat|memandang|pandang|look around'],
+ angguk:['Angguk','nods the head','(?:meng)?angguk\\w*|nod|nods'],
+ geleng:['Geleng','shakes the head','(?:meng)?geleng\\w*'],
+ tunduk:['Tunduk','lowers the head','(?:me)?nunduk|tunduk'],
+ pusing:['Berpusing','turns the whole body around','(?:ber)?pusing|berputar|putar badan'],
+ duduk:['Duduk','sits down','(?:ter)?duduk|sit|sits'],
+ bangun:['Bangun','stands up','bangun|bangkit|berdiri|stand up|stands up'],
+ henti:['Berhenti','stops and stands still, breathing','(?:ber)?henti|stop|stops'],
+ lompat:['Melompat','jumps up with both feet','(?:me)?lompat\\w*|loncat|melonjak|jump\\w*'],
+ menari:['Menari','does a cheerful simple dance','(?:me)?nari|joget|berjoget|dance|dances|dancing'],
+ telefon:['Bercakap telefon','holds a phone to the ear and talks','(?:men|ber)?(?:telefon|telepon|elefon|elepon)'],
+ minum:['Minum','drinks from a cup','(?:me)?minum|drink\\w*'],
+ makan:['Makan','eats, chewing','makan|eat|eats|eating'],
+ baca:['Membaca','reads, eyes moving across the page','(?:mem)?baca|read|reads|reading'],
+ kerja:['Membuat kerja','works with both hands in front of the body','bekerja|membaiki|memperbaiki|baiki|menulis|tulis|mengetik|menaip'],
+ kelip:['Berkelip','blinks naturally','(?:ber)?kelip|(?:ber)?kedip|pejam mata']};
+const POLA=Object.entries(AKSI).map(([k,v])=>[k,new RegExp('(^|[^\\p{L}])('+v[2]+')(?![\\p{L}])','giu')]);
+/* Baca skrip: cari gerakan ikut turutan. Hanya gerakan dalam kamus dihantar kepada AI, bukan ayat asal. */
+function baca(teks){let t=' '+String(teks||'').replace(/\s+/g,' ')+' ',dialog=false;
+ t=t.replace(/kamera\s*:[^|]*(\||$)/gi,' ').replace(/mulut\s*:\s*diam[^|]*/gi,' ');
+ t=t.replace(/["“”][^"“”]{2,}["“”]/g,m=>{dialog=true;return' bercakap '});
+ const H=[];for(const[k,r]of POLA){r.lastIndex=0;let m;while((m=r.exec(t))){const a=m.index+m[1].length,b=a+m[2].length,dulu=t.slice(Math.max(0,a-22),a).toLowerCase();r.lastIndex=b;
+   if(/(^|[^\p{L}])(tidak|tak|jangan|tanpa|bukan|belum|don't|not)\s+(?:\p{L}+\s+)?$/u.test(dulu))continue;
+   if(k==='jalan'&&/^jalan$/i.test(m[2])&&/(^|[^\p{L}])(di|tepi|ke|atas|sebuah|sepanjang|seberang|tengah|simpang)\s+$/u.test(dulu))continue;
+   H.push({k,a,b})}}
+ H.sort((x,y)=>x.a-y.a||y.b-x.b);const L=[];let hj=-1;for(const h of H){if(h.a<hj)continue;hj=h.b;const z=L[L.length-1];if(z&&z.k===h.k){z.b=h.b;continue}
+  if(L.some(x=>x.k===h.k))continue;h.sama=!!z&&/(sambil|seraya|serta|while|dan)\s/i.test(t.slice(z.b,h.a))&&!/[.!?;]|kemudian|lepas|lalu|selepas/i.test(t.slice(z.b,h.a));L.push(h)}
+ const G=L.slice(0,5),nama=G.map((h,i)=>(i?(h.sama?' sambil ':', kemudian '):'')+(i?AKSI[h.k][0].toLowerCase():AKSI[h.k][0])).join('');
+ const p=G.length?'The person in the picture '+G.map((h,i)=>(i?(h.sama?' while at the same time the person ':'. Then the person '):'')+AKSI[h.k][1]).join('')+'.':'';
+ const n=G.filter(h=>!h.sama).length;return{n:G.length,lebih:L.slice(5).map(h=>AKSI[h.k][0]),nama,p,saat:n<2?3:n<3?4:5}}
 class Had extends Error{}
 const TETAP={};
 async function space(A,api,data,kt,sg){
@@ -33,9 +81,9 @@ async function hantar(A,blob,sg){const f=new FormData;f.append('files',blob,'gam
 async function sedia(blob){const u=URL.createObjectURL(blob),i=new Image;i.src=u;try{await i.decode();const r=i.naturalWidth/i.naturalHeight,[W,H]=r>1.2?[1024,576]:r<.83?[576,1024]:[768,768],c=document.createElement('canvas');c.width=W;c.height=H;const k=Math.max(W/i.naturalWidth,H/i.naturalHeight),a=i.naturalWidth*k,b=i.naturalHeight*k;c.getContext('2d').drawImage(i,(W-a)/2,(H-b)/2,a,b);return{W,H,blob:await new Promise(q=>c.toBlob(q,'image/jpeg',.92))}}finally{URL.revokeObjectURL(u)}}
 const NEG='nudity, static, frozen, blurry, low quality, deformed, extra fingers, extra limbs, sliding feet, text, watermark';
 /* pulangkan {blob, enjin}; baling Had bila kuota percuma habis */
-async function jana(gambar,aksi,saat,kt=()=>{},sg){const A=AKSI[aksi];if(!A)throw Error('aksi');kt('Menyediakan gambar');const g=await sedia(gambar),p=A[1]+JAGA;let had=null;
+async function jana(gambar,skrip,kt=()=>{},sg){const B=baca(skrip),saat=B.saat;if(!B.n)throw Error('skrip');kt('Menyediakan gambar');const g=await sedia(gambar),p=B.p+JAGA;let had=null;
  try{kt('Menghantar gambar');return{blob:await ambil(LTX,(await space(LTX,'run',[p,await hantar(LTX,g.blob,sg),g.H,g.W,saat,Math.floor(Math.random()*2e9),'conv',false,false,false],kt,sg))[0]),enjin:'LTX'}}
  catch(e){if(sg?.aborted)throw e;console.warn('ltx',e);if(e instanceof Had)had=e;api.ralat=String(e.message||e)}
  try{kt('Mencuba enjin kedua');return{blob:await ambil(WAN,(await space(WAN,'generate_video',[await hantar(WAN,g.blob,sg),p,4,NEG,saat,1,1,42,true],kt,sg))[0]),enjin:'Wan'}}
  catch(e){if(sg?.aborted)throw e;console.warn('wan',e);api.ralat+=' | '+String(e.message||e);throw had||e}}
-const api={AKSI,Had,jana,ralat:''};return api})();
+const api={AKSI,Had,baca,jana,ralat:''};return api})();
