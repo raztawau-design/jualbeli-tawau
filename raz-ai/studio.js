@@ -177,46 +177,42 @@ async function banyak(F){const L=A.P.scenes;{const X=[];for(const f of F)if(/\.z
 const CLAUDE='https://claude.ai/new',SZK={'9:16':'1080x1920','16:9':'1920x1080','1:1':'1080x1080'};let pilihK=null,sediaS=null;
 const animA=()=>D.ANIM[A.P.st.an??0]||D.ANIM[0],no2=i=>String(i+1).padStart(2,'0'),
 semP=()=>{const L=A.P.scenes;if(!pilihK||pilihK.id!==A.P.id)pilihK={id:A.P.id,s:new Set(L.map((s,i)=>i).filter(i=>!L[i].blob).slice(0,3))};return pilihK.s},
-pClaude=()=>{const P=A.P,L=P.scenes,I=[...semP()].filter(i=>L[i]).sort((a,b)=>a-b),a=animA();if(!I.length)return'';return`Tolong buat klip animasi untuk video cerita saya. Lukis dan gerakkan semuanya dengan kod, kemudian hasilkan fail MP4.
+pClaude=()=>{const P=A.P,L=P.scenes,I=[...semP()].filter(i=>L[i]).sort((a,b)=>a-b),a=animA();if(!I.length)return'';const K=window.RAZSKILL;if(!K)return'';const an=P.st.an??0,sz=SZK[P.ratio]||SZK['9:16'],fp=+P.fps||30,w=bersihW(S.wd);return`${K.kepala}
+## 5. Tugas sekarang
 
-TAJUK: ${P.title}
-GAYA ANIMASI: ${a[0]}. ${a[3]}.
-${S.watak==='tiada'?'WATAK: tiada watak, hanya tempat dan benda.':bersihW(S.wd)?'WATAK UTAMA: '+bersihW(S.wd)+' Rupanya mesti sama dalam semua klip.':'WATAK: reka watak asal yang sesuai, dan kekalkan rupanya dalam semua klip.'}
-${S.tempat?'TEMPAT UTAMA: '+S.tempat+', kecuali ayat menyebut tempat lain.\n':''}${P.st.cm?'PERMINTAAN SAYA: '+P.st.cm+'\n':''}
-SPESIFIKASI SETIAP KLIP
-- ${SZK[P.ratio]||SZK['9:16']} piksel, ${+P.fps||30} fps, MP4 H.264 (yuv420p), tanpa suara.
-- Panjang mesti tepat seperti senarai di bawah.
-- Satu adegan satu fail. Nama fail ikut nombor adegan: ${I.slice(0,3).map(i=>no2(i)+'.mp4').join(', ')}.
-- Jangan letak tulisan, sari kata, logo atau tera air. Raz Ai tambah sendiri.
-- Biarkan bahagian bawah (kira-kira 25%) lapang untuk sari kata.
-
-CARA MEMBUAT
-- Tunjukkan betul-betul apa yang disebut dalam ayat: siapa, buat apa dan di mana. Jangan tambah barang yang tidak disebut; tangan watak kosong kecuali ayat menyebutnya.
-- Gerakan mesti halus. Watak bernafas, berkelip dan bergerak. Kamera dan latar juga bergerak sedikit sepanjang klip.
-- Semua reka bentuk mesti asal. Jangan tiru watak, filem, jenama atau orang sebenar.
-- Tengok beberapa bingkai setiap klip sebelum hantar, dan betulkan kalau ada yang bertindih atau terpotong.
-- Hantar fail sebaik sahaja setiap klip siap. Kalau berhenti di tengah, saya akan minta sambung dari adegan seterusnya.
+- Tajuk: ${P.title}
+- Gaya animasi: ${a[0]}. ${a[3]}.
+- Mulakan \`adegan.js\` dengan \`const GAYA=${K.gaya[an]||'{garis:.004}'};\` dan sesuaikan kalau perlu.
+- Watak: ${S.watak==='tiada'?'tiada watak, hanya tempat dan benda.':w?w+' Rupanya sama dalam semua klip.':'reka watak asal yang sesuai dengan cerita, dan kekalkan rupanya dalam semua klip.'}
+${S.tempat?'- Tempat utama: '+S.tempat+', kecuali ayat menyebut tempat lain.\n':''}${P.st.cm?'- Permintaan pengguna: '+P.st.cm+'\n':''}- Saiz ${sz}, ${fp} fps, MP4 H.264 yuv420p, tanpa suara. Panjang mesti tepat.
+- Semak: \`python3 render.py ${sz} semak ${I.map(i=>i+1).join(' ')}\`
+- Hasilkan: \`python3 render.py ${sz} ${fp} NOMBOR\`
 ${P.st.hd?`
-HELAIAN REKA BENTUK DARIPADA KLIP SEBELUM INI (ikut tepat supaya bersambung)
+### Helaian reka bentuk daripada klip sebelum ini (ikut tepat supaya bersambung)
+
 ${P.st.hd}
 `:''}
-KESELURUHAN CERITA (untuk faham sahaja)
+### Keseluruhan cerita (untuk faham sahaja)
+
 ${L.map((s,i)=>no2(i)+'. '+(s.say||'-').replace(/\s+/g,' ').trim()).join('\n')}
 
-ADEGAN YANG PERLU DIBUAT SEKARANG
-${I.map(i=>`Adegan ${no2(i)} | fail ${no2(i)}.mp4 | ${L[i].sec.toFixed(1)} saat | ${(L[i].say||'-').replace(/\s+/g,' ').trim()}`).join('\n')}
+### Adegan yang perlu dibuat sekarang
 
-Bila siap, tulis satu bahagian bertajuk HELAIAN REKA BENTUK: kod warna, rupa watak, latar, saiz dan nama fungsi lukisan yang digunakan. Saya akan tampal bahagian itu untuk adegan seterusnya.`},
+${I.map(i=>`- Adegan ${i+1} | fail ${no2(i)}.mp4 | ${L[i].sec.toFixed(1)} saat | ${(L[i].say||'-').replace(/\s+/g,' ').trim()}`).join('\n')}
+${K.hujung}`},
+failK=()=>new File([pClaude()],'skill-cerita-raz.txt',{type:'text/plain'}),
 panelK=(L,ada,b)=>{const P=A.P,st=P.st,kad=q('div',{className:'zstc'}),ds=q('p',{className:'soft'}),pl=semP(),m=q('p',{className:'zstm',role:'status'}),kr=q('p',{className:'soft'}),segarK=()=>{const n=[...pl].filter(i=>L[i]).length;kr.textContent=n?`${n} adegan dipilih, ${[...pl].reduce((a,i)=>a+(L[i]?.sec||0),0).toFixed(1)} saat.`+(n>6?' Lebih selamat buat 3 hingga 6 adegan setiap kali.':''):'Pilih sekurang-kurangnya satu adegan.'},
  cek=q('div',{className:'ztac'}),lukisC=()=>{cek.replaceChildren(...L.map((s,i)=>{const c=q('input',{type:'checkbox',checked:pl.has(i)});c.onchange=()=>{c.checked?pl.add(i):pl.delete(i);segarK();seg()};return q('label',{className:s.blob?'ada':''},c,q('span',{},q('b',{textContent:i+1}),' ',q('small',{textContent:s.sec.toFixed(1)+' saat'+(s.blob?', ada klip':'')})))}));segarK()},
  set=f=>()=>{pl.clear();L.map((s,i)=>i).filter(f).forEach(i=>pl.add(i));lukisC();seg()},
- tl=(k,p,r,ph)=>{const e=q('textarea',{rows:r,maxLength:k==='hd'?6000:400,value:st[k]||'',placeholder:ph});e.oninput=()=>{st[k]=e.value.trim();A.changed();seg()};return q('label',{className:'f'},p,e)},
- sl=b('Salin arahan untuk Claude',x=>{const t=pClaude();if(!t){m.textContent='Pilih sekurang-kurangnya satu adegan di bawah.';return}salinKini(t);ingatS(x,t);m.textContent='Arahan sudah disalin. Buka Claude, mulakan perbualan baharu, tampal dan hantar.'},'go'),
+ tl=(k,p,r,ph)=>{const e=q('textarea',{rows:r,maxLength:k==='hd'?12000:400,value:st[k]||'',placeholder:ph});e.oninput=()=>{st[k]=e.value.trim();A.changed();seg()};return q('label',{className:'f'},p,e)},
+ tiada='Pilih sekurang-kurangnya satu adegan di bawah.',sl=bukaSalin('Salin skill cerita + buka Claude',CLAUDE,pClaude),slf=sl.onclick,
+ hf=b('Hantar sebagai fail',async x=>{if(!pClaude()){m.textContent=tiada;return}const f=failK();if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});m.textContent='Pilih Claude, kemudian tekan hantar dalam perbualan baharu.'}catch(e){if(e.name!=='AbortError')m.textContent='Fail tidak dapat dikongsi. Guna butang Salin skill cerita.'}return}const u=q('a',{href:URL.createObjectURL(f),download:f.name});document.body.append(u);u.click();u.remove();setTimeout(()=>URL.revokeObjectURL(u.href),6e4);m.textContent='Fail skill sudah dimuat turun. Lampirkan dalam perbualan Claude yang baharu.'}),
+ _sl=sl.onclick=e=>{if(!pClaude()){e.preventDefault();m.textContent=tiada;return}slf();m.textContent='Skill sudah disalin. Dalam Claude, tampal dan tekan hantar. Kalau ia tidak jadi fail, guna Hantar sebagai fail.'},
  seg=()=>{sl.classList.remove('hjU');sl.querySelector('.hjT')?.remove();semakS(sl,pClaude)},
  dt=()=>{const a=animA();ds.textContent=a[0]+': '+a[2]};
  D.ANIM.forEach((a,i)=>{const g=q('img',{alt:'',loading:'lazy',decoding:'async',src:'gaya/'+String(a[1]).padStart(2,'0')+'.webp'}),x=q('button',{type:'button'},g,q('b',{textContent:a[0]}));x.setAttribute('aria-pressed',i===(st.an??0));x.onclick=()=>{st.an=i;[...kad.children].forEach((y,j)=>y.setAttribute('aria-pressed',i===j));dt();A.changed();seg()};kad.append(x)});dt();lukisC();seg();
- const sr=b('Sediakan suara dahulu',async x=>{x.disabled=true;m.textContent='Menyediakan suara supaya panjang setiap adegan tepat.';let ok=false;try{ok=await sediaS?.()}catch(e){console.warn(e)}panel();$('ztGm').textContent=ok?'Suara sedia. Panjang adegan sudah tepat, boleh salin arahan.':'Suara belum siap. Cuba sekali lagi.'});
- return[q('div',{className:'ztcs'},q('p',{textContent:'Claude melukis animasi dengan kod, satu klip MP4 tanpa suara bagi setiap adegan. Suara, sari kata, kesan dan muzik ditambah oleh Raz Ai.'}),q('p',{className:'ztam',textContent:'Satu klip boleh mengambil masa beberapa minit dan guna had penggunaan Claude awak. Buat sedikit demi sedikit. Akaun Claude mesti ada fungsi jalankan kod dan buat fail.'}),q('ol',{},...['Sediakan suara dahulu, supaya panjang klip sama dengan suara.','Pilih gaya dan tanda adegan yang mahu dibuat, kemudian salin arahan.','Buka Claude, mulakan perbualan baharu, tampal dan hantar.','Simpan klip yang siap, kemudian tekan Masukkan banyak klip. Nombor pada nama fail menentukan adegannya.'].map(t=>q('li',{textContent:t}))),sr,q('h4',{textContent:'Gaya animasi'}),kad,ds,q('p',{className:'soft',textContent:'Gambar hanya contoh gaya. Hasil sebenar dilukis dengan kod, jadi biasanya lebih ringkas.'}),tl('cm','Permintaan tambahan (pilihan)',2,'Contoh: warna biru tua, watak utama budak lelaki'),sl,m,q('div',{className:'row dua'},url('Buka Claude',CLAUDE),siapF(fail('Masukkan banyak klip',banyak,1,'video/*,image/*,.zip,application/zip'),ada&&ada+' daripada '+L.length+' sudah masuk')),q('h4',{textContent:'Adegan yang dibuat sekarang'}),q('div',{className:'row'},b('3 pertama yang belum siap',set((i)=>!L[i].blob&&L.slice(0,i).filter(s=>!s.blob).length<3)),b('Semua yang belum siap',set(i=>!L[i].blob)),b('Semua adegan',set(()=>true))),cek,kr,tl('hd','Helaian reka bentuk daripada Claude',4,'Tampal di sini selepas kumpulan pertama siap. Kosongkan untuk kali pertama.'),q('p',{className:'soft',textContent:'Helaian ini masuk sendiri ke arahan seterusnya, supaya watak dan warna kekal sama.'}),semuaK(L)),
+ const sr=b('Sediakan suara dahulu',async x=>{x.disabled=true;m.textContent='Menyediakan suara supaya panjang setiap adegan tepat.';let ok=false;try{ok=await sediaS?.()}catch(e){console.warn(e)}panel();$('ztGm').textContent=ok?'Suara sedia. Panjang adegan sudah tepat, boleh salin skill cerita.':'Suara belum siap. Cuba sekali lagi.'});
+ return[q('div',{className:'ztcs'},q('p',{textContent:'Claude melukis animasi dengan kod, satu klip MP4 tanpa suara bagi setiap adegan. Suara, sari kata, kesan dan muzik ditambah oleh Raz Ai.'}),q('p',{className:'ztam',textContent:'Satu klip boleh mengambil masa beberapa minit dan guna had penggunaan Claude awak. Buat sedikit demi sedikit. Akaun Claude mesti ada fungsi jalankan kod dan buat fail.'}),q('ol',{},...['Sediakan suara dahulu, supaya panjang klip sama dengan suara.','Pilih gaya dan tanda adegan yang mahu dibuat.','Tekan Salin skill cerita. Claude terus terbuka. Tampal, skill itu jadi satu fail, kemudian tekan hantar.','Simpan klip yang siap, kemudian tekan Masukkan banyak klip. Nombor pada nama fail menentukan adegannya.'].map(t=>q('li',{textContent:t}))),sr,q('h4',{textContent:'Gaya animasi'}),kad,ds,q('p',{className:'soft',textContent:'Gambar hanya contoh gaya. Hasil sebenar dilukis dengan kod, jadi biasanya lebih ringkas.'}),tl('cm','Permintaan tambahan (pilihan)',2,'Contoh: warna biru tua, watak utama budak lelaki'),sl,m,q('div',{className:'row dua'},hf,siapF(fail('Masukkan banyak klip',banyak,1,'video/*,image/*,.zip,application/zip'),ada&&ada+' daripada '+L.length+' sudah masuk')),q('h4',{textContent:'Adegan yang dibuat sekarang'}),q('div',{className:'row'},b('3 pertama yang belum siap',set((i)=>!L[i].blob&&L.slice(0,i).filter(s=>!s.blob).length<3)),b('Semua yang belum siap',set(i=>!L[i].blob)),b('Semua adegan',set(()=>true))),cek,kr,tl('hd','Helaian reka bentuk daripada Claude',4,'Tampal di sini selepas kumpulan pertama siap. Kosongkan untuk kali pertama.'),q('p',{className:'soft',textContent:'Helaian ini masuk sendiri ke dalam skill seterusnya, supaya watak dan warna kekal sama.'}),semuaK(L)),
  ...L.map((s,i)=>q('div',{id:'ztA'+i,className:'zstr'+(s.blob?' ada':'')},s.blob&&s.th?q('img',{src:s.th,alt:''}):q('i',{textContent:i+1}),q('div',{},q('p',{textContent:s.say||'Tiada ayat'}),q('div',{className:'row'},siapF(fail(s.blob?'Tukar klip':'Masukkan klip',async F=>{await letak(s,F[0]);pilihK=null;A.list();A.changed();panel()}),s.blob&&'Sudah masuk'),kartunS(s),s.blob?b('Guna kartun semula',async()=>{delete s.blob;delete s.kc;s.kt=1;pilihK=null;A.drop(s);await A.thumb(s);A.list();A.changed();panel()}):''))))]};
 function panel(){if(!A||!$('ztG'))return;if(idL!==A.P.id){idL=A.P.id;if(!API.lurus&&!prosesL)kiniL=4;notisL(null)}tandaL();const P=A.P,h=$('ztG');if(!P.st||!P.scenes.length||P.st.cara==='raz'||P.st.cara==='grafik'){h.hidden=true;return}h.hidden=false;muatKod();const k=P.st.cara,L=P.scenes,ada=L.filter(s=>s.blob).length,gm=k!=='flow',b=(t,f,c='')=>{const x=q('button',{type:'button',textContent:t,className:c});x.onclick=()=>f(x);return x},ol=(...t)=>q('ol',{},...t.map(x=>q('li',{textContent:x})));
  if(k==='gerak'){$('ztGj').textContent=`Gambar bergerak (${L.length} gambar)`;$('ztGi').replaceChildren(q('div',{className:'row'},b('Main',()=>$('play').click(),'go'),b('Seterusnya: Simpan',()=>keL(4),'go')),kotakM(L),semuaS(L),...L.map((s,i)=>q('div',{className:'zstr'},s.th?q('img',{src:s.th,alt:''}):q('i',{textContent:i+1}),q('div',{},q('p',{textContent:s.say||'Gambar '+(i+1)}),kotakS(s,i),q('div',{className:'row'},butM(s),fail('Tukar fail',async F=>{await letak(s,F[0]);A.list();A.changed();panel()}))))));return}
