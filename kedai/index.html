@@ -120,7 +120,7 @@ const L_=window.L_=window.L;
 const sb=window.supabase?.createClient(URL_,'sb_publishable_gwCGv5eLrSZMzoPizTPcjw_9EFqOm21');
 // Empat apps guna fail yang sama: folder hantar = driver, kedai = kedai, pesan = pembeli, admin = pemilik
 const APP=document.querySelector('meta[name=app]').content,DRV=APP=='driver',KED=APP=='kedai',ADM=APP=='admin',FRONT=ADM?'utama':DRV?'driver':KED?'masuk':'hantar';
-let pend='',wasAdm=false,back=null,user=null,admin=false,busy=false,recover=false,sig='',dirty=false,noOwner=false,gps=null,gpsAt=0,seen=null,ac=null,lmap=null,mode='',marks=[],here=null;
+let regn='',wasAdm=false,back=null,user=null,admin=false,busy=false,recover=false,sig='',dirty=false,noOwner=false,gps=null,gpsAt=0,seen=null,ac=null,lmap=null,mode='',marks=[],here=null;
 const $=i=>document.getElementById(i),KEY='tdh_'+APP;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // Negara dan mata wang seluruh dunia
@@ -274,7 +274,7 @@ ${l.length?`<div class="list">${l.slice(0,60).map(o=>ocard(o,'a')).join('')}</di
 komisen(){return`<div class="stackd"><h2>${L('Kutipan komisen','Commission')}</h2>${admMoney()}</div>`},
 tetapan(){return`<div class="stackd" style="gap:30px">${admin?`<section class="stackd"><h2>${L('Tetapan apps','App settings')}</h2>${admSets()}</section>${locBox()}`:''}${acct()}${admin?others():''}${more2()}</div>`},
 akaun(){const pend=[...S.shops.map(x=>['shops',x]),...S.drivers.map(x=>['drivers',x])];
-return`<div class="stackd" style="gap:30px">${pend?`<div class="card"><h3>${L('Langkah akhir: buat akaun','Last step: create an account')}</h3><p>${L('Isi e-mel dan kata laluan, kemudian tekan Daftar akaun baharu. Pendaftaran anda terus dihantar kepada admin.','Enter an email and password, then tap Sign up. Your registration is sent to the admin straight away.')}</p></div>`:''}${acct()}${locBox()}
+return`<div class="stackd" style="gap:30px">${regn?`<div class="card"><h3>${L('Langkah akhir: buat akaun','Last step: create an account')}</h3><p>${L('Isi e-mel dan kata laluan, kemudian tekan Daftar akaun baharu. Pendaftaran anda terus dihantar kepada admin.','Enter an email and password, then tap Sign up. Your registration is sent to the admin straight away.')}</p></div>`:''}${acct()}${locBox()}
 ${others()}
 ${more2()}
 ${!admin?'':`<section class="stackd"><h2>Admin</h2><p class="mut">${L('Hanya anda, pemilik apps, nampak bahagian ini.','Only you, the owner, can see this.')}</p>
@@ -332,8 +332,8 @@ const ERR={LOGIN:['Sila log masuk dahulu.','Please log in first.'],TERLALU_BANYA
 const fail=e=>{const m=String(e?.message||e),k=Object.keys(ERR).find(k=>m.toLowerCase().includes(k.toLowerCase()));say(k?L(...ERR[k]):L('Tidak berjaya: ','Failed: ')+m)};
 const go=async q=>{const{data,error}=await q;if(error)throw error;return data},act=(oid,a,arg=null)=>go(sb.rpc('order_act',{oid,act:a,arg}));
 const all=async q=>{let o=[],p;do{p=await go(q().range(o.length,o.length+999));o=o.concat(p)}while(p.length==1000);return o};
-const inn=p=>{if(user)return true;pend=p||'';back=tab;tab='akaun';shop=null;top_();say(p?L('Langkah akhir: buat akaun anda.','Last step: create your account.'):L('Sila log masuk atau daftar dahulu.','Please log in or sign up first.'));return false};
-const after=async()=>{const p=pend;pend='';if(!p)return;await load();if(p=='regs'?!S.myS:!S.myD)await N[p]()};
+const inn=p=>{if(user)return true;regn=p||'';back=tab;tab='akaun';shop=null;top_();say(p?L('Langkah akhir: buat akaun anda.','Last step: create your account.'):L('Sila log masuk atau daftar dahulu.','Please log in or sign up first.'));return false};
+const after=async()=>{const p=regn;regn='';if(!p)return;await load();if(p=='regs'?!S.myS:!S.myD)await N[p]()};
 async function load(){try{
 const[c,sh]=await Promise.all([go(sb.from('settings').select('comm,scomm,rates,support,qr').single()),all(()=>sb.from('shops').select('*').order('id'))]);S.comm=+c.comm;S.scomm=+c.scomm;S.support=c.support;S.qr=c.qr;S.rates=c.rates;S.shops=sh;
 if(user){const[sd,dd,ad,dr,or,pi]=await Promise.all([all(()=>sb.from('shop_docs').select('*').order('uid')),all(()=>sb.from('driver_docs').select('*').order('uid')),go(sb.from('admins').select('uid')),all(()=>sb.from('drivers').select('*').order('id')),all(()=>sb.from('orders').select('*').order('at').order('id')),all(()=>sb.from('order_pins').select('order_id,pin').order('order_id'))]);
@@ -369,7 +369,7 @@ async function dist(){const s=S.shops.find(x=>x.id==shop),[a,b,f]=tab=='kedai'?[
 F[f]=String(Math.max(.1,Math.round(k*10)/10));draw();say((about?L('Jarak anggaran: ','Estimated distance: '):L('Jarak jalan raya: ','Road distance: '))+F[f]+' km')}
 function follow(){const o=S.orders.find(x=>x.id==mode.slice(1));if(!o||o.dlat==null){A.mclose();return say(L('Driver tidak lagi berkongsi lokasi.','The driver is no longer sharing a location.'))}marks.forEach(x=>x.remove());marks=[];if(o.flat!=null)mark([+o.flat,+o.flng],L('Ambil','Pickup'));if(o.tlat!=null)mark([+o.tlat,+o.tlng],L('Hantar','Deliver'));mark([+o.dlat,+o.dlng],'Driver',1);$('mnote').textContent=L('Dikemas kini ','Updated ')+new Date(o.dat).toLocaleTimeString(S.lang=='ms'?'ms-MY':'en',{hour:'2-digit',minute:'2-digit'})}
 // Video tutorial: suara dibaca oleh telefon, dan video menunggu suara habis
-const CUE=[[0, "Selamat datang ke Kedai Hantar, apps untuk kedai. Saya tunjuk cara daftar, letak barang, dan terima pesanan."], [9.2, "Mula-mula, buka tab Akaun. Isi e-mel dan kata laluan, kemudian tekan Daftar akaun baharu."], [17.0, "Di tab Pesanan, isi nama kedai, jenis, alamat dan telefon. Tekan Daftar kedai, dan tunggu admin luluskan."], [25.967, "Buka tab Barang. Tulis nama dan harga, tambah gambar, kemudian tekan Tambah barang."], [33.3, "Bila ada pesanan, tekan Terima dan siapkan barang. Driver akan datang ambil dan bayar harga barang kepada anda."], [42.733, "Tab Jualan tunjuk hasil hari ini dan minggu ini. Komisen dikenakan hanya untuk pesanan yang siap."], [51.133, "Itu sahaja. Daftar kedai anda sekarang, dan selamat berniaga!"]],vid=$('tvid'),syn=window.speechSynthesis;let cur=-1,mute=false,wait=0,said=true;
+const CUE=[[0, "Selamat datang ke Kedai Hantar, apps untuk kedai. Saya tunjuk cara daftar, letak barang, dan terima pesanan."], [9.2, "Tekan Daftar kedai sekarang. Isi maklumat kedai, dan tambah gambar lesen perniagaan dan IC. Kedai makanan perlu sijil kesihatan juga. Kemudian tekan Daftar kedai."], [22.4, "Isi e-mel dan kata laluan, dan tekan Daftar akaun baharu. Kedai anda terus dihantar kepada admin untuk diluluskan."], [32.033, "Buka tab Barang. Tulis nama dan harga, tambah gambar, kemudian tekan Tambah barang."], [39.367, "Bila ada pesanan, tekan Terima dan siapkan barang. Driver akan datang ambil dan bayar harga barang kepada anda."], [48.8, "Tab Jualan tunjuk hasil hari ini dan minggu ini. Komisen dikenakan hanya untuk pesanan yang siap."], [57.2, "Itu sahaja. Daftar kedai anda sekarang, dan selamat berniaga!"]],vid=$('tvid'),syn=window.speechSynthesis;let cur=-1,mute=false,wait=0,said=true;
 // Pilih suara paling semula jadi dalam telefon; elak suara ringkas yang berbunyi seperti robot
 const voice=()=>{const q=v=>{const n=(v.name+' '+v.voiceURI).toLowerCase(),l=v.lang.toLowerCase();return(/premium|natural|neural/.test(n)?6:/enhanced|online|siri/.test(n)?5:/google|network/.test(n)?4:0)-(/compact|espeak|eloquence/.test(n)?3:0)+(l.startsWith('ms')?2:0)};return(syn?.getVoices()||[]).filter(v=>/^(ms|id|in)([-_]|$)/i.test(v.lang)).sort((a,b)=>q(b)-q(a))[0]||null};
 const cueAt=t=>CUE.findLastIndex(c=>c[0]<=t+.05);
@@ -407,7 +407,7 @@ noedit(){clr('eid','iname','iprice','iimg','sed','ded','ename','eaddr','ephone',
 sedit(){const s=S.shops.find(x=>x.id==S.myS);Object.assign(F,{sed:1,ename:s.name,eaddr:s.addr,ephone:s.phone,ehours:s.hours||''})},
 dedit(){const d=S.drivers.find(x=>x.id==S.myD);Object.assign(F,{ded:1,edphone:d.phone,edplate:d.plate});pick.eveh=d.veh},
 
-tab(v){pend='';tab=v;shop=null;cart={};top_()},idk(v){F.idk=v;delete DOCS.idp},filt(v){const[k,x]=v.split(':');F[k]=x},lang(){S.lang=S.lang=='ms'?'en':'ms'},re(){},pick(v){const[k,x]=v.split(':');pick[k]=x},shop(v){shop=v||null;cart={};top_()},qty(v){const[i,n]=v.split(':');cart[i]=Math.max(0,(cart[i]||0)+ +n)}};
+tab(v){regn='';tab=v;shop=null;cart={};top_()},idk(v){F.idk=v;delete DOCS.idp},filt(v){const[k,x]=v.split(':');F[k]=x},lang(){S.lang=S.lang=='ms'?'en':'ms'},re(){},pick(v){const[k,x]=v.split(':');pick[k]=x},shop(v){shop=v||null;cart={};top_()},qty(v){const[i,n]=v.split(':');cart[i]=Math.max(0,(cart[i]||0)+ +n)}};
 // Tindakan yang disimpan di pangkalan data. Pulangkan 1 jika borang belum lengkap.
 const ret=()=>{if(back){tab=back;back=null;top_()}};
 let inst=null,pushOn=false;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e});
