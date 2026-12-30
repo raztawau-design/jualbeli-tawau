@@ -79,3 +79,4 @@ body[data-lkh="4"] #lkS{display:none}#lkN>button{min-height:56px;font-size:17px}
 .snd{display:grid;grid-template-columns:24px 1fr auto;gap:6px 10px;align-items:center;border-top:1px solid var(--line);padding-top:10px}.snd span{font-size:14px;line-height:1.35}.snd button{min-height:44px}.snd button:nth-of-type(1){grid-column:2}.snd button:nth-of-type(2){grid-column:3}
 canvas.snwf[role=img]{aspect-ratio:6/1!important;object-fit:fill!important}.snd button:nth-of-type(1){justify-self:end}
 .zstc button[hidden]{display:none}.ztkg button{min-height:44px;padding:6px 12px;font-size:14px}
+#snP2:not([hidden])+#snH{display:none}body[data-lkh="2"] #snH,body[data-lkh="3"] #snH{display:none}#snH{margin:2px 0}.snn select{flex:1;min-width:0}

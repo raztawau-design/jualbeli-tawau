@@ -133,5 +133,21 @@ ANIM:[["Kampung low-poly", 16, "Rumah kayu, bukit dan pokok bersegi. Kamera berg
 ["Senja keemasan", "a66", "Cahaya matahari petang yang hangat.", "golden hour cinematic light, long soft shadows, gentle glow", "Cahaya"],
 ["Bawah laut", "a67", "Biru, buih dan cahaya beralun.", "underwater mood, blue-green light, drifting bubbles, slow floating movement", "Cahaya"],
 ["Musim salji", "a68", "Putih kebiruan dan salji turun.", "snowy winter world, pale blue light, falling snow, breath of cold", "Cahaya"],
-["TV lama", "a69", "Garis imbas dan warna televisyen lama.", "old CRT television look with scan lines, slight flicker and rounded dark edges", "Cahaya"]]
+["TV lama", "a69", "Garis imbas dan warna televisyen lama.", "old CRT television look with scan lines, slight flicker and rounded dark edges", "Cahaya"],
+["Kartun berisi", "a70", "Badan gempal, kepala besar, tangan bulat.", "chunky full-bodied toon characters, big rounded head, puffy hoodie, large round hands, soft 3D side shading", "Berisi"],
+["Berisi sekolah", "a71", "Bilik kelas, papan hijau dan kawan-kawan.", "chunky full-bodied school kids in a bright classroom with chalkboard and desks", "Berisi"],
+["Berisi kampung", "a72", "Baju Melayu, songkok dan rumah kampung.", "chunky full-bodied village characters in baju Melayu and songkok, wooden house and trees", "Berisi"],
+["Berisi bandar", "a73", "Kaki lima dan bangunan berwarna.", "chunky full-bodied toon characters on a colourful city sidewalk with perspective tiles", "Berisi"],
+["Berisi dapur", "a74", "Masak-masak dan makan bersama.", "chunky full-bodied family in a cosy kitchen with table and shelves, warm light", "Berisi"],
+["Berisi 3D lembut", "a75", "Tanpa garisan, licin seperti mainan.", "smooth soft 3D vinyl-toy characters, chunky full body, no outlines, soft shadows", "Berisi"],
+["Berisi tanah liat", "a76", "Seperti patung tanah liat, gerak langkah.", "chunky clay stop-motion characters, full body, soft fingerprints feel, stepped motion", "Berisi"],
+["Berisi kotak", "a77", "Kepala lebih petak, badan padat.", "chunky toon characters with squarer blocky heads and solid bodies", "Berisi"],
+["Berisi bulat", "a78", "Kepala bulat penuh, sangat comel.", "extra round cute chunky characters with ball-shaped heads, cheerful", "Berisi"],
+["Berisi komik", "a79", "Garis tebal dan titik cetakan.", "chunky full-bodied characters in bold comic style, thick ink outline, halftone dots", "Berisi"],
+["Berisi malam", "a80", "Cahaya bulan dan lampu rumah.", "chunky full-bodied characters at night, moonlight, warm window light, calm mood", "Berisi"],
+["Berisi seram", "a81", "Kabus, gelap dan muka ketakutan.", "chunky full-bodied characters in a spooky foggy night, frightened faces, suspense lighting", "Berisi"],
+["Berisi senja", "a82", "Matahari petang untuk cerita sedih.", "chunky full-bodied characters in golden sunset light, emotional and warm", "Berisi"],
+["Berisi buku cerita", "a83", "Warna lembut di atas kertas.", "chunky full-bodied characters in a soft storybook illustration, paper grain, pastel colours", "Berisi"],
+["Berisi hitam putih", "a84", "Filem lama, serius dan dramatik.", "chunky full-bodied characters in black and white classic film look, dramatic contrast", "Berisi"],
+["Berisi wira", "a85", "Jubah, langit terang dan aksi.", "chunky full-bodied hero characters with capes, bold bright sky, energetic poses", "Berisi"]]
 };
