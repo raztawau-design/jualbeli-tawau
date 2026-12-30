@@ -1,7 +1,7 @@
 {
  "id": "./",
- "name": "Raz Hantar",
- "short_name": "Raz Hantar",
+ "name": "Terima dan Hantar",
+ "short_name": "Terima Hantar",
  "lang": "ms",
  "description": "Ambil barang, hantar barang",
  "start_url": "./",
