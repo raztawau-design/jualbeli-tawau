@@ -3,7 +3,7 @@
  "name": "Terima dan Hantar",
  "short_name": "Terima Hantar",
  "lang": "ms",
- "description": "Ambil barang, hantar barang",
+ "description": "Apps untuk driver",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
