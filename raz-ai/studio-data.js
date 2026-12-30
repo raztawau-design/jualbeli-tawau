@@ -62,5 +62,26 @@ GAYA:[
 ['Stikman bercahaya','glowing white stick figure in a dark atmospheric world','#0f1526','#1b2540','#0f1526','#ffffff','stikcahaya'],
 ['Objek bercakap','everyday objects with friendly faces, 3D cartoon','#ffe9c9','#c98f5f','#f0f0f0','#d9d9d9','objek'],
 ['Makanan comel','cute food characters with small faces, bright kitchen','#ffeef0','#ffc4c4','#ffb43f','#ff7f3f','objek'],
-['Patung batu','ancient marble statue figures, museum light','#4f5560','#2f333b','#d9d6cf','#bdb9b0','patung']]
+['Patung batu','ancient marble statue figures, museum light','#4f5560','#2f333b','#d9d6cf','#bdb9b0','patung']],
+/* gaya animasi yang dilukis Claude dengan kod: [nama, nombor gambar contoh, keterangan, arahan Inggeris] */
+ANIM:[["Kampung low-poly", 16, "Rumah kayu, bukit dan pokok bersegi. Kamera bergerak perlahan.", "low-poly village world with chunky faceted trees, stilt houses and hills, soft sun, slow gliding camera"],
+["Kartun 2D lembut", 10, "Garis kemas, warna rata, watak berkelip dan bernafas.", "clean flat 2D cartoon, soft outlines, characters that breathe, blink and gesture"],
+["Sinematik gelap", 6, "Cahaya berkelip, kabus dan bayang. Untuk misteri.", "dark cinematic illustration, layered silhouettes, drifting fog, flickering light, slow push-in"],
+["Grafik bergerak", 19, "Ikon, anak panah, nombor dan carta. Untuk fakta.", "motion graphics with icons, arrows, counters and simple charts, confident easing"],
+["Peta dan laluan", 18, "Peta dengan garisan perjalanan. Untuk sejarah dan tempat.", "stylised map with an animated travel route, small moving vehicles, labels only as simple pins without text"],
+["Stikman malam", 35, "Stikman bercahaya dalam dunia gelap.", "glowing white stick figures in a deep blue night world, fluid walking and gestures"],
+["Stikman ringkas", 34, "Garis hitam di latar cerah. Paling cepat siap.", "simple black stick figures on warm paper, one accent colour, smooth expressive poses"],
+["Dunia kiub", 3, "Blok kiub, bayang lembut, kamera berpusing.", "isometric cube-block world, soft shadows, slowly orbiting camera"],
+["Mainan atas meja", 1, "Seperti diorama mainan kecil.", "miniature toy diorama on a table, rounded plastic figures, tilt-shift depth"],
+["Watak bulat 3D", 0, "Kepala bulat, mata besar, badan kecil.", "original rounded chibi-proportion characters with big round eyes, soft 3D shading"],
+["Tanah liat", 2, "Gerakan patah-patah seperti stop-motion.", "clay stop-motion look at 12 poses per second, soft studio light"],
+["Kertas potong", 27, "Lapisan kertas dengan bayang.", "layered cut-paper collage with parallax and soft drop shadows"],
+["Wayang bayang", 29, "Siluet di sebalik kain bercahaya.", "shadow-puppet silhouettes behind a glowing cloth, warm lamp flicker, jointed arms"],
+["Cat air bergerak", 20, "Warna mengalir masuk ke kertas.", "watercolour scenes that bleed onto textured paper, gentle parallax"],
+["Kapur papan hitam", 24, "Lukisan muncul satu demi satu.", "chalk drawings that sketch themselves on a blackboard, line by line"],
+["Batik hidup", 28, "Corak batik yang bergerak.", "original batik-inspired patterns that unfold and frame the scene, indigo and brown"],
+["Permainan retro", 32, "Piksel seperti permainan lama.", "original 16-bit pixel-art side view, parallax background, small sprite animations"],
+["Neon bandar", 33, "Lampu neon dan pantulan hujan.", "neon city at night, wet reflections, light trails"],
+["Objek bercakap", 36, "Barang harian dengan muka.", "everyday objects with friendly simple faces that move and react"],
+["Tipografi bergerak", 17, "Bentuk besar dan warna berani, sesuai untuk motivasi.", "bold abstract shapes and symbols that morph with strong colour blocks"]]
 };
