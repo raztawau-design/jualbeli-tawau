@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raz Hantar</title>
+<meta name="claude:search" content="Raz Hantar is a pickup and delivery app in Malay and English. Customers book a rider to collect and deliver items or order from local shops, drivers and shops register, and an admin approves them. It has a turquoise harbour scene with a delivery rider, five tabs, order tracking, delivery PINs and rates per country. Also: courier, runner, dispatch, aplikasi penghantaran.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#00707d,#00505a);--bg:light-dark(#ffffff,#071e22);--soft:light-dark(#e2f4f3,#0e3137);--ink:light-dark(#08282d,#e9f7f6);--mut:light-dark(#46656a,#a3c3c5);--line:light-dark(#b7d6d6,#26525a);--mango:#ffb800;--act:light-dark(#00707d,#5fd4dc);--onact:light-dark(#fff,#04262b);--bad:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:800;text-wrap:balance}h2{font-size:25px;line-height:1.15;font-weight:800}h3{font-size:17px;font-weight:800;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:46px;border:0;border-radius:12px;padding:10px 18px;font-weight:800;cursor:pointer;background:var(--act);color:var(--onact);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.go{background:var(--mango);color:#08282d}.alt{background:var(--soft);color:var(--ink)}.bad{background:none;color:var(--bad);box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+label{display:block;font-weight:600;font-size:15px}label>input:not([type=checkbox]),label>select,label>textarea{margin-top:5px;font-weight:400;font-size:16px}
+.mut{color:var(--mut);font-size:15px}.wrap{width:min(1040px,100%);margin:auto;padding-inline:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}.stackd{display:grid;gap:14px}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sea);color:#fff}.top{display:flex;gap:10px;align-items:center;padding-block:10px}.top b{font-size:20px;font-weight:800;margin-right:auto}
+.top button{background:#ffffff24;color:#fff;padding:8px 13px;min-height:44px}
+#hero svg{display:block;width:100%;height:clamp(190px,34vw,330px)}#hero .wrap{padding-block:14px 6px}#hero p{margin-top:8px;max-width:52ch}
+.trial{background:var(--mango);color:#08282d;font-size:15px;font-weight:600;padding:9px 0}
+</style>
+<header>
+<div class="wrap top"><b>Raz Hantar</b><button id="locb" data-a="tab" data-v="akaun">Tawau</button><button id="langb" data-a="lang">EN</button></div>
+<div id="hero"><div class="wrap"><h1 id="ht">Ambil barang, hantar barang</h1><p id="hp">Tempah driver berdekatan atau pesan terus dari kedai.</p></div>
+<svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Penunggang motosikal menghantar kotak di tepi laut">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#00707d"/><stop offset="1" stop-color="#7fd6d3"/></linearGradient><linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3fb8bb"/><stop offset="1" stop-color="#128a94"/></linearGradient></defs>
+<path fill="url(#sk)" d="M0 0h900v300H0z"/><circle cx="655" cy="92" r="42" fill="#ffd75e"/>
+<path fill="#5cbcbd" d="M0 165C90 120 150 150 230 118s130 34 210 28 120-52 210-20 170 6 250 30v60H0z"/>
+<path fill="#2f9ba0" d="M0 180c120-34 190 4 300-14s200 22 320 4 190-10 280 6v40H0z"/>
+<path fill="url(#wa)" d="M0 188h900v70H0z"/><path stroke="#c9f1ee" stroke-width="3" stroke-linecap="round" opacity=".7" d="M60 210h70M200 224h50M590 206h80M740 226h60M150 240h40"/>
+<g><path fill="#fff" d="M690 200h130l-18 26h-96z"/><path fill="#d8433a" d="M698 212h114l-10 14h-96z"/><path fill="#ffe9b0" d="M735 176h48v24h-48z"/><path fill="#08282d" d="M742 183h12v9h-12zM762 183h12v9h-12z"/><path stroke="#08282d" stroke-width="4" d="M725 200v-48"/><path fill="#ffb800" d="M728 153h30l-30 14z"/></g>
+<path fill="#e9d9b4" d="M0 250h900v50H0z"/><path fill="#26444a" d="M0 262h900v38H0z"/><path stroke="#fff" stroke-width="4" stroke-dasharray="44 30" d="M0 284h900"/>
+<g fill="none" stroke="#7a5230" stroke-width="13" stroke-linecap="round"><path d="M118 256c4-50 0-90 24-140"/></g><g fill="#0f6b4b"><path d="M142 118c-40-26-74-14-88 14 34-14 60-14 88-14zM142 118c-20-44-58-52-84-38 38 4 62 18 84 38zM142 118c8-44 44-60 76-46-34 8-56 22-76 46zM142 118c36-22 72-10 84 18-30-14-56-18-84-18zM142 118c24 6 40 30 36 56-10-26-20-42-36-56z"/></g>
+<ellipse cx="440" cy="279" rx="125" ry="7" fill="#0d2a2f"/>
+<g><circle cx="360" cy="254" r="25" fill="#0b2227"/><circle cx="360" cy="254" r="12" fill="#c6d6d6"/><circle cx="522" cy="254" r="25" fill="#0b2227"/><circle cx="522" cy="254" r="12" fill="#c6d6d6"/>
+<path fill="none" stroke="#c6d6d6" stroke-width="8" stroke-linecap="round" d="M522 254l-26-74"/><path fill="#d8433a" d="M338 226c10-22 40-30 66-24l30 24h32l22-40 16 4c-2 34-14 62-38 66h-74c-6-20-28-32-54-30z"/><path fill="#a82d27" d="M392 256h74c20-4 30-22 35-44-16 20-40 28-66 28z"/><path fill="#0b2227" d="M352 202h84c6 0 8 10 0 11h-80c-10 0-10-11-4-11z"/><path stroke="#0b2227" stroke-width="7" stroke-linecap="round" d="M496 180l-16-8"/><circle cx="505" cy="194" r="9" fill="#ffe9b0"/>
+<path fill="#ffb800" d="M306 118h88v80h-88z"/><path fill="#d99600" d="M306 118h22v80h-22z"/><path fill="#ffd25c" d="M306 118h88v9h-88z"/><path fill="#08282d" d="M346 146h30v24h-30z"/><path fill="#ffb800" d="M358 146h6v10h-6z"/>
+<path fill="none" stroke="#173c66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" d="M416 194l44 6-6 44"/><path fill="#0b2227" d="M442 240h34c4 6 2 12-4 12h-30z"/>
+<path fill="#fff" d="M398 196c-4-40 4-66 30-72 22 2 26 20 20 40l-8 34z"/><path fill="#cfe6e5" d="M398 196c-4-40 4-66 22-71-6 24-6 48-2 71z"/><path fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" d="M434 142l20 30 26-2"/><circle cx="482" cy="171" r="7" fill="#a8693f"/>
+<path fill="#a8693f" d="M430 100h22v26h-18z"/><path fill="#ffb800" d="M410 104c-2-34 48-38 52-4l-4 6h-30l-4 12c-8 0-14-6-14-14z"/><path fill="#08282d" opacity=".75" d="M438 94h25l-3 16h-20z"/></g>
+</svg></div>
+<div class="trial" id="net" hidden><div class="wrap" id="trial"></div></div>
+</header>
+<style>
+main{padding-block:22px 110px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:15px;display:grid;gap:10px;align-content:start}
+.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
+.fare{background:var(--sea);color:#fff;border-radius:14px;padding:16px;display:grid;gap:10px}.fare strong{font-size:34px;line-height:1.1}.fare label{color:#fff}.fare input{color:var(--ink)}
+.chip{border-radius:99px;background:var(--soft);padding:3px 11px;font-size:14px;font-weight:600;white-space:nowrap}.chip.on{background:var(--mango);color:#08282d}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.seg button{background:var(--soft);color:var(--ink);padding:8px 4px}.seg .on{background:var(--mango);color:#08282d}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;font-size:13px}.steps span{border-top:6px solid var(--line);padding-top:4px}.steps .on{border-color:var(--mango);font-weight:600}
+.pin{font-size:26px;font-weight:800;letter-spacing:.12em}.ck{display:flex;gap:10px;align-items:flex-start}.ck input{width:24px;height:24px;flex:none;accent-color:var(--act)}
+.big{font-size:28px;font-weight:800;line-height:1.1}.qty button{width:44px;padding:0}.empty{background:var(--soft);border-radius:14px;padding:22px}
+.stars button{width:44px;padding:0;background:var(--soft);color:var(--ink)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(640px,100%);margin:auto}
+nav button{background:none;color:var(--mut);border-radius:0;display:grid;justify-items:center;gap:2px;font-size:13px;padding:8px 2px;min-height:60px}nav .on{color:var(--act);box-shadow:inset 0 3px var(--mango)}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#toast{position:fixed;left:16px;right:16px;bottom:82px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:9}#toast:empty{display:none}
+</style>
+<main class="wrap" id="app"></main>
+<div id="toast" role="status"></div>
+<nav><div id="nav"></div></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const sb=window.supabase?.createClient('https://qzkyyqhkctizcbayzusp.supabase.co','sb_publishable_gwCGv5eLrSZMzoPizTPcjw_9EFqOm21');
+let user=null,admin=false,busy=false,recover=false,sig='',dirty=false;
+const $=i=>document.getElementById(i),KEY='razhantar_live';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// Negara dan mata wang seluruh dunia
+const CUR={};`MYR:MY|IDR:ID|SGD:SG|BND:BN|PHP:PH|THB:TH|VND:VN|KHR:KH|LAK:LA|MMK:MM|USD:US EC SV PA PR TL ZW MH FM PW|EUR:AT BE HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES ME XK AD MC SM VA BG|GBP:GB|AUD:AU KI NR TV|NZD:NZ|CAD:CA|JPY:JP|KRW:KR|CNY:CN|HKD:HK|TWD:TW|MOP:MO|INR:IN|PKR:PK|BDT:BD|LKR:LK|NPR:NP|BTN:BT|MVR:MV|AFN:AF|SAR:SA|AED:AE|QAR:QA|KWD:KW|BHD:BH|OMR:OM|YER:YE|IQD:IQ|IRR:IR|JOD:JO|LBP:LB|SYP:SY|ILS:IL PS|TRY:TR|EGP:EG|MAD:MA|DZD:DZ|TND:TN|LYD:LY|SDG:SD|SSP:SS|ETB:ET|ERN:ER|DJF:DJ|SOS:SO|KES:KE|UGX:UG|TZS:TZ|RWF:RW|BIF:BI|ZAR:ZA|NAD:NA|BWP:BW|LSL:LS|SZL:SZ|MZN:MZ|ZMW:ZM|MWK:MW|AOA:AO|MGA:MG|MUR:MU|SCR:SC|KMF:KM|NGN:NG|GHS:GH|XOF:BJ BF CI GW ML NE SN TG|XAF:CM CF TD CG GA GQ|CDF:CD|GMD:GM|GNF:GN|LRD:LR|SLE:SL|CVE:CV|MRU:MR|STN:ST|MXN:MX|BRL:BR|ARS:AR|CLP:CL|COP:CO|PEN:PE|BOB:BO|PYG:PY|UYU:UY|VES:VE|GYD:GY|SRD:SR|GTQ:GT|HNL:HN|NIO:NI|CRC:CR|BZD:BZ|CUP:CU|DOP:DO|HTG:HT|JMD:JM|TTD:TT|BBD:BB|BSD:BS|XCD:AG DM GD KN LC VC|CHF:CH LI|NOK:NO|SEK:SE|DKK:DK|ISK:IS|PLN:PL|CZK:CZ|HUF:HU|RON:RO|RSD:RS|BAM:BA|MKD:MK|ALL:AL|MDL:MD|UAH:UA|BYN:BY|RUB:RU|GEL:GE|AMD:AM|AZN:AZ|KZT:KZ|KGS:KG|UZS:UZ|TJS:TJ|TMT:TM|MNT:MN|KPW:KP|PGK:PG|FJD:FJ|SBD:SB|VUV:VU|WST:WS|TOP:TO`.split('|').forEach(l=>{const[c,k]=l.split(':');k.split(' ').forEach(x=>CUR[x]=c)});
+const TOWNS={MY:['Tawau','Semporna','Lahad Datu','Kunak','Sandakan','Keningau','Kota Kinabalu','Kuching','Miri','Sibu','Bintulu','Kuala Lumpur','Shah Alam','Johor Bahru','George Town','Ipoh','Kota Bharu','Kuala Terengganu','Kuantan','Melaka','Seremban','Alor Setar'],ID:['Nunukan','Tarakan','Jakarta','Surabaya','Makassar'],BN:['Bandar Seri Begawan'],SG:['Singapore'],PH:['Manila','Zamboanga','Davao']};
+const VEH=[['m','Motor','Motorbike'],['k','Kereta','Car'],['v','Van','Van'],['l','Lori','Lorry']];
+const CAT=[['Makanan','Food'],['Runcit','Groceries'],['Telefon & aksesori','Phones & accessories'],['Farmasi','Pharmacy'],['Pakaian','Clothing'],['Hardware','Hardware'],['Lain-lain','Other']];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const seed=()=>({lang:'ms',cc:'MY',city:'Tawau',me:{name:'',phone:''},comm:10,myD:null,myS:null,
+rates:{},
+shops:[],drivers:[],orders:[],jobs:[]});
+let S,F={},tab='hantar',shop=null,cart={},pick={veh:'m',ship:'m'},arm='',tt;
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j){S=j.S;F=j.F||{};tab=j.tab||tab;shop=j.shop||null;cart=j.cart||{};pick=j.pick||pick}}catch{}
+S||=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S:{...seed(),lang:S.lang,cc:S.cc,city:S.city},F,tab,shop,cart,pick}))}catch{}};
+const L=(a,b)=>S.lang=='ms'?a:b,cname=c=>{try{return new Intl.DisplayNames([S.lang],{type:'region'}).of(c)}catch{return c}};
+const $$=(n,c=S.cc)=>{try{return new Intl.NumberFormat(c=='MY'?'ms-MY':S.lang=='ms'?'ms-MY':'en',{style:'currency',currency:CUR[c]}).format(n||0)}catch{return CUR[c]+' '+(n||0)}};
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return n>0&&isFinite(n)?n:0},same=x=>x.cc==S.cc&&x.city.trim().toLowerCase()==S.city.trim().toLowerCase();
+const veh=v=>{const x=VEH.find(a=>a[0]==v);return L(x[1],x[2])},say=m=>{$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3500)};
+const sugg=(v,km)=>{const r=S.rates[S.cc]?.[v];return r&&km?Math.round((r[0]+r[1]*km)*100)/100:0};
+const inp=(id,l,o={})=>`<label for="${id}">${l}${o.area?`<textarea id="${id}" rows="2" placeholder="${esc(o.ph)}">${esc(F[id])}</textarea>`:`<input id="${id}" type="${o.t||'text'}" ${o.t=='number'?'inputmode="decimal" min="0" step="any"':''} ${o.list?`list="${o.list}"`:''} placeholder="${esc(o.ph)}" value="${esc(F[id])}">`}</label>`;
+const btn=(a,v,t,c='')=>`<button class="${arm==a+v?'bad':c}" data-a="${a}" data-v="${esc(v)}">${arm==a+v?L('Tekan sekali lagi untuk sahkan','Tap again to confirm'):t}</button>`;
+const seg=(k)=>`<div class="seg" role="group" aria-label="${L('Kenderaan','Vehicle')}">${VEH.map(v=>`<button aria-pressed="${pick[k]==v[0]}" class="${pick[k]==v[0]?'on':''}" data-a="pick" data-v="${k}:${v[0]}">${L(v[1],v[2])}</button>`).join('')}</div>`;
+const intl=(p,c)=>{let d=String(p||'').replace(/\D/g,'');if(c=='MY'&&d[0]=='0')d='6'+d;return d};
+const call=(p,c)=>p?`<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${intl(p,c)}">WhatsApp ${esc(p)}</a>`:'';
+const ex=x=>x.ex?` <span class="chip">${L('contoh','sample')}</span>`:'';
+const STN={baru:['Tunggu kedai terima','Waiting for shop'],cari:['Mencari driver','Finding a driver'],ambil:['Driver pergi ambil','Driver heading to pickup'],bawa:['Dalam perjalanan','On the way'],siap:['Sudah sampai','Delivered'],batal:['Dibatalkan','Cancelled']},stn=s=>L(...STN[s]);
+const route=o=>`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(o.from+', '+o.city)}&destination=${encodeURIComponent(o.to+', '+o.city)}`;
+const farebox=(pre,k,goods)=>`<div class="fare"><span id="${pre}hint"></span><strong id="${pre}tot"></strong>${inp(pre+'fare',L('Tukar tambang (pilihan)','Change the fare (optional)'),{t:'number',ph:CUR[S.cc]})}<span>${L('Bayar tunai atau QR terus kepada driver.','Pay the driver directly by cash or QR.')}</span></div>`;
+const fareOf=(pre,k)=>num(F[pre+'fare'])||sugg(pick[k],num(F[pre+'km']));
+const cartSum=s=>s.items.reduce((a,i)=>a+i.p*(cart[i.id]||0),0);
+function live(){for(const[pre,k]of[['h','veh'],['c','ship']]){if(!$(pre+'tot'))continue;const km=num(F[pre+'km']),f=fareOf(pre,k),s=pre=='c'&&S.shops.find(x=>x.id==shop),g=s?cartSum(s):0;
+$(pre+'hint').textContent=!f?(S.rates[S.cc]?L('Isi jarak untuk nampak tambang','Enter the distance to see the fare'):L('Belum ada kadar di negara ini. Tulis tambang tawaran anda.','No rate set for this country yet. Enter your offer.')):s?L('Barang ','Items ')+$$(g)+' + '+L('tambang ','fare ')+$$(f):L('Tambang ','Fare, ')+veh(pick[k])+(km?', '+km+' km':'');$(pre+'tot').textContent=$$(f+g)}}
+const ok1=L=>`<label class="ck" for="rule"><input type="checkbox" id="rule" ${F.rule?'checked':''}><span>${L('Barang ini sah di sisi undang-undang: tiada dadah, senjata, bahan letupan atau barang seludup.','These items are legal: no drugs, weapons, explosives or smuggled goods.')}</span></label>`;
+const pw=(id,l,ac)=>`<label for="${id}">${l}<input id="${id}" type="password" autocomplete="${ac}" minlength="8"></label>`;
+const acct=()=>recover&&user?`<section class="stackd"><h2>${L('Kata laluan baharu','New password')}</h2>${pw('npass',L('Sekurang-kurangnya 8 aksara','At least 8 characters'),'new-password')}<div><button class="go" data-a="newpass">${L('Simpan','Save')}</button></div></section>`:user?`<section class="stackd"><h2>${L('Akaun saya','My account')}</h2><div class="row sp"><span>${esc(user.email)}</span>${btn('out','',L('Log keluar','Log out'),'alt')}</div></section>`:
+`<section class="stackd"><h2>${L('Log masuk atau daftar','Log in or sign up')}</h2><div class="two">${inp('lmail','E-mel',{t:'email'})}${pw('lpass',L('Kata laluan','Password'),'current-password')}</div><div class="row"><button class="go" data-a="login">${L('Log masuk','Log in')}</button><button data-a="signup">${L('Daftar akaun baharu','Create account')}</button><button class="alt" data-a="forgot">${L('Lupa kata laluan','Forgot password')}</button></div><p class="mut">${L('Nama, telefon dan alamat dalam pesanan hanya dilihat oleh pelanggan, kedai, driver yang mengambil pesanan itu dan admin. Driver berdekatan nampak alamat sebelum ambil kerja.','Names, phones and addresses in an order are seen only by its customer, shop, assigned driver and the admin. Nearby drivers see the addresses before taking a job.')}</p></section>`;
+const V={
+hantar:()=>`<div class="stackd"><h2>${L('Tempah penghantaran di ','Book a delivery in ')}${esc(S.city)}</h2>
+${seg('veh')}
+<div class="two">${inp('hfrom',L('Ambil di mana','Pickup address'),{area:1,ph:L('Contoh: Kedai di Fajar, tingkat bawah','Street, building, landmark')})}${inp('hto',L('Hantar ke mana','Delivery address'),{area:1,ph:L('Contoh: Rumah di Batu 4','Street, building, landmark')})}
+${inp('hfp',L('Telefon di tempat ambil','Phone at pickup'),{t:'tel'})}${inp('hname',L('Nama penerima','Recipient name'))}${inp('htp',L('Telefon penerima','Recipient phone'),{t:'tel'})}${inp('hwhat',L('Barang apa','What are you sending'),{ph:L('Contoh: 1 kotak kasut, 2 kg','e.g. 1 shoe box, 2 kg')})}
+${inp('hkm',L('Jarak (km)','Distance (km)'),{t:'number'})}</div>
+<div><a id="maplink" class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps">${L('Semak jarak di Google Maps','Check distance on Google Maps')}</a></div>
+${farebox('h','veh')}${ok1(L)}<button class="go" data-a="send">${L('Panggil driver','Call a driver')}</button></div>`,
+kedai(){const s=S.shops.find(x=>x.id==shop);if(!s){const l=S.shops.filter(x=>x.ok&&same(x)),q=(F.q||'').toLowerCase(),r=l.filter(x=>(x.name+' '+x.items.map(i=>i.n).join(' ')).toLowerCase().includes(q));
+return`<div class="stackd"><div class="row sp"><h2>${L('Kedai di ','Shops in ')}${esc(S.city)}</h2>${btn('tab','akaun',L('Daftar kedai','Register a shop'),'alt')}</div><div class="row"><div style="flex:1">${inp('q',L('Cari kedai atau barang','Search shops or items'))}</div><button data-a="re" style="align-self:end">${L('Cari','Search')}</button></div>
+${r.length?`<div class="list">${r.map(x=>`<div class="card"><h3>${esc(x.name)}${ex(x)}</h3><span class="mut">${L(...CAT[x.cat])}, ${esc(x.addr)}</span><span>${x.items.slice(0,3).map(i=>esc(i.n)).join(', ')||L('Belum ada barang','No items yet')}</span>${x.open?btn('shop',x.id,L('Buka kedai','Open shop')):`<span class="chip">${L('Tutup sekarang','Closed now')}</span>`}</div>`).join('')}</div>`:`<div class="empty">${L('Tiada kedai dijumpai di kawasan ini. Kedai pertama boleh daftar di tab Akaun.','No shops found in this area. The first shop can register under Account.')}</div>`}</div>`}
+return`<div class="stackd"><div>${btn('shop','',L('Kembali','Back'),'alt')}</div><div><h2>${esc(s.name)}</h2><p class="mut">${esc(s.addr)}</p></div>
+<div class="list">${s.items.map(i=>`<div class="card"><h3>${esc(i.n)}</h3><div class="row sp"><span>${$$(i.p,s.cc)}</span><div class="row qty"><button class="alt" aria-label="${L('Kurang','Less')}" data-a="qty" data-v="${i.id}:-1">−</button><b>${cart[i.id]||0}</b><button aria-label="${L('Tambah','More')}" data-a="qty" data-v="${i.id}:1">+</button></div></div></div>`).join('')}</div>
+${cartSum(s)?`<h2>${L('Hantar ke mana','Deliver to')}</h2>${seg('ship')}<div class="two">${inp('cto',L('Alamat penghantaran','Delivery address'),{area:1})}${inp('cname',L('Nama penerima','Recipient name'))}${inp('ctp',L('Telefon penerima','Recipient phone'),{t:'tel'})}${inp('ckm',L('Jarak dari kedai (km)','Distance from shop (km)'),{t:'number'})}${inp('cnote',L('Nota kepada kedai','Note to the shop'))}</div>${farebox('c','ship')}<button class="go" data-a="buy">${L('Hantar pesanan','Place order')}</button>`:`<div class="empty">${L('Tekan + untuk pilih barang.','Tap + to choose items.')}</div>`}</div>`},
+pesanan(){const l=[...S.orders].filter(o=>o.cust==user?.id).reverse();return`<div class="stackd"><h2>${L('Pesanan saya','My orders')}</h2>${l.length?`<div class="list">${l.map(o=>ocard(o,'c')).join('')}</div>`:`<div class="empty stackd"><span>${L('Belum ada pesanan.','No orders yet.')}</span><div>${btn('tab','hantar',L('Tempah penghantaran','Book a delivery'))}</div></div>`}</div>`},
+driver(){const d=S.drivers.find(x=>x.id==S.myD);if(!d)return`<div class="stackd"><h2>${L('Daftar jadi driver','Register as a driver')}</h2><p class="mut">${L('Terbuka di mana-mana negara. Admin semak dahulu sebelum anda boleh ambil kerja.','Open in every country. An admin reviews you before you can take jobs.')}</p>${seg('dveh')}<div class="two">${inp('dname',L('Nama penuh','Full name'))}${inp('dphone',L('Telefon','Phone'),{t:'tel',ph:S.cc=='MY'?'':'+'})}${inp('dplate',L('Nombor plat','Plate number'))}</div>
+<label class="ck" for="dlic"><input type="checkbox" id="dlic" ${F.dlic?'checked':''}><span>${L('Saya ada lesen memandu, cukai jalan dan insurans yang sah.','I have a valid driving licence, road tax and insurance.')}</span></label><p class="mut">${L('Kawasan: ','Area: ')}${esc(S.city)}, ${esc(cname(S.cc))}. ${L('Tukar di tab Akaun.','Change it under Account.')}</p><button class="go" data-a="regd">${L('Daftar driver','Register')}</button></div>`;
+if(!d.ok)return`<div class="stackd"><h2>${L('Pendaftaran sedang disemak','Your registration is under review')}</h2><p>${L('Admin akan semak maklumat anda. Selepas diluluskan, butang Mula online akan keluar di sini.','An admin will check your details. Once approved, the Go online button appears here.')}</p><div class="row">${btn('deld',d.id,L('Batal daftar','Withdraw'),'alt')}</div></div>`;
+const mine=S.orders.filter(o=>o.did==d.id),act=mine.filter(o=>['ambil','bawa'].includes(o.st)),done=mine.filter(o=>o.st=='siap'),free=S.jobs,sum=done.reduce((a,o)=>a+o.fare-kom(o),0),rt=done.filter(o=>o.rate);
+return`<div class="stackd"><div class="row sp"><div><h2>${esc(d.name)}</h2><p class="mut">${veh(d.veh)} ${esc(d.plate)}, ${esc(d.city)}</p></div>${btn('online','',d.on?L('Sedang online','Online'):L('Mula online','Go online'),d.on?'go':'')}</div>
+<div class="fare"><span>${L('Pendapatan bersih','Net earnings')}</span><strong>${$$(sum,d.cc)}</strong><span>${done.length} ${L('kerja siap, selepas komisen','jobs done, after commission')}${rt.length?`, ${L('penilaian','rating')} ${(rt.reduce((a,o)=>a+o.rate,0)/rt.length).toFixed(1)}/5`:''}</span></div>
+${act.length?`<h2>${L('Kerja sekarang','Current jobs')}</h2><div class="list">${act.map(o=>ocard(o,'d')).join('')}</div>`:''}<h2>${L('Kerja tersedia','Available jobs')}</h2>${!d.on?`<div class="empty">${L('Tekan Mula online untuk nampak kerja.','Go online to see jobs.')}</div>`:free.length?`<div class="list">${free.map(o=>ocard(o,'f')).join('')}</div>`:`<div class="empty">${L('Tiada kerja untuk kenderaan anda buat masa ini.','No jobs for your vehicle right now.')}</div>`}</div>`},
+akaun(){const s=S.shops.find(x=>x.id==S.myS),so=s?S.orders.filter(o=>o.sid==s.id).reverse():[],pend=[...S.shops.map(x=>['shops',x]),...S.drivers.map(x=>['drivers',x])],r=S.rates[S.cc]||{};
+return`<div class="stackd" style="gap:30px">${acct()}<section class="stackd"><h2>${L('Lokasi','Location')}</h2><div class="two"><label for="scc">${L('Negara','Country')}<select id="scc">${Object.keys(CUR).map(c=>[c,cname(c)]).sort((a,b)=>a[1].localeCompare(b[1])).map(c=>`<option value="${c[0]}" ${c[0]==S.cc?'selected':''}>${esc(c[1])} (${CUR[c[0]]})</option>`).join('')}</select></label><label for="scity">${L('Bandar','City or town')}<input id="scity" list="towns" value="${esc(S.city)}"><datalist id="towns">${(TOWNS[S.cc]||[]).map(t=>`<option value="${t}">`).join('')}</datalist></label></div></section>
+<section class="stackd"><h2>${s?esc(s.name):L('Daftar kedai','Register a shop')}</h2>${!s?`<div class="two">${inp('sname',L('Nama kedai','Shop name'))}<label for="scat">${L('Jenis','Type')}<select id="scat">${CAT.map((c,i)=>`<option value="${i}" ${F.scat==i?'selected':''}>${L(...c)}</option>`).join('')}</select></label>${inp('saddr',L('Alamat','Address'))}${inp('sphone',L('Telefon','Phone'),{t:'tel'})}</div><div><button class="go" data-a="regs">${L('Daftar kedai','Register shop')}</button></div>`:
+`<div class="row"><span class="chip ${s.ok?'on':''}">${s.ok?L('Diluluskan','Approved'):L('Sedang disemak','Under review')}</span>${btn('open','',s.open?L('Tutup kedai','Close shop'):L('Buka kedai','Open shop'),'alt')}</div>
+<h3>${L('Barang jualan','Items for sale')}</h3>${s.items.map(i=>`<div class="row sp"><span>${esc(i.n)}, ${$$(i.p,s.cc)}</span>${btn('deli',i.id,L('Padam','Delete'),'alt')}</div>`).join('')||`<p class="mut">${L('Tambah barang pertama anda.','Add your first item.')}</p>`}<div class="two">${inp('iname',L('Nama barang','Item name'))}${inp('iprice',L('Harga','Price')+' ('+CUR[s.cc]+')',{t:'number'})}</div><div><button data-a="addi">${L('Tambah barang','Add item')}</button></div>
+<h3>${L('Pesanan masuk','Incoming orders')}</h3>${so.length?`<div class="list">${so.map(o=>ocard(o,'s')).join('')}</div>`:`<p class="mut">${L('Belum ada pesanan.','No orders yet.')}</p>`}`}</section>
+${!admin?'':`<section class="stackd"><h2>Admin</h2><p class="mut">${L('Hanya anda, pemilik apps, nampak bahagian ini.','Only you, the owner, can see this.')}</p>
+<div class="list">${pend.map(([k,x])=>`<div class="card"><h3>${esc(x.name)}${ex(x)}</h3><span class="mut">${k=='shops'?L('Kedai','Shop'):'Driver, '+veh(x.veh)+' '+esc(x.plate)}, ${esc(x.city)}, ${esc(cname(x.cc))}<br>${esc(x.phone)}</span>${btn('appr',k+':'+x.id,x.ok?L('Gantung','Suspend'):L('Luluskan','Approve'),x.ok?'alt':'go')}</div>`).join('')}</div>
+<div class="fare"><span>${L('Komisen anda di negara ini','Your commission in this country')}</span><strong>${$$(S.orders.filter(o=>o.st=='siap'&&o.cc==S.cc).reduce((a,o)=>a+kom(o),0))}</strong><span>${L('Dipotong daripada tambang setiap penghantaran yang siap. Sekarang ','Taken from the fare of every completed delivery. Now ')}${S.comm}%.</span></div>
+<h3>${L('Komisen belum dibayar driver','Commission drivers still owe you')}</h3>${owe().map(([d,l])=>`<div class="card"><div class="row sp"><h3>${esc(d.name)}</h3><span class="big">${$$(l.reduce((a,o)=>a+kom(o),0),d.cc)}</span></div>${l.map(o=>`<div class="row sp mut"><span>${esc(o.no)}, ${L('tambang','fare')} ${$$(o.fare,o.cc)}</span><span>${$$(kom(o),o.cc)}</span></div>`).join('')}<div class="row">${call(d.phone,d.cc)}${btn('paid',d.id,L('Tanda sudah bayar','Mark as paid'),'go')}</div></div>`).join('')||`<p class="mut">${L('Tiada hutang komisen.','Nothing owed.')}</p>`}
+<h3>${L('Kadar tambang untuk ','Fare rates for ')}${esc(cname(S.cc))} (${CUR[S.cc]})</h3><p class="mut">${L('Kadar permulaan Malaysia ialah cadangan saja. Tukar ikut harga anda.','The starting Malaysia rates are suggestions. Change them to your own.')}</p>
+<div class="two">${VEH.map(v=>`<div class="card"><h3>${L(v[1],v[2])}</h3><div class="two" style="grid-template-columns:1fr 1fr"><label for="r${v[0]}0">${L('Asas','Base')}<input type="number" step="any" min="0" id="r${v[0]}0" value="${r[v[0]]?.[0]??''}"></label><label for="r${v[0]}1">${L('Setiap km','Per km')}<input type="number" step="any" min="0" id="r${v[0]}1" value="${r[v[0]]?.[1]??''}"></label></div></div>`).join('')}</div>
+<label for="rcomm">${L('Komisen apps daripada tambang (%)','App commission on fares (%)')}<input type="number" min="0" max="100" id="rcomm" value="${S.comm}"></label><div><button data-a="rates">${L('Simpan kadar','Save rates')}</button></div>
+</section>`}</div>`}};
+const kom=o=>Math.round(o.fare*(o.comm??0))/100,owe=()=>S.drivers.map(d=>[d,S.orders.filter(o=>o.did==d.id&&o.st=='siap'&&!o.paid&&kom(o)>0)]).filter(x=>x[1].length);
+function ocard(o,w){const d=o.dname?{name:o.dname,phone:o.dphone,plate:o.dplate,cc:o.cc}:null,n=['cari','ambil','bawa','siap'].indexOf(o.st),tot=o.goods+o.fare;
+return`<div class="card"><div class="row sp"><h3>${esc(o.no)}${ex(o)}</h3><span class="chip on">${stn(o.st)}</span></div>
+${o.st!='batal'&&w!='f'?`<div class="steps">${[L('Cari driver','Find driver'),L('Ambil','Pickup'),L('Jalan','On the way'),L('Sampai','Delivered')].map((x,i)=>`<span class="${i<=n?'on':''}">${x}</span>`).join('')}</div>`:''}
+<div><b>${L('Ambil:','Pickup:')}</b> ${esc(o.from)}<br><b>${L('Hantar:','Deliver:')}</b> ${esc(o.to)}${o.toName?', '+esc(o.toName):''}<br><b>${L('Barang:','Items:')}</b> ${esc(o.what)}${o.note?'<br><b>'+L('Nota:','Note:')+'</b> '+esc(o.note):''}</div>
+<div class="row sp"><span class="big">${$$(w=='f'||w=='d'?o.fare:w=='s'?o.goods:tot,o.cc)}</span><span class="mut">${veh(o.veh)}${o.km?', '+o.km+' km':''}</span></div>
+${w=='d'||w=='f'?`<p class="mut">${L('Komisen apps: ','App commission: ')}${$$(Math.round(o.fare*(o.comm??S.comm))/100,o.cc)}</p>`:''}
+${w=='d'&&o.goods?`<p>${L('Kutip daripada penerima: ','Collect from recipient: ')}<b>${$$(tot,o.cc)}</b>. ${L('Bayar kedai: ','Pay the shop: ')}<b>${$$(o.goods,o.cc)}</b></p>`:''}
+${w=='c'&&d?`<p>Driver: <b>${esc(d.name)}</b>, ${esc(d.plate)}</p>${o.st!='siap'?call(d.phone,d.cc):''}`:''}
+${w=='c'&&['cari','ambil','bawa'].includes(o.st)?`<p>${L('PIN penerima. Beri kepada driver hanya bila barang sudah sampai.','Recipient PIN. Give it to the driver only when the items arrive.')}</p><span class="pin">${esc(o.pin)}</span>`:''}
+${w=='c'&&['baru','cari','ambil'].includes(o.st)?btn('cancel',o.id,L('Batalkan','Cancel'),'alt'):''}
+${w=='c'&&o.st=='bawa'?btn('recv',o.id,L('Saya sudah terima barang','I have received the items'),'alt'):''}
+${w=='c'&&o.st=='siap'?(o.rate?`<span class="mut">${L('Penilaian anda','Your rating')}: ${o.rate}/5</span>`:`<div><p>${L('Nilai driver','Rate the driver')}</p><div class="row stars">${[1,2,3,4,5].map(i=>`<button data-a="rate" data-v="${o.id}:${i}">${i}</button>`).join('')}</div></div>`):''}
+${w=='s'&&o.st=='baru'?`<div class="row">${btn('acc',o.id,L('Terima','Accept'),'go')}${btn('cancel',o.id,L('Tolak','Reject'),'alt')}</div>`:''}
+${w=='f'?btn('take',o.id,L('Ambil kerja ini','Take this job'),'go'):''}
+${w=='d'?`<div class="row"><a class="btn alt" target="_blank" rel="noopener" href="${esc(route(o))}">${L('Buka peta','Open map')}</a>${call(o.st=='ambil'?o.fromPhone:o.toPhone,o.cc)}</div>${o.st=='ambil'?btn('got',o.id,L('Barang sudah diambil','Items picked up'),'go'):`${inp('pin'+o.id,L('PIN daripada penerima','PIN from the recipient'),{t:'tel'})}${btn('done',o.id,L('Sahkan sudah sampai','Confirm delivery'),'go')}`}`:''}</div>`}
+const NAV=[['hantar','Hantar','Send','M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10'],['kedai','Kedai','Shops','M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6'],['pesanan','Pesanan','Orders','M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'],['driver','Driver','Driver','M6 20a3 3 0 100-6 3 3 0 000 6zM18 20a3 3 0 100-6 3 3 0 000 6zM9 17h5l3-9h-3M5 11h6l3 4'],['akaun','Akaun','Account','M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-5 4-7 8-7s8 2 8 7']];
+function draw(){dirty=false;document.documentElement.lang=S.lang;$('hero').hidden=tab!='hantar';$('locb').textContent=S.city;$('langb').textContent=S.lang=='ms'?'EN':'BM';
+$('ht').textContent=L('Ambil barang, hantar barang','Pick it up, drop it off');$('hp').textContent=L('Tempah driver berdekatan atau pesan terus dari kedai.','Book a nearby driver or order straight from a shop.');
+$('trial').textContent=L('Tiada sambungan. Sedang cuba lagi.','No connection. Trying again.');
+$('app').innerHTML=V[tab]();$('nav').innerHTML=NAV.map(n=>`<button class="${tab==n[0]?'on':''}" ${tab==n[0]?'aria-current="page"':''} data-a="tab" data-v="${n[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n[3]}"/></svg>${L(n[1],n[2])}</button>`).join('');live();maps();save()}
+const maps=()=>{if($('maplink')&&F.hfrom&&F.hto)$('maplink').href=route({from:F.hfrom,to:F.hto,city:S.city})};
+const need=(...ids)=>{for(const i of ids)if(!String(F[i]||'').trim()){say(L('Sila isi ruang ini dahulu.','Please fill in this field first.'));$(i)?.focus();return false}return true};
+const tel=i=>{if(intl(F[i],S.cc).length>=8)return true;say(L('Nombor telefon nampak tidak lengkap.','The phone number looks incomplete.'));$(i)?.focus();return false};
+const clr=(...ids)=>ids.forEach(i=>delete F[i]),rule=()=>F.rule||(say(L('Sila tandakan pengesahan barang sah.','Please tick the legal items box.')),false);
+const nofare=p=>{say(L('Isi jarak atau tambang dahulu.','Enter a distance or fare first.'));$(p+'km')?.focus()};
+const top_=()=>scrollTo(0,0);
+const ERR={LOGIN:['Sila log masuk dahulu.','Please log in first.'],TERLALU_BANYAK:['Terlalu banyak pesanan belum diambil.','Too many open orders.'],KEDAI_TUTUP:['Kedai ini sudah tutup.','This shop is closed.'],KOSONG:['Barang itu sudah tiada. Pilih semula.','Those items are gone. Choose again.'],SUDAH_DIAMBIL:['Kerja ini sudah diambil driver lain.','Another driver already took this job.'],TIDAK_DIBENARKAN:['Tindakan ini tidak dibenarkan sekarang.','That is not allowed right now.'],
+'Invalid login':['E-mel atau kata laluan salah.','Wrong email or password.'],'already registered':['E-mel ini sudah ada akaun. Tekan Log masuk.','This email already has an account. Log in.'],'not confirmed':['Buka e-mel anda dan tekan pautan pengesahan dahulu.','Open your email and tap the confirmation link first.'],'rate limit':['Terlalu banyak cubaan. Cuba sebentar lagi.','Too many attempts. Try again later.'],duplicate:['Akaun ini sudah mendaftar.','This account is already registered.'],fetch:['Tiada sambungan internet.','No internet connection.']};
+const fail=e=>{const m=String(e?.message||e),k=Object.keys(ERR).find(k=>m.toLowerCase().includes(k.toLowerCase()));say(k?L(...ERR[k]):L('Tidak berjaya: ','Failed: ')+m)};
+const go=async q=>{const{data,error}=await q;if(error)throw error;return data},act=(oid,a,arg=null)=>go(sb.rpc('order_act',{oid,act:a,arg}));
+const all=async q=>{let o=[],p;do{p=await go(q().range(o.length,o.length+999));o=o.concat(p)}while(p.length==1000);return o};
+const inn=()=>{if(user)return true;tab='akaun';shop=null;top_();say(L('Sila log masuk atau daftar dahulu.','Please log in or sign up first.'));return false};
+async function load(){try{
+const[c,sh]=await Promise.all([go(sb.from('settings').select('comm,rates').single()),all(()=>sb.from('shops').select('*').order('id'))]);S.comm=+c.comm;S.rates=c.rates;S.shops=sh;
+if(user){const[ad,dr,or,pi]=await Promise.all([go(sb.from('admins').select('uid')),all(()=>sb.from('drivers').select('*').order('id')),all(()=>sb.from('orders').select('*').order('at').order('id')),all(()=>sb.from('order_pins').select('order_id,pin').order('order_id'))]);
+admin=ad.length>0;const P=Object.fromEntries(pi.map(p=>[p.order_id,p.pin]));S.drivers=dr;S.orders=or.map(o=>({...o,pin:P[o.id]||''}));S.myD=dr.find(d=>d.uid==user.id)?.id||null;const d=dr.find(d=>d.id==S.myD);S.jobs=d?.ok&&d.on?await go(sb.rpc('open_jobs')):[]}
+else{admin=false;S.drivers=[];S.orders=[];S.jobs=[];S.myD=null}
+S.myS=user?sh.find(x=>x.uid==user.id)?.id||null:null;$('net').hidden=true}catch(e){console.error(e);$('net').hidden=false}}
+const typing=()=>/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')||$('lpass')?.value||$('npass')?.value||(tab=='akaun'&&admin&&dirty);
+async function sync(force){await load();const n=JSON.stringify([S,admin,user?.id]);if(force||(n!=sig&&!typing())){sig=n;draw()}}
+const cred=()=>{const email=String(F.lmail||'').trim(),password=$('lpass').value;if(!/^\S+@\S+\.\S+$/.test(email)){say(L('E-mel tidak lengkap.','That email looks incomplete.'));$('lmail').focus();return}if(password.length<8){say(L('Kata laluan mesti sekurang-kurangnya 8 aksara.','The password needs at least 8 characters.'));$('lpass').focus();return}return{email,password}};
+// Tindakan dalam telefon sahaja
+const A={tab(v){tab=v;shop=null;cart={};top_()},lang(){S.lang=S.lang=='ms'?'en':'ms'},re(){},pick(v){const[k,x]=v.split(':');pick[k]=x},shop(v){shop=v||null;cart={};top_()},qty(v){const[i,n]=v.split(':');cart[i]=Math.max(0,(cart[i]||0)+ +n)}};
+// Tindakan yang disimpan di pangkalan data. Pulangkan 1 jika borang belum lengkap.
+const N={
+async login(){const c=cred();if(!c)return 1;user=(await go(sb.auth.signInWithPassword(c))).user},
+async signup(){const c=cred();if(!c)return 1;const d=await go(sb.auth.signUp({...c,options:{emailRedirectTo:location.origin+location.pathname}}));if(d.session){user=d.user;say(L('Akaun siap.','Account created.'))}else say(L('Buka e-mel anda dan tekan pautan pengesahan.','Open your email and tap the confirmation link.'))},
+async forgot(){const e=String(F.lmail||'').trim();if(!e)return say(L('Tulis e-mel anda dahulu.','Enter your email first.')),1;await go(sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname}));say(L('Pautan sudah dihantar ke e-mel anda.','A link has been sent to your email.'))},
+async newpass(){const p=$('npass').value;if(p.length<8)return say(L('Sekurang-kurangnya 8 aksara.','At least 8 characters.')),1;await go(sb.auth.updateUser({password:p}));recover=false;say(L('Kata laluan disimpan.','Password saved.'))},
+async out(){await sb.auth.signOut();user=null;recover=false},
+async send(){if(!need('hfrom','hto','hname','htp','hwhat')||!tel('htp')||!rule())return 1;const fare=fareOf('h','veh');if(!fare)return nofare('h'),1;if(!inn())return;
+await go(sb.rpc('place_order',{p:{cc:S.cc,city:S.city,from:F.hfrom,fromPhone:F.hfp||'',to:F.hto,toName:F.hname,toPhone:F.htp,what:F.hwhat,veh:pick.veh,km:num(F.hkm),fare}}));clr('hfrom','hto','hname','htp','hwhat','hkm','hfp','hfare','rule');tab='pesanan';top_();say(L('Tempahan dihantar kepada driver.','Booking sent to drivers.'))},
+async buy(){if(!need('cto','cname','ctp')||!tel('ctp'))return 1;const fare=fareOf('c','ship');if(!fare)return nofare('c'),1;if(!user)return say(L('Log masuk dahulu di tab Akaun, kemudian pilih barang semula.','Log in under Account first, then choose your items again.')),1;
+await go(sb.rpc('place_order',{p:{sid:shop,cart,to:F.cto,toName:F.cname,toPhone:F.ctp,note:F.cnote||'',veh:pick.ship,km:num(F.ckm),fare}}));clr('cto','cname','ctp','ckm','cnote','cfare');shop=null;cart={};tab='pesanan';top_();say(L('Pesanan dihantar.','Order placed.'))},
+async regd(){if(!need('dname','dphone','dplate')||!tel('dphone'))return 1;if(!F.dlic)return say(L('Sila sahkan lesen, cukai jalan dan insurans.','Please confirm your licence, road tax and insurance.')),1;if(!inn())return;
+await go(sb.from('drivers').insert({name:F.dname,phone:F.dphone,plate:F.dplate,veh:pick.dveh||'m',cc:S.cc,city:S.city}));clr('dname','dphone','dplate','dlic');top_()},
+async online(){const d=S.drivers.find(x=>x.id==S.myD);await go(sb.from('drivers').update({on:!d.on}).eq('id',d.id))},
+async regs(){if(!need('sname','saddr','sphone')||!tel('sphone'))return 1;if(!inn())return;await go(sb.from('shops').insert({name:F.sname,cat:+(F.scat||0),addr:F.saddr,phone:F.sphone,cc:S.cc,city:S.city}));clr('sname','saddr','sphone','scat');say(L('Kedai didaftarkan. Admin akan semak dahulu. Anda boleh mula tambah barang.','Shop registered. An admin will review it. You can start adding items.'))},
+async open(){const s=S.shops.find(x=>x.id==S.myS);await go(sb.from('shops').update({open:!s.open}).eq('id',s.id))},
+async addi(){if(!need('iname','iprice'))return 1;const p=num(F.iprice);if(!p)return say(L('Harga tidak sah.','Invalid price.')),1;const s=S.shops.find(x=>x.id==S.myS);await go(sb.from('shops').update({items:[...s.items,{id:uid(),n:F.iname,p}]}).eq('id',s.id));clr('iname','iprice')},
+async appr(v){const[k,i]=v.split(':'),x=S[k].find(a=>a.id==i);await go(sb.from(k).update({ok:!x.ok}).eq('id',i))},
+async rates(){const q={};for(const[v]of VEH){const a=num($('r'+v+0).value),b=num($('r'+v+1).value);if(a||b)q[v]=[a,b]}const all={...S.rates};if(Object.keys(q).length)all[S.cc]=q;else delete all[S.cc];await go(sb.from('settings').update({rates:all,comm:Math.min(100,num($('rcomm').value))}).eq('id',1));say(L('Kadar disimpan.','Rates saved.'))},
+acc:i=>act(i,'acc').then(()=>0),take:i=>act(i,'take').then(()=>0),got:i=>act(i,'got').then(()=>0),recv:i=>act(i,'recv').then(()=>0),rate(v){const[i,n]=v.split(':');return act(i,'rate',n).then(()=>0)},
+async done(i){const x=await act(i,'done',String(F['pin'+i]||'').trim());if(x!='OK')return say(x=='KUNCI'?L('PIN terkunci. Minta penerima tekan Saya sudah terima barang.','PIN locked. Ask the customer to tap I have received the items.'):L('PIN salah. Minta PIN daripada penerima.','Wrong PIN. Ask the recipient for it.')),1;delete F['pin'+i];say(L('Penghantaran selesai.','Delivery complete.'))},
+cancel:i=>act(i,'cancel').then(()=>0),paid:i=>go(sb.rpc('mark_paid',{ids:S.orders.filter(o=>o.did==i&&o.st=='siap'&&!o.paid).map(o=>o.id)})).then(()=>0),deld:i=>go(sb.from('drivers').delete().eq('id',i)).then(()=>0),
+async deli(i){const s=S.shops.find(x=>x.id==S.myS);await go(sb.from('shops').update({items:s.items.filter(x=>x.id!=i)}).eq('id',s.id))}};
+const TWICE=['cancel','paid','deld','deli','recv'];
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||busy)return;const a=b.dataset.a,v=b.dataset.v||'';
+if(TWICE.includes(a)&&arm!=a+v){arm=a+v;draw();return}arm='';if(A[a]){A[a](v);draw();return}
+if(!sb)return fail('fetch');busy=true;b.disabled=true;try{if(!await N[a](v))await sync(true)}catch(x){fail(x);await sync()}finally{busy=false;b.disabled=false}});
+document.addEventListener('input',e=>{const t=e.target;if(/^r([mkvl][01]|comm)$/.test(t.id))dirty=true;if(!t.id||t.type=='password'||/^(scc|scity|r[mkvl][01]|rcomm)$/.test(t.id))return;F[t.id]=t.type=='checkbox'?t.checked:t.value;live();maps();save()});
+document.addEventListener('change',e=>{if(e.target.id=='scc'){S.cc=e.target.value;S.city=TOWNS[S.cc]?.[0]||cname(S.cc);draw()}if(e.target.id=='scity'&&e.target.value.trim()){S.city=e.target.value.trim();$('locb').textContent=S.city;save()}});
+draw();
+if(!sb)$('net').hidden=false;else{
+sb.auth.onAuthStateChange((ev,ses)=>{user=ses?.user||null;if(ev=='PASSWORD_RECOVERY'){recover=true;tab='akaun'}if(ev!='TOKEN_REFRESHED')setTimeout(()=>{if(!busy)sync(recover)},0)});
+setInterval(()=>{if(!document.hidden&&!busy)sync()},10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy)sync()})}
+}
+</script>
+</body>
+</html>
