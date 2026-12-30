@@ -28,3 +28,5 @@ Setiap hari tambah 2 watak baharu: seorang lelaki dan seorang perempuan. Semua 3
 
 Enjin perlukan Python 3 dengan numpy dan Pillow, serta gcc. Tiada internet diperlukan.
 Setiap watak kira-kira 1.3 MB. GitHub Pages menghadkan laman kepada 1 GB: semak `du -sm --exclude=.git` pada repo, dan beritahu Raz apabila melebihi 800 MB.
+
+Watak dalam `watak-anime.js` masuk sendiri ke arahan Claude melalui `../watak-claude.js`; tiada langkah tambahan.
