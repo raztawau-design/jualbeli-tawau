@@ -1,0 +1,13 @@
+"""Senarai watak anime Raz Ai. Tambah baris baharu di bahagian BAWAH sahaja; jangan ubah yang lama.
+w(id, 'Nama Dua Perkataan', 'l'/'p', ''|'b'|'t', 'kata lain dalam cerita', 'keterangan Inggeris', pilihan rupa...)"""
+W=[]
+KU=['#ffe3cf','#fbd3b4','#eeb68e','#c98a5c','#f9dcc6']
+ANIME=dict(anime=1,kaki=.70,bw=.150,bd=.112,perut=.0,ks=1.0,lengan=.44,tr=.046,kr=.064,hidung=.42,jaw=.90,jari=4,pipi='#ff9a96',mbesar=.58,telinga=None,tinggi=.94)
+def w(f,n,j,um,kata,en,**o):
+    r={**ANIME,'jantina':j,'id':f,**({'bw':.136,'tr':.041,'kr':.058} if j=='p' else {}),**({'kaki':.52,'lengan':.37,'tinggi':.86,'ks':1.08} if um=='b' else {}),**o}
+    W.append(dict(f=f,n=n,j=j,um=um,t='',kata=kata,en=en,r=r))
+B=lambda c,l=1,**k:dict(c=c,lengan=l,**k)
+S=lambda c,pj=1,**k:dict(c=c,pj=pj,**k)
+# ---- 2026-12-31
+w('anime-haruto-bayu','Haruto Bayu','l','','haruto','3D anime wind hero boy with spiky silver blue hair, a teal and white jacket, a red scarf and gloves',kulit=KU[1],rambut='runcing',rambutc='#7fa6e6',kening='#3f5c9c',mata='#12a58c',baju=B('#16868c',tengah='#f4f7fb',tlebar=.040,kolarc='#ffc83a',longgar=.014,lenganc='#f4f7fb'),seluar=S('#2b3358',lipat='#ffc83a'),skaf='#e8404c',sarung='#2b3358',tpinggang=dict(c='#3a2a40',c2='#ffc83a'),kasut=('#e8404c','#ffffff'))
+w('anime-yumi-kirana','Yumi Kirana','p','','yumi','3D anime star heroine girl with long rose hair, violet eyes, a purple and white outfit, a short cape and boots',kulit=KU[0],rambut='panjang',rambutc='#f27aa8',kening='#b04472',mata='#7d46e0',belah=-.03,baju=B('#fbf8ff',kolarc='#7a52d6',lambang=('bintang','#ffcf3f')),skirt=S('#7a52d6',.34,lebar=.10),seluar=S('#3b2a66'),kasut=('#7a52d6','#ffffff'),but=1,sarung='#7a52d6')
