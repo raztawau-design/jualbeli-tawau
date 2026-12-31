@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ahli Raz Ai</title><meta name="description" content="Jadi ahli Raz Ai, semak tempoh keahlian dan tonton video tutorial."><meta name="theme-color" content="#120b08">
+<meta property="og:title" content="Ahli Raz Ai"><meta property="og:description" content="Jadi ahli, semak tempoh keahlian dan tonton video tutorial."><meta property="og:image" content="https://raztawau-design.github.io/jualbeli-tawau/raz-ai/ikon-512.png">
+<link rel="icon" type="image/png" href="../raz-ai/ikon-192.png"><link rel="apple-touch-icon" href="../raz-ai/ikon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#120b08;--kad:#1f150d;--garis:#6b4f1f;--ink:#fff3d6;--lembut:#d9c69a;--emas:#f2bd3f;--gelap:#2b0910;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif}
+[hidden]{display:none!important}img{max-width:100%;display:block}h1,h2,h3,p{margin:0}h1,h2{font-family:"Bowlby One",Figtree,sans-serif;font-weight:400;line-height:1.12;text-wrap:balance}h2{font-size:clamp(25px,5vw,34px)}
+a{color:var(--emas)}.l{width:min(100% - 32px,1040px);margin:auto}section{padding:44px 0 0}.lembut{color:var(--lembut)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 22px;border:0;border-radius:14px;background:var(--emas);color:var(--gelap);font:800 17px/1.2 Figtree,sans-serif;text-decoration:none;cursor:pointer;text-align:center}.b.dua{background:#fff3d6}.b.garis{background:none;color:var(--ink);border:1.5px solid var(--garis)}.b:disabled{opacity:.6;cursor:default}
+:is(a,button,summary):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pentas{position:relative;overflow:hidden;background:radial-gradient(ellipse 420px 340px at 50% 74%,#8a5a16,#3a1d0e 60%,#1d0d09)}
+.pentas::before,.pentas::after{content:"";position:absolute;z-index:1;top:0;bottom:26px;width:clamp(24px,8vw,120px);background:repeating-linear-gradient(90deg,#7d0f1f 0 7px,#c3182f 12px 17px,#7d0f1f 24px)}.pentas::before{left:0}.pentas::after{right:0}
+.pentas .isi{position:relative;z-index:2;text-align:center;padding:34px clamp(36px,10vw,140px) 0;display:grid;justify-items:center;gap:14px}
+h1{font-size:clamp(34px,8.4vw,60px);color:#ffd75e}.pentas p{max-width:34ch;font-size:18px}.pentas .bt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.wt{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,3vw,40px);height:clamp(190px,40vw,290px);margin-top:6px}.wt img{height:74%;width:auto;animation:g 2.4s ease-in-out infinite}.wt img:nth-child(2){height:100%;animation-delay:-.8s}.wt img:nth-child(3){animation-delay:-1.6s}@keyframes g{50%{transform:translateY(-10px) rotate(1.5deg)}}
+.lantai{position:relative;z-index:2;height:26px;margin-top:-12px;background:linear-gradient(#d99a1c,#7a4a0d);z-index:1}
+.kad{background:var(--kad);border:1px solid var(--garis);border-radius:20px;padding:20px}
+#ahli{display:grid;gap:14px;margin-top:28px;background:linear-gradient(120deg,#3b2410,#1f150d);border:2px solid var(--emas)}#ahli .at{display:flex;gap:14px;align-items:center}#ahli .at img{width:56px;height:56px;border-radius:14px}#ahli h2{font-size:22px}#tamat{font-size:20px;font-weight:800;color:var(--emas)}#ahli .bt{display:flex;flex-wrap:wrap;gap:10px}#nota:empty{display:none}
+#video{display:grid;gap:18px;margin-top:18px}.v{display:grid;gap:18px}.v .muka{position:relative;display:block;border-radius:16px;overflow:hidden;background:#000;color:#fff;text-decoration:none}.v .muka img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
+.v .main{position:absolute;inset:auto 12px 12px;min-height:52px;border-radius:14px;background:#c4001a;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:17px}.v .main.nanti{background:#2b1a08;color:var(--ink);border:1.5px solid var(--garis)}
+.v h3{font-size:21px;line-height:1.25}.bab{display:grid;gap:6px;margin-top:14px;padding:0;list-style:none}.bab a,.bab span.r{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 12px;border-radius:10px;background:#2b1d10;color:var(--ink);text-decoration:none}.bab b{color:var(--emas);font-variant-numeric:tabular-nums;min-width:42px}
+#pakej{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}#pakej .kad{display:grid;gap:4px;padding:16px}#pakej b{font-size:21px}
+ol.cara{display:grid;gap:12px;margin:18px 0 0;padding:0;list-style:none;counter-reset:c}ol.cara li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}ol.cara li::before{counter-increment:c;content:counter(c);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--emas);color:var(--gelap);font-weight:800;font-size:20px}
+details{border-bottom:1px solid var(--garis)}summary{min-height:52px;padding:14px 0;font-weight:700;cursor:pointer}details p{padding:0 0 16px;max-width:65ch}
+footer{margin-top:52px;padding:26px 0 40px;border-top:1px solid var(--garis);display:flex;flex-wrap:wrap;gap:8px 22px}footer a{min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:760px){.v{grid-template-columns:340px 1fr;align-items:start}.bab{grid-template-columns:1fr 1fr}#ahli{grid-template-columns:1fr auto;align-items:center}#nota{grid-column:1/-1}ol.cara{grid-template-columns:repeat(3,1fr);gap:26px}ol.cara li{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.wt img{animation:none}html{scroll-behavior:auto}}
+</style></head><body>
+<header class="pentas"><div class="isi"><h1>Ahli Raz Ai</h1><p>Buat video kartun 3D sendiri dalam telefon, dengan suara dan sari kata.</p><div class="bt"><a class="b" href="../raz-ai/">Daftar jadi ahli</a><a class="b dua" href="#tutorial">Video tutorial</a></div><div class="wt" aria-hidden="true"><img src="../raz-ai/muka/kucing-oyen-lompat.webp" alt=""><img src="../raz-ai/muka/puteri-melur-lompat.webp" alt=""><img src="../raz-ai/muka/naga-delima-lompat.webp" alt=""></div></div><div class="lantai"></div></header>
+<main class="l">
+<div class="kad" id="ahli"><div class="at"><img src="../raz-ai/ikon-192.png" alt="" id="gbr"><div><h2 id="nama">Semak keahlian saya</h2><p id="tamat" hidden></p><p class="lembut" id="ket">Masuk dengan akaun Google yang awak guna dalam Raz Ai.</p></div></div><div class="bt"><button class="b" id="masuk" type="button">Masuk dengan Google</button><a class="b" id="buka" href="../raz-ai/" hidden>Buka Raz Ai</a><a class="b dua" id="wa" target="_blank" rel="noopener" hidden>Sambung melalui WhatsApp</a><button class="b garis" id="keluar" type="button" hidden>Keluar</button></div><p id="nota" role="status"></p></div>
+<section id="tutorial"><h2>Video tutorial</h2><div id="video"></div></section>
+<section id="hPakej"><h2>Pakej ahli</h2><p class="lembut" style="margin-top:8px">Semua pakej dapat guna Raz Ai sepenuhnya. Yang berbeza hanya tempohnya.</p><div id="pakej"></div><a class="b" href="../raz-ai/">Daftar jadi ahli</a></section>
+<section><h2>Cara jadi ahli</h2><ol class="cara"><li><div><h3>Subscribe dan follow</h3><p class="lembut">Buka Raz Ai, subscribe YouTube dan follow Facebook Raz Tawau.</p></div></li><li><div><h3>Daftar</h3><p class="lembut">Masuk dengan Google, kemudian isi nombor telefon untuk minta kod.</p></div></li><li><div><h3>Isi kod admin</h3><p class="lembut">Admin hantar kod ke nombor awak. Isi kod itu dan terus guna.</p></div></li></ol></section>
+<section><h2>Soalan lazim</h2><div style="margin-top:10px"><details><summary>Boleh guna di berapa telefon?</summary><p class="lembut">Satu akaun untuk satu peranti sahaja.</p></details><details><summary>Apa jadi bila tempoh tamat?</summary><p class="lembut">Awak tidak dapat masuk sehingga admin sambung tempoh. Hubungi admin untuk sambung.</p></details><details><summary>Siapa nampak video saya?</summary><p class="lembut">Pemilik Raz Ai boleh melihat bila awak guna Raz Ai dan tajuk video awak. Video dan cerita penuh awak tidak dilihat.</p></details></div></section>
+<footer><a href="../raz-ai/">Raz Ai</a><a href="https://www.youtube.com/@raztawau" target="_blank" rel="noopener">YouTube @raztawau</a><a href="https://www.facebook.com/raz.tawau" target="_blank" rel="noopener">Facebook Raz Tawau</a></footer>
+</main>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},msa=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+/* ---------- video dan pakej daripada data.json ---------- */
+const YT=(id,s)=>'https://www.youtube.com/watch?v='+encodeURIComponent(id)+(s?'&t='+s+'s':'');
+fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
+ $('video').replaceChildren(...D.video.map(v=>{const ada=/^[\w-]{11}$/.test(v.id||''),m=el(ada?'a':'div',{className:'muka'},el('img',{src:v.gambar||'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg',alt:'',loading:'lazy'}),el('span',{className:'main'+(ada?'':' nanti'),textContent:ada?'▶ Tonton di YouTube':'Akan datang di YouTube'}));
+  if(ada){m.href=YT(v.id);m.target='_blank';m.rel='noopener';m.setAttribute('aria-label','Tonton '+v.tajuk+' di YouTube')}
+  const L=(v.bab||[]).map(([s,t])=>{const a=el(ada?'a':'span',{className:ada?'':'r'},el('b',{textContent:msa(s)}),t);if(ada){a.href=YT(v.id,s);a.target='_blank';a.rel='noopener'}return el('li',{},a)});
+  return el('article',{className:'v kad'},m,el('div',{},el('h3',{textContent:v.tajuk}),el('p',{className:'lembut',textContent:v.info||''}),L.length?el('ol',{className:'bab'},...L):''))}));
+ $('pakej').replaceChildren(...D.pakej.map(p=>el('div',{className:'kad'},el('b',{textContent:p.tempoh}),el('span',{className:'lembut',textContent:p.harga||'Harga: tanya admin'}))));
+}).catch(()=>{$('video').textContent='Video tidak dapat dimuatkan. Semak internet, kemudian buka semula halaman ini.';$('hPakej').hidden=true});
+/* ---------- status ahli: baca sahaja, guna akaun dan pangkalan data Raz Ai yang sama ---------- */
+const FB={apiKey:"AIzaSyA0vuXCMgGSxXrzMEqpyakuHCFsLayXN40",authDomain:"raz-ai-b9f32.firebaseapp.com",projectId:"raz-ai-b9f32",storageBucket:"raz-ai-b9f32.firebasestorage.app",messagingSenderId:"279757993282",appId:"1:279757993282:web:6805fbf682f0390d3f04db"};
+let auth,db,sedia,gil=0;const nota=t=>$('nota').textContent=t||'',skrip=u=>new Promise((y,n)=>{const s=el('script',{src:u,onload:y,onerror:n});document.head.append(s)});
+const muat=()=>sedia||=(async()=>{const cuba=async f=>{for(const u of['https://www.gstatic.com/firebasejs/10.12.2/','https://cdn.jsdelivr.net/npm/firebase@10.12.2/'])try{return await skrip(u+'firebase-'+f+'-compat.js')}catch{}throw Error('muat')};for(const f of['app','auth','firestore'])await cuba(f);if(!firebase.apps.length)firebase.initializeApp(FB);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(papar)})().catch(e=>{sedia=null;throw e});
+const baca=async p=>{try{const d=await db.doc(p).get({source:'server'});return d.exists?d.data():null}catch(e){if(e.code==='permission-denied')return undefined;throw e}};
+async function papar(u){const g=++gil;$('masuk').hidden=!!u;$('keluar').hidden=!u;$('buka').hidden=!u;$('wa').hidden=true;$('tamat').hidden=true;$('masuk').disabled=false;
+ if(!u){$('nama').textContent='Semak keahlian saya';$('ket').textContent='Masuk dengan akaun Google yang awak guna dalam Raz Ai.';return}
+ $('nama').textContent=u.displayName||'Akaun Google';$('ket').textContent='Menyemak keahlian.';nota('');
+ try{const pem=await baca('pemilik/semak');if(g!==gil)return;if(pem!==undefined){$('ket').textContent='Awak pemilik Raz Ai.';return}
+  const a=await baca('ahli/'+u.uid);if(g!==gil)return;if(!a){$('ket').textContent='Akaun ini belum menjadi ahli. Buka Raz Ai untuk daftar atau isi kod admin.';return}
+  const[t,w]=await Promise.all([baca('tempoh/'+u.uid),baca('tetapan/awam').catch(()=>null)]);if(g!==gil)return;const ms=t?.tamat?.toMillis?.()||0,baki=Math.ceil((ms-Date.now())/864e5),tk=ms?new Date(ms).toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'}):'';
+  $('tamat').hidden=false;if(!ms){$('tamat').textContent='Ahli aktif';$('ket').textContent='Tiada tarikh tamat ditetapkan.'}else if(ms<Date.now()){$('tamat').textContent='Tempoh sudah tamat';$('ket').textContent='Tamat pada '+tk+'. Hubungi admin untuk sambung.'}else{$('tamat').textContent='Ahli aktif, '+(baki<=1?'hari terakhir':baki+' hari lagi');$('ket').textContent='Aktif sehingga '+tk+'.'}
+  const n=String(w?.wa||'').replace(/\D/g,'');if(n&&ms&&baki<=7){$('wa').hidden=false;$('wa').href='https://wa.me/'+n+'?text='+encodeURIComponent('Hai, saya '+(u.displayName||'')+' ('+u.email+'). Saya mahu sambung tempoh ahli Raz Ai.')}
+ }catch{if(g===gil)$('ket').textContent='Keahlian tidak dapat disemak. Semak internet, kemudian buka semula halaman ini.'}}
+$('masuk').onclick=async()=>{nota('');$('masuk').disabled=true;try{await muat();const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});await auth.signInWithPopup(p)}catch(e){nota(e.message==='muat'?'Google belum dapat dimuatkan. Semak internet, kemudian cuba lagi.':/popup-closed|cancelled/.test(e.code)?'':/popup-blocked/.test(e.code)?'Telefon menyekat tetingkap Google. Benarkan pop-up, kemudian cuba lagi.':'Google tidak dapat dibuka di sini. Buka halaman ini dalam Safari atau Chrome, bukan dalam Facebook atau TikTok.')}finally{$('masuk').disabled=false}};
+$('keluar').onclick=()=>auth.signOut();muat().catch(()=>{});
+</script></body></html>
