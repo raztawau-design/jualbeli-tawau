@@ -89,3 +89,6 @@
 .tm1{--aksi:#f2bd3f;--aksiT:#2b0910}.tm2{--aksi:#ffd23f;--aksiT:#12344a}.tm3{--aksi:#e0112b;--aksiT:#fff}.tm4{--aksi:#0c3b3a;--aksiT:#fff}
 .tm #pagar :is(#ptukar,#psalin,#pdaftk,#mtnP,#pdlms,#pwa,#ikutM){background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
 .tm #pagar :is(#pdafb,#pdlmb){background:var(--aksi);color:var(--aksiT);border:0}
+
+/* butang tutorial YouTube di atas gambar muka depan */
+.tm #pagar #lgV{position:absolute;top:calc(clamp(160px,100svh - var(--borang),350px) - 62px);z-index:5;inset-inline-end:14px;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:22px;border:2px solid #fff;background:#c4001a;color:#fff;font:800 15px/1 Figtree,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px #0008}

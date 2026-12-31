@@ -13,5 +13,7 @@ D.classList.add('tm','tm'+(n+1));
 if(m.f){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+m.f+'&display=swap';document.head.append(l)}
 const H=document.getElementById('lgH');
 if(H)m.w.forEach((w,i)=>{const g=new Image;g.className='w'+(i+1);g.alt='';g.style.animationDelay=-i*.7+'s';g.src='muka/'+w+'.webp';H.append(g)});
+/* butang tutorial: muncul hanya bila video pertama dalam ../ahli/data.json sudah ada ID YouTube */
+if(H)fetch('../ahli/data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const id=d.video?.[0]?.id||'';if(!/^[\w-]{11}$/.test(id))return;const a=document.createElement('a');a.id='lgV';a.href='https://www.youtube.com/watch?v='+id;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Tonton tutorial di YouTube');a.textContent='\u25B6 Tutorial';H.after(a)}).catch(()=>{});
 /* muka cerah (2 dan 3) ada versi malam sendiri untuk butang matahari */
 return{giliran,nombor:n+1,malam(){if(!document.body.classList.contains('kunci')||n!==1&&n!==2)return false;D.classList.toggle('malam');return true}}})();
