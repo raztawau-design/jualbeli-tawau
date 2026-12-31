@@ -4,8 +4,9 @@ window.WATAKCLAUDE=(()=>{'use strict';
 const AN=window.WATAKANIME||[],L=[...AN,...(window.WATAK100||[])],HAD=6,PILIH={},HELAI=['diri2','cakap2','fikir2','sedih2','nangis2','duduk2','dudukc2','tunjuk2','takut2','lambai2','jalan','lari','lompat','tumbuk','tendang','menari'],
 el=(n,p={},...k)=>{const e=Object.assign(document.createElement(n),p);e.append(...k);return e},ada=(t,w)=>new RegExp('(?<![\\p{L}\\p{N}])(?:'+w+')(?![\\p{L}\\p{N}])','iu').test(t);
 /* watak anime dikesan melalui nama pertama; 100 watak lain hanya melalui nama penuh */
-const kesan=t=>L.filter((q,i)=>ada(t,i<AN.length?q[6]:q[1])).map(q=>q[0]),man=id=>PILIH[id]||(PILIH[id]={}),
-guna=(t,id)=>{const m=man(id),k=kesan(t);return L.map(q=>q[0]).filter(f=>m[f]??k.includes(f)).slice(0,HAD)};
+const kesan=t=>L.filter((q,i)=>ada(t,i<AN.length?q[6]:q[1])).map(q=>q[0]),man=id=>PILIH[id]||(PILIH[id]={}),simpanP=()=>{try{localStorage.razpilih3d=JSON.stringify(PILIH)}catch{}},
+/* watak Raz Ai hanya masuk bila pengguna sendiri menekannya, dan kekal untuk siri itu */
+guna=(t,id)=>{const m=man(id);return L.map(q=>q[0]).filter(f=>m[f]===true).slice(0,HAD)};try{Object.assign(PILIH,JSON.parse(localStorage.razpilih3d||'{}'))}catch{}
 const JS=String.raw`/* watak 3D Raz Ai: gambar gerakan sebenar. Jangan lukis semula watak ini. */
 const GW={diri:['diri2',12,1,10],cakap:['cakap2',12,1,11],fikir:['fikir2',8,1,7.5],sedih:['sedih2',8,1,6],nangis:['nangis2',8,0,8],duduk:['duduk2',8,1,7.5],dudukc:['dudukc2',8,1,10],tunjuk:['tunjuk2',8,1,9.5],takut:['takut2',8,0,11],lambai:['lambai2',8,0,10.5],jalan:['jalan',12,0,12.8],lari:['lari',12,0,19.4],menari:['menari',8,0,7]},IMGW={};
 window.SEDIA=Promise.all(Object.entries(DATAW).flatMap(([id,h])=>Object.entries(h).map(async([n,u])=>{const i=new Image();i.src=u;await i.decode();IMGW[id+'/'+n]=i})));
@@ -43,7 +44,7 @@ print('SIAP:',', '.join(I))`;
 const teks=(t,id)=>{const G=guna(t,id);if(!G.length)return'';return`
 ### Watak 3D Raz Ai (WAJIB guna, jangan lukis semula)
 
-Watak ini ada gambar gerakan 3D sebenar milik pengguna. Lukis dengan \`anime({...})\`, bukan \`orang\`. Rupa, warna dan bajunya tidak boleh diubah.
+Watak ini ada gambar gerakan 3D sebenar milik pengguna. Lukis dengan \`anime({...})\`, bukan \`pelaku\`. Rupa, warna dan bajunya tidak boleh diubah.
 
 ${G.map(f=>{const q=L.find(x=>x[0]===f);return`- ${q[1]}: id \`${f}\` (${q[2]==='p'?'perempuan':'lelaki'})`}).join('\n')}
 
@@ -51,7 +52,7 @@ ${G.map(f=>{const q=L.find(x=>x[0]===f);return`- ${q[1]}: id \`${f}\` (${q[2]===
 2. Kalau \`GAGAL\`, berhenti dan minta pengguna melampirkan \`watak-raz.zip\` (dalam Raz Ai, tekan "Simpan pek watak"), kemudian jalankan semula. Jangan ganti dengan watak lukisan sendiri. Ini satu-satunya sebab untuk berhenti dan bertanya.
 3. \`render.py\` memasukkan watak itu sendiri. Contoh dalam \`lukis()\`: \`anime({id:'${G[0]}',x:W*.35,y:H*.76,s:M*.8,arah:1,aksi:t<2?'jalan':'cakap'})\`.
 
-\`x\` tengah badan, \`y\` tapak kaki, \`s\` tinggi badan (\`M*.6\` hingga \`M*1.1\`), \`arah\` 1 menghadap kanan dan -1 menghadap kiri. Aksi: diri, cakap, jalan, lari, duduk, lambai, tunjuk, fikir, sedih, nangis, takut, lompat, menari, tumbuk, tendang. Yang sedang bercakap: \`cakap:1\`. Beri \`fasa\` berbeza kepada setiap watak supaya gerakan tidak serentak. Untuk dekat muka, besarkan dengan \`kamera\`. Watak lain yang tidak disenaraikan di atas masih dilukis dengan \`orang\`. Pilih latar yang berisipadu dan lembut supaya sesuai dengan watak 3D.
+\`x\` tengah badan, \`y\` tapak kaki, \`s\` tinggi badan (\`M*.6\` hingga \`M*1.1\`), \`arah\` 1 menghadap kanan dan -1 menghadap kiri. Aksi: diri, cakap, jalan, lari, duduk, lambai, tunjuk, fikir, sedih, nangis, takut, lompat, menari, tumbuk, tendang. Yang sedang bercakap: \`cakap:1\`. Beri \`fasa\` berbeza kepada setiap watak supaya gerakan tidak serentak. Untuk dekat muka, besarkan dengan \`kamera\`. Watak lain dalam \`watak.js\` dilukis dengan \`pelaku\`. Pilih latar yang berisipadu dan lembut supaya sesuai dengan watak 3D.
 
 =====FAIL anime.js=====
 ${JS}
@@ -71,9 +72,9 @@ const pek=async(G,lapor=()=>{})=>{const F=[];for(const f of G){lapor('Menyediaka
 /* ---------- pilihan watak dalam panel Claude ---------- */
 function panel(teksF,id,ubah=()=>{}){const h=el('div',{className:'wcl'}),b=el('div',{className:'wclB'}),m=el('p',{className:'zstm',role:'status'}),s=el('button',{type:'button',textContent:'Simpan pek watak'});let siap=null;
  h.style.cssText='margin:12px 0';b.style.cssText='display:flex;gap:8px;overflow-x:auto;padding:4px 0';
- const lukis=()=>{const G=guna(teksF(),id),k=kesan(teksF());siap=null;s.textContent='Simpan pek watak';s.hidden=!G.length;b.replaceChildren(...L.filter((q,i)=>i<AN.length||G.includes(q[0])||k.includes(q[0])).map(q=>{const on=G.includes(q[0]),x=el('button',{type:'button'},el('img',{src:'watak/'+q[0]+'/muka2.webp',alt:'',loading:'lazy'}),el('span',{textContent:q[1]}));x.setAttribute('aria-pressed',on);x.style.cssText='flex:0 0 92px;padding:6px;display:grid;gap:4px;font-size:13px;line-height:1.2;justify-items:center;'+(on?'outline:3px solid var(--red);':'');x.firstChild.style.cssText='width:76px;height:87px;border-radius:10px;object-fit:cover';x.onclick=()=>{if(!on&&G.length>=HAD){m.textContent='Paling banyak '+HAD+' watak.';return}man(id)[q[0]]=!on;const y=b.scrollLeft;m.textContent='';lukis();b.scrollLeft=y;ubah()};return x}))};
+ const lukis=()=>{const G=guna(teksF(),id),k=kesan(teksF());siap=null;s.textContent='Simpan pek watak';s.hidden=!G.length;b.replaceChildren(...L.filter((q,i)=>i<AN.length||G.includes(q[0])||k.includes(q[0])).map(q=>{const on=G.includes(q[0]),x=el('button',{type:'button'},el('img',{src:'watak/'+q[0]+'/muka2.webp',alt:'',loading:'lazy'}),el('span',{textContent:q[1]}));x.setAttribute('aria-pressed',on);x.style.cssText='flex:0 0 92px;padding:6px;display:grid;gap:4px;font-size:13px;line-height:1.2;justify-items:center;'+(on?'outline:3px solid var(--red);':'');x.firstChild.style.cssText='width:76px;height:87px;border-radius:10px;object-fit:cover';x.onclick=()=>{if(!on&&G.length>=HAD){m.textContent='Paling banyak '+HAD+' watak.';return}man(id)[q[0]]=!on;simpanP();const y=b.scrollLeft;m.textContent='';lukis();b.scrollLeft=y;ubah()};return x}))};
  s.onclick=async()=>{try{if(!siap){s.disabled=true;siap=await pek(guna(teksF(),id),t=>m.textContent=t)}s.disabled=false;
   if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)&&navigator.canShare?.({files:[siap]})){try{await navigator.share({files:[siap]});m.textContent='Lampirkan watak-raz.zip dalam perbualan Claude yang sama.';return}catch(e){if(e.name==='AbortError')return;if(e.name==='NotAllowedError'){s.textContent='Pek sedia. Tekan sekali lagi';m.textContent='';return}}}
   const a=el('a',{href:URL.createObjectURL(siap),download:siap.name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);m.textContent='Pek sudah disimpan. Lampirkan watak-raz.zip dalam perbualan Claude yang sama.'}catch(e){console.warn(e);siap=null;s.disabled=false;m.textContent='Pek tidak dapat disediakan. Semak internet, kemudian cuba lagi.'}};
- h.append(el('h4',{textContent:'Watak 3D Raz Ai'}),el('p',{className:'soft',textContent:'Watak anime yang disebut dalam cerita dipilih sendiri. Tekan untuk tambah atau buang. Jika tiada yang dipilih, Claude mereka wataknya sendiri.'}),b,s,el('p',{className:'soft',textContent:'Claude cuba mengambil gambar watak sendiri. Jika ia minta fail, simpan pek watak dan lampirkan.'}),m);lukis();const ikut=()=>{if(!h.isConnected)return document.removeEventListener('change',ikut);lukis()};document.addEventListener('change',ikut);return h}
-return{teks,panel,guna,kesan,pek}})();
+ h.append(el('h4',{textContent:'Watak 3D Raz Ai'}),el('p',{className:'soft',textContent:'Pilihan sahaja. Tiada watak Raz Ai masuk ke dalam video kecuali awak tekan di sini.'}),b,s,el('p',{className:'soft',textContent:'Claude cuba mengambil gambar watak sendiri. Jika ia minta fail, simpan pek watak dan lampirkan.'}),m);lukis();const ikut=()=>{if(!h.isConnected)return document.removeEventListener('change',ikut);lukis()};document.addEventListener('change',ikut);return h}
+return{teks,panel,guna,kesan,pek,nama:f=>L.find(q=>q[0]===f)?.[1]||''}})();
