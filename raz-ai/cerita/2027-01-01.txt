@@ -1,0 +1,220 @@
+# Sejarah Islam|Lubang Kecil di Bilik Gelap|A=wafi,B=drsara,Z=wzaman7|misteri
+"Kenapa kita boleh nampak?" tanya Wafi. "Mata kita keluar cahayakah?"|x_sj5|none|ding|A! talk;B stand|wide
+Doktor Sara tersenyum. "Dahulu, ramai cendekiawan memang percaya begitu."|x_sj5|kenangan|gambusraya|B! laugh;A think|medium
+Lebih seribu tahun dahulu, di Basra, lahir seorang ilmuwan bernama Ibnu al-Haytham.|x_is2|sinar|gambusraya|Z walk|wide
+Dia tidak mahu percaya sahaja. Dia mahu menguji.|x_is5|none|kertas|Z! think|close
+Dia mengkaji cahaya yang masuk ke bilik gelap melalui satu lubang kecil.|x_is5*|suluh|kerlip|Z point|medium
+Beberapa lampu diletakkan di luar. Satu lampu ditutup, satu tompok cahaya di dalam pun hilang.|x_is5*|suluh|klik|Z! point|low
+Cahaya bergerak lurus. Dan kita melihat kerana cahaya masuk ke mata, bukan keluar daripadanya.|x_is5|sinar|harpa|Z stand|medium
+Semua itu ditulisnya dalam Kitab al-Manazir. Kemudian, ilmuwan Eropah turut mempelajarinya.|x_is5|kelip|kertas|Z write|wide
+Malam itu Wafi menebuk lubang pada kotak kasut. Lampu di dinding muncul terbalik!|bilik*|suluh|terkejut|A! jump|close
+Orang yang bijak tidak malu bertanya, "Betulkah?" Kemudian dia pergi mencari buktinya.|x_sj5|bintang|menang|A cheer;B clap|medium
+# Sejarah|Kapal Karam Yang Membawa Khazanah Melaka|A=zikri,B=tokwan,Z=wzaman9|misteri
+"Tok, betulkah ada kapal penuh harta di dasar laut dekat Sumatera?" tanya Zikri.|x_bl1|none|ding|A! talk;B sit|wide
+Tok Wan mengangguk. "Namanya Flor de la Mar. Maksudnya, Bunga Laut."|x_bl1|kenangan|gambusraya|B! talk;A sit|medium
+Pada tahun 1511, Portugis menawan Melaka. Istana dan kota itu dirampas hartanya.|x_pr8|api|dumdum|Z point|wide
+Kapal itu sudah tua dan pernah bocor. Tetapi muatannya besar, jadi harta dimasukkan juga.|x_pr4|dust|kapal|Z carry|medium
+Dalam pelayaran pulang, ribut melanda di perairan Sumatera.|n_ribut*|kilat|petir|Z scared|low
+Kapal itu pecah dan karam. Panglimanya, Afonso de Albuquerque, terselamat. Hartanya tidak.|n_ribut*|rain|ombakpecah|Z swim|wide
+Lebih lima ratus tahun orang mencarinya. Belum ada penemuan yang disahkan.|n_dasarlaut|buih|anginlalu|-|wide
+"Kalau Zikri jumpa, kita kayalah, Tok!" Tok Wan ketawa kecil.|x_bl1|bintang|duit|A! jump;B laugh|medium
+"Kalau jumpa, pulangkan kepada muzium. Itu bukan emas sahaja. Itu cerita kita."|x_bl1|hati|gambusraya|B! talk;A think|close
+Harta yang dirampas tidak pernah sampai. Tetapi ceritanya sampai kepada kita.|n_dasarlaut|kelip|ombakpecah|-|wide
+# Perang|Peta Yang Sengaja Silap|A=wzaman5,B=wzaman1,C=wzaman3|semangat
+Tentera musuh menangkap seorang pelukis peta. "Lukis jalan ke kampungmu," perintah panglima.|x_pr3*|api|tegang|B! point;A kneel|wide
+Pelukis itu tahu, kampungnya hanya ada petani, orang tua dan kanak-kanak.|x_pr3*|kelabu|jantung|A think|close
+Dia melukis sepanjang malam. Gunungnya betul. Sungainya betul. Setiap pokok pun betul.|x_pr3*|suluh|kertas|A write|medium
+Hanya satu yang silap. Kampung itu diletakkan di sebelah barat, bukan timur.|x_pr3*|kelip|ding|A! point|close
+Tiga hari tentera itu berjalan. Paya. Nyamuk. Hujan. Tiada kampung.|n_ribut|rain|langkah|B walk;C walk|wide
+"Kamu tipu kami!" jerit panglima. Pelukis itu berdiri tegak.|x_pr2|kilat|marahdengus|B! angry;A stand|low
+"Saya melukis peta seumur hidup. Itu satu-satunya peta silap yang saya banggakan."|x_pr2|sinar|harpa|A! talk;B stop|medium
+Seorang askar meletakkan senjatanya. "Tuan, saya pun ada kampung. Kita baliklah."|x_pr2|kabus|sayu|C! talk;B think|medium
+Panglima memandang peta itu lama-lama. Kemudian dia melipatnya, dan berpaling ke arah rumah.|x_pr6|sinar|anginlalu|B walk;C walk;A stand|wide
+Peta itu tidak menunjukkan kampungnya. Ia menunjukkan sejauh mana dia sayangkan kampungnya.|x_kg4|hati|harpa|A wave|medium
+# Misteri|Buku Lewat Empat Puluh Tahun|A=nora,B=nani,C=samad|misteri
+Pagi itu, sebuah buku lama muncul di kaunter perpustakaan. Tiada siapa nampak penghantarnya.|x_sk6|kabus|kertas|A stand|wide
+Cikgu Nora membuka kulitnya. "Tarikh pulang, empat puluh tahun yang lalu!"|x_sk6|kejut|terkejut|A! read|close
+Esoknya, muncul sekeping syiling di atas buku itu. Lusa, sekeping lagi.|x_sk6|kelip|duit|A think;B point|medium
+"Ada orang sedang membayar denda, cikgu," bisik Nani. "Sedikit demi sedikit."|x_sk6|none|bisikan|B! talk;A stand|medium
+Mereka bersembunyi di belakang rak. Pukul enam pagi, pintu berkeriut.|x_sk6*|gelap|pintu|A sit;B sit|low
+Pak Samad, tukang kebun sekolah, masuk sambil menanggalkan topinya.|x_sk6*|suluh|langkah|C walk|medium
+"Dulu saya berhenti sekolah. Buku ini terbawa pulang. Saya malu mahu memulangkannya."|x_sk6|kelabu|sayu|C! sad;A stand|close
+Cikgu Nora mengira syiling itu, lalu menolaknya semula. "Denda sudah habis, Pak Samad."|x_sk6|hati|duit|A! give;C stand|medium
+Dia menghulurkan sekeping kad ahli baharu. "Yang ini, jangan lewat empat puluh tahun lagi."|x_sk6|sinar|harpa|A! give;C laugh;B clap|medium
+Tidak ada orang yang terlalu lewat untuk memulangkan sesuatu. Atau untuk bermula semula.|x_sk6|bintang|menang|C read;B sit|wide
+# Bertarung|Raksasa Yang Membesar Apabila Dipukul|A=wirabintang,B=monster,C=iman|wira
+Raksasa muncul di tengah bandar. Tingginya hanya separas lutut.|bandar|dust|gempa|B stand|wide
+"Senang!" Wira Bintang menumbuknya sekali. Raksasa itu menjadi setinggi pintu.|bandar|hentam|hentamkuat|A! punch;B angry|medium
+Dia menendang pula. Kini raksasa itu setinggi bumbung.|bandar|gegar|tumbuk|A! kick;B angry|low
+Laser. Petir. Tendangan berpusing. Sekarang kepalanya menyentuh awan.|bandar|kilat|laser|A power;B angry|wide
+Wira Bintang terduduk keletihan. "Kenapa dia makin besar?"|bandar|asap|nafas|A! sit|close
+Dari tepi jalan, Iman menjerit, "Sebab setiap kali kena pukul, dia makin marah!"|bandar|none|ding|C! call;A think|medium
+Iman berjalan ke hadapan. Dia mendongak. "Awak sakitkah?"|bandar|sinar|jantung|C! talk;B stop|low
+Raksasa itu terdiam. Setitik air mata jatuh, sebesar kolam. Tubuhnya mengecil sedikit.|bandar|titis|sebak|B cry;C stand|medium
+"Maaf, saya tak tanya dahulu," kata Wira Bintang. Raksasa itu kembali separas lutut.|bandar|hati|harpa|A! bow;B stand|medium
+Tidak semua lawan perlu dikalahkan. Ada yang cuma perlu ditanya.|bandar|bintang|menang|A wave;B wave;C cheer|wide
+# Wira selamatkan kampung|Wau Yang Membawa Tali|A=lili,B=paklong,C=drsara|wira
+Hujan tiga hari. Jambatan gantung ke kampung seberang putus.|x_kg7|rain|guruh|A stand;B stand|wide
+Di seberang sana, ada orang sakit. Ubatnya di sebelah sini.|x_kg7|kelabu|tegang|C! call;B think|medium
+"Bot tak boleh lalu. Arus terlalu deras," kata Pak Long.|n_tasik|dust|ombakpecah|B! talk;A stand|medium
+Lili memandang langit. Hujan sudah berhenti. Angin bertiup ke seberang.|x_kg7|daun|anginlalu|A! think|close
+Dia berlari pulang, lalu mengambil wau dan segulung benang tebal.|x_kg7|laju|laripantas|A run|wide
+Wau itu naik, melintasi sungai, dan turun di tangan penduduk seberang.|x_kg7|rwau|naiktahap|A! point;B cheer|low
+Pada hujung benang, Pak Long mengikat tali kecil. Pada tali kecil, tali besar.|x_kg7|none|gemersikraya|B! fix;A pickup|close
+Tidak lama kemudian, sebuah bakul berisi ubat meluncur di atas arus yang marah.|x_kg7|sinar|whoosh|C give;B clap|wide
+Doktor Sara memeluk Lili. "Hari ini, jambatan kita diperbuat daripada kertas dan buluh."|x_kg7|hati|harpa|C! hug;A laugh|medium
+Bantuan besar kadang-kadang bermula dengan seutas benang yang halus.|x_kg7|konfeti|menang|A wave;B wave|wide
+# Pengembaraan|Mencari Hujung Pelangi|A=nani,B=hadi,C=melati|ceria
+Selepas hujan, pelangi muncul di atas lembah. "Jom cari hujungnya!" kata Nani.|n_pelangi|pelangi|kerlip|A! point;B stand|wide
+Hadi membawa bekal dan sebuah baldi. "Untuk isi emas."|x_kg4|none|langkah|B! carry;A laugh|medium
+Mereka menuruni bukit. Pelangi itu berundur. Mereka menyeberang bendang. Ia berundur lagi.|n_sawah|pelangi|laripantas|A run;B run|wide
+"Dia lari daripada kita!" kata Hadi, tercungap-cungap.|n_sawah|dust|nafas|B! sit;A stand|close
+Di sebuah kebun, seorang perempuan sedang mengutip sayur. Namanya Kak Melati.|x_kg5|daun|anginlalu|C pickup;A walk;B walk|medium
+"Kak, nampak hujung pelangi?" Kak Melati ternganga. "Nampak! Tadi hujungnya di atas bukit kamu!"|x_kg5|kejut|terkejut|A! talk;C point|medium
+Nani menoleh ke belakang. "Maksudnya, tadi kita berdiri di hujung pelangi?"|x_kg5|kelip|ding|A! think;B stop|close
+"Pelangi bergantung pada tempat kita berdiri," kata Kak Melati. "Setiap orang nampak pelangi sendiri."|x_kg5|pelangi|harpa|C! talk;A stand;B stand|medium
+Baldi Hadi pulang penuh juga. Bukan emas. Tomato Kak Melati.|x_kg10|hati|gelak|B! carry;A laugh|medium
+Mungkin sekarang pun ada orang memandang tempat kita, dan menyangka di situlah pelangi berakhir.|x_kg4|pelangi|kotakmuzik|A wave;B wave|wide
+# Persahabatan|Kawan Yang Menunggu Ayat Habis|A=wafi,B=kevin,C=nora|tenang
+Kevin gagap. Setiap kali dia bercakap, orang lain cepat-cepat menghabiskan ayatnya.|x_sk5|kelabu|gagal|B! talk;A sit|wide
+"Saya mahu mi... mi..." "Milo?" kata penjual kantin. Kevin mengangguk sahaja. Dia mahu mi goreng.|sekolah|none|gagal|B sad|medium
+Wafi, budak baharu, duduk di sebelahnya. "Awak suka makan apa?"|sekolah|none|ding|A! talk;B sit|medium
+"Saya su... su..." Kevin berhenti, menunggu Wafi meneka. Wafi tidak meneka.|sekolah|none|jantung|B! talk;A sit|close
+Dia cuma menunggu. Tidak memandang jam. Tidak mengangguk laju-laju.|sekolah|sinar|jam|A sit;B think|close
+"Saya suka mi goreng," kata Kevin akhirnya. Itu ayat penuh pertamanya minggu itu.|sekolah|hati|harpa|B! laugh;A clap|medium
+Setiap hari mereka berbual. Kadang-kadang satu cerita Kevin mengambil masa satu waktu rehat.|sekolah|kenangan|kotakmuzik|B! talk;A laugh|wide
+Hujung tahun, Kevin berdiri di depan kelas. "Kawan ba... ba..." Seisi kelas senyap, dan menunggu.|x_sk5|none|tegang|B! stand;A sit;C stand|wide
+"Kawan baik saya ialah orang yang tidak pernah tergesa-gesa." Cikgu Nora menyapu matanya.|x_sk5|hati|tepuk|B! point;C clap;A laugh|medium
+Mendengar itu mudah. Menunggu sampai habis, itulah kasih sayang.|x_sk5|bintang|menang|A hug;B hug|medium
+# Dari susah ke senang|Tukang Basikal Bawah Pokok|A=raju,B=safiya,C=paklong|semangat
+Raju hilang kerja. Yang tinggal hanya sebuah kotak alat dan sebatang pokok besar.|x_hd6|kelabu|gagal|A sit|wide
+Dia menulis pada kadbod, "Baiki basikal. Bayar ikut mampu."|x_hd6|none|kertas|A! write|medium
+Hari pertama, tiada pelanggan. Dia mengutip basikal buruk dari tempat buangan, lalu membaikinya.|x_hd6|dust|ketuk|A! fix|close
+Seorang budak perempuan lalu. Safiya. Setiap hari dia berjalan lima kilometer ke sekolah.|x_hd6|none|langkah|B walk;A stand|medium
+"Ambil yang ini. Pinjam dulu," kata Raju. "Kalau rosak, bawa balik ke sini."|x_hd6|hati|basikal|A! give;B cheer|medium
+Safiya memberitahu kawan. Kawan memberitahu ayah. Ayah membawa tiga buah basikal rosak.|x_hd6|laju|basikal|B! call;C carry|wide
+Dua tahun kemudian, pokok itu sudah berteman. Di sebelahnya ada kedai kecil, dan dua orang pekerja.|x_hd6|sinar|locengrumah|A! fix;C fix|wide
+Pak Long bertanya, "Tidak rugikah pinjamkan basikal percuma dulu?"|kedai|none|ding|C! talk;A stand|medium
+Raju menunjuk gambar di dinding. Dua belas orang budak, dua belas buah basikal, semuanya ke sekolah.|kedai|kenangan|harpa|A! point;C clap|close
+Rezeki dia pun naik basikal. Sampainya perlahan, tetapi sampai.|x_hd6|konfeti|menang|A wave;B wave|wide
+# Nasihat dan pengajaran|Batu Kecil di Dalam Kasut|A=kevin,B=devi|kelakar
+Kevin dan Devi mendaki bukit. Baru sepuluh langkah, ada batu masuk ke kasut Kevin.|x_kg4|dust|langkah|A walk;B walk|wide
+"Berhentilah, buang batu itu," kata Devi. "Tak payah. Kecil sahaja," jawab Kevin.|x_kg4|none|ding|B! talk;A walk|medium
+Sepuluh minit kemudian, jalannya senget. "Saya okey."|x_kg4|none|gagal|A! walk;B think|medium
+Setengah jam kemudian, dia melompat sebelah kaki. "Ini gaya baharu."|hutan|dust|boing|A! jump;B laugh|low
+Dia mula marah. Marahkan pokok. Marahkan matahari. Marahkan sandwic.|hutan|merah|marahdengus|A! angry;B eat|medium
+Dekat puncak, dia terduduk. "Saya benci gunung!"|n_gunung|kelabu|jatuh|A! fall;B stand|low
+Devi menarik kasutnya dan menggoncangnya. Tik. Sebiji batu, sebesar biji beras.|n_gunung|kejut|ding|B! pickup;A sit|close
+Kevin merenungnya. "Benda sekecil ini yang buat saya bergaduh dengan matahari?"|n_gunung|none|gelak|A! think;B laugh|close
+Dari puncak, seluruh kampung nampak cantik. Kakinya masih pedih sedikit.|n_gunung|sinar|anginlalu|A sit;B point|wide
+Masalah kecil yang tidak dibuang tidak kekal kecil. Berhentilah sekejap, buka kasutmu.|n_gunung|bintang|menang|A wave;B wave|medium
+# Cerita rakyat baharu|Gunung Yang Mahu Berjalan|A=fox,B=frog,C=monkey|tenang
+Kononnya, pada zaman dahulu, ada sebuah gunung yang iri hati kepada awan.|n_gunung|kabus|seruling2|A stand|wide
+"Awan pergi ke mana-mana. Aku duduk di sini sahaja," keluhnya. Seluruh hutan bergegar.|n_gunung|gegar|gempa|A scared;B scared|low
+"Kalau begitu, berjalanlah," kata Monyet. Gunung itu mengangkat kakinya sedikit.|n_gunung|dust|gempa|C! talk;A stop|medium
+Sungai tertumpah. Sarang burung jatuh. Katak terguling sampai ke lembah.|hutan|hentam|jatuh|B fall;C scared|wide
+Gunung terkejut lalu berhenti. "Maaf. Aku tidak tahu kamu semua tinggal di atasku."|n_gunung|kelabu|sayu|A stand;B sit|medium
+Musang mendongak. "Setiap kali aku sesat, aku mencari kamu. Baru aku tahu jalan pulang."|hutan|sinar|harpa|A! talk;C stand|close
+"Awan pun begitu," kata Katak. "Dia datang kepada kamu untuk berehat, dan menjadi hujan."|n_gunung|rain|titis|B! talk;A sit|medium
+Gunung itu diam lama. Kemudian ia menurunkan kakinya, perlahan-lahan, supaya tiada yang tumpah.|n_gunung|daun|lega|A stand;B stand;C stand|wide
+Kata orang tua-tua, sejak itu setiap awan berhenti sebentar di puncak. Mereka datang bercerita.|n_gunung|kabus|seruling2|A sit;B sit|wide
+Ada yang ditakdirkan berjalan jauh. Ada yang ditakdirkan menjadi tanda jalan pulang.|n_gunung*|bintang|harpa|A wave|medium
+# Iklan jualan|Tali Cermin Mata Pak Samad|A=samad,B=makteh,C=wafi|kelakar
+"Mana cermin mata saya?" jerit Pak Samad. Cermin mata itu ada di atas kepalanya.|x_bl3|none|gagal|A! search;B stand|wide
+Dia mencari di dalam peti ais. Dia jumpa alat kawalan televisyen. Tetapi bukan cermin mata.|dapur|kejut|terkejut|A! search|medium
+Dia menyoal kucing. Kucing itu enggan memberi kenyataan.|x_bl3|none|kucing|A! kneel|low
+"Abang, semalam abang cari telefon sambil bercakap di telefon," kata Mak Teh.|x_bl3|none|ketawaperempuan|B! laugh;A think|medium
+Wafi masuk membawa sebuah kotak kecil. "Atuk, cuba yang ini."|x_bl3|kelip|ding|C! give;A stand|medium
+Tali Cermin Mata Sangkut Setia. Pasang di kiri, pasang di kanan, gantung di leher.|x_bl3|bintang|tada|C! point;A cheer|close
+Hari pertama, tidak hilang. Hari kedua, tidak hilang. Pak Samad mula rasa sunyi.|x_bl3|none|jam|A sit;B laugh|medium
+"Nampak jelas sekarang!" katanya. "Eh, Mak Teh, bila awak tukar langsir?" "Tiga tahun lepas."|x_bl3|kejut|gelak|A! point;B angry|medium
+Tali Sangkut Setia. Pilih warna, pilih saiz, dan berhentilah menuduh kucing.|kedai|konfeti|tada|C! wave;A wave|wide
+Keesokan harinya, Pak Samad menjerit lagi. "Mana gigi palsu saya?" Kami sedang usahakan.|x_bl3|none|terbahak|A! search;B laugh|medium
+# Info dan fakta|Kira Detik Selepas Kilat|A=iman,B=drsara|tenang
+Kilat memancar. Iman menutup telinga. Tetapi guruhnya belum berbunyi.|x_bl4|kilat|jantung|A! scared;B sit|wide
+"Kenapa kilat dulu, guruh kemudian?" tanyanya. "Mereka bergaduhkah?"|x_bl4|rain|ding|A! talk;B laugh|medium
+Doktor Sara menarik selimut. "Mereka lahir hampir serentak. Cuma larinya tidak sama laju."|x_bl4|none|harpa|B! talk;A sit|medium
+Kilat memanaskan udara dengan sangat cepat. Udara itu mengembang dengan kuat, lalu terhasillah guruh.|n_ribut*|kilat|petir|-|wide
+Cahaya bergerak kira-kira tiga ratus ribu kilometer sesaat. Kita nampak kilat hampir serta-merta.|n_ribut*|laju|whoosh|-|wide
+Bunyi pula hanya kira-kira tiga ratus empat puluh meter sesaat. Jadi ia sampai lewat.|x_bl4|none|guruh|B! point;A think|medium
+"Jom kira. Lebih kurang tiga saat, maksudnya satu kilometer." Kilat! Satu, dua, tiga, empat, lima, enam.|x_bl4|kilat|kira|A! point;B clap|close
+Guruh! "Dua kilometer!" jerit Iman. "Betul. Dua kilometer itu masih dekat, masih bahaya."|x_bl4|gegar|guruh|A! jump;B! talk|medium
+"Kalau dengar guruh, masuk ke dalam rumah. Jangan sekali-kali berteduh di bawah pokok."|x_bl4|rain|betul|B! talk;A stand|medium
+Iman tidak menutup telinga lagi. Dia sibuk mengira. Benda yang difahami jarang menakutkan.|x_bl4|bintang|kotakmuzik|A cheer;B hug|wide
+# Keluarga sedih|Baju Kait Separuh Siap|A=safiya,B=wan,C=nora|sedih
+Nenek Wan mengait sehelai baju biru untuk Safiya. "Siap nanti, boleh pakai masa hujan."|x_bl4|rain|gemersikraya|B! work;A sit|wide
+Setiap malam baju itu bertambah sedikit. Badan. Leher. Lengan kiri.|x_bl4*|kenangan|jam|B work;A stand|medium
+Kemudian nenek jatuh sakit. Jarum kait itu berhenti di tengah lengan kanan.|x_hd4|kelabu|sayu|B sick;A sad;C stand|medium
+Selepas nenek tiada, tiada siapa berani menyentuh bakul benangnya.|x_bl4|kelabu|pianosedih|A sad;C cry|wide
+Suatu malam hujan, Safiya mengambil jarum itu. "Ibu, ajar Safiya."|x_bl4*|rain|sebak|A! pickup;C stand|close
+Benang biru sudah habis dijual. Yang ada cuma warna kuning.|kedai|none|gagal|A think;C stand|medium
+Tiga minggu dia mengait. Salah, buka. Salah lagi, buka lagi.|x_bl4*|titis|gemersikraya|A! work|medium
+Akhirnya baju itu siap. Biru sampai ke siku, kemudian kuning sampai ke pergelangan tangan.|x_bl4|sinar|harpa|A! cheer;C clap|wide
+"Kenapa tidak buka semula, supaya satu warna?" tanya ibunya. "Sebab di sini nenek berhenti."|x_bl4|hati|sebak|C! talk;A! hug|close
+"Dan di sini Safiya sambung." Kasih sayang tidak putus. Kadang-kadang ia cuma bertukar warna.|x_kg9|rain|pianosedih|A walk;C walk|wide
+# Motivasi|Pintu Bertulis Tarik|A=faris,B=nora,C=paklong|semangat
+Faris sudah menghantar empat puluh permohonan kerja. Empat puluh kali, dia ditolak.|bilik|kelabu|gagal|A! sad|wide
+Pagi ini temu duga ke empat puluh satu. Dia tiba di pejabat, lalu menolak pintunya.|x_hd3|none|pintu|A! work|medium
+Tidak bergerak. Dia tolak lebih kuat. Dia tolak dengan bahu. Peluhnya menitik.|x_hd3|titis|ketuk|A! hit|low
+Pak Long, tukang cuci, memerhati sambil memegang mop. "Encik, cuba baca pintu itu."|x_hd3|none|ding|C! point;A stop|medium
+Di situ tertulis satu perkataan. Tarik.|x_hd3|kejut|wahwah|A! read;C laugh|close
+Faris tergelak. Kemudian dia terdiam. "Empat puluh surat saya pun semuanya sama."|x_hd3|none|jantung|A! think;C stand|close
+Di dalam, dia tidak membaca jawapan yang dihafal. Dia bertanya, "Apa masalah syarikat ini sekarang?"|x_hd3|sinar|harpa|A! talk;B sit|medium
+Penemu duga meletakkan pennya. "Tiada sesiapa pernah bertanya begitu." Mereka berbual satu jam.|x_hd3|kelip|naik|B! talk;A sit|medium
+Seminggu kemudian, telefonnya berdering. Faris melompat sampai terlanggar almari.|bilik|konfeti|telefon|A! jump|wide
+Usaha itu penting. Tetapi kalau pintu tidak terbuka juga, jangan cuma tolak lebih kuat. Baca pintunya.|x_hd3|bintang|menang|A wave;C wave|medium
+# Anak dan ibu bapa|Album Yang Tiada Ibu|A=emi,B=melati,C=faris|sedih
+Emi menyiapkan kerja sekolah. "Tampal gambar keluarga." Dia membuka album lama.|x_bl3|kenangan|kertas|A sit|wide
+Hari lahir pertama. Ada Emi, ada ayah, ada kek. Ibu tiada.|x_bl3|kenangan|kotakmuzik|A! point|close
+Di pantai. Emi, ayah, istana pasir. Ibu tiada juga.|n_pantai|kenangan|camar|A cheer;C laugh|medium
+Emi mula risau. "Ayah, ibu tak pernah ikut kitakah?"|x_bl3|kelabu|sayu|A! talk;C stand|medium
+Ayah duduk di sebelahnya. "Tengok betul-betul. Siapa yang kamu pandang dalam gambar itu?"|x_bl3|none|ding|C! sit;A think|medium
+Emi melihat semula. Dalam setiap gambar, dia tersenyum ke arah yang sama. Ke arah kamera.|x_bl3|hati|jantung|A! read|close
+"Ibu yang ambil semuanya," katanya perlahan. "Ibu ada dalam setiap gambar. Cuma tak nampak."|x_bl3|titis|sebak|A! cry;C hug|close
+Petang itu Emi mengambil telefon ibunya. "Hari ini, ibu berdiri di sana."|dapur|sinar|ding|A! phone;B stand|medium
+"Rambut ibu kusut," kata Melati. Klik. "Tak apa. Yang ini paling cantik."|dapur|hati|kamera|A! phone;B laugh|medium
+Orang yang paling banyak menyimpan kenangan kita sering tiada di dalamnya. Giliran kita memegang kamera.|x_bl3|bintang|pianogembira|A hug;B hug;C clap|wide
+# Seram tetapi kelakar|Pocong Pesan Nasi Goreng|A=hadi,B=pocong,C=ponti|kelakar
+Pukul dua belas malam, telefon Hadi berbunyi. Pesanan baharu. Nasi goreng, dua bungkus.|bandar*|none|mesej|A! phone|wide
+Alamatnya pelik. "Lorong tiga, batu nisan kedua dari kiri. Jangan hon."|bandar*|gelap|kejutseram|A! read|close
+Hadi menunggang perlahan ke tanah perkuburan. "Ini mesti orang bergurau."|kubur*|kabus|motor|A! talk|wide
+Dari belakang pokok, sesuatu melompat. Boing. Boing. Boing.|kubur*|bayang|boing|B jump;A scared|low
+"Abang rider ya?" tanya Pocong dengan sopan. Hadi hampir pengsan, tetapi beg makanannya dipegang kemas.|kubur*|kejut|jeritlelaki|B! talk;A scared|medium
+"Mahu bayar tunai, tetapi tangan saya, abang tengoklah sendiri," kata Pocong, malu.|kubur*|none|gagal|B! stand;A think|close
+Ponti turun dari pokok membawa telefon. "Imbas kod sahaja. Kita kena ikut zaman."|kubur*|kelip|ding|C! phone;B stand|medium
+"Sudu berapa?" tanya Hadi, menggigil. "Tak payah. Tapi tolong suapkan sekali," jawab Pocong.|kubur*|none|kikik|A! give;B! eat;C laugh|medium
+Esok paginya, Hadi memeriksa telefon. Lima bintang. "Rider berani. Nasi panas. Kami pun sudah lama sejuk."|bilik|bintang|terbahak|A! read|close
+Kini setiap Jumaat dia menghantar ke sana. Rakan-rakannya hairan, kenapa tipnya wangi kemenyan.|kubur*|kabus|gelakseram|A wave;B wave;C wave|wide
+# Sukan|Budak Botol Air|A=zikri,B=paklong,C=kevin|semangat
+Zikri tidak pernah terpilih bermain. Tugasnya membawa botol air.|x_sk1|none|langkah|A carry;C run|wide
+Tetapi dari tepi padang, dia melihat semuanya. Dia mencatat dalam buku kecil.|x_sk1|kelip|kertas|A! write|close
+Separuh akhir. Seri. Penalti terakhir. Kevin, penjaga gol, memandang bola dengan pucat.|x_sk1|gegar|tegang|C! scared;B stand|wide
+Zikri berlari membawa botol. "Nombor sembilan. Tujuh kali saya tengok dia ambil penalti."|x_sk1|laju|laripantas|A! run;C stand|medium
+"Kalau dia betulkan stokin dahulu, dia tendang ke kiri," bisiknya. Kevin meneguk air.|x_sk1|none|bisikan|A! talk;C drink|close
+Penendang itu meletakkan bola. Dia berundur. Dia tunduk, lalu membetulkan stokinnya.|x_sk1|none|jantung|C stop|low
+Kevin terbang ke kiri. Tangannya menyentuh bola. Selamat!|x_sk1|hentam|sorak|C! jump|low
+Seluruh pasukan berlari ke arah Kevin. Tetapi Kevin berlari ke arah Zikri.|x_sk1|konfeti|sorak|C! run;A cheer;B clap|wide
+Pak Long, jurulatih mereka, menghulurkan sehelai jersi. Di belakangnya tertulis, "Mata Pasukan."|x_sk1|sinar|menang|B! give;A cheer|medium
+Tidak semua pemain penting berada di dalam padang. Ada yang memegang botol air.|x_sk1|bintang|tepuk|A wave;C wave|wide
+# Angkasa|Satelit Yang Tidak Mahu Bersara|A=robot,B=lili,C=paklong|tenang
+Robot kecil itu bekerja menutup satelit lama. Seterusnya, satelit nombor empat puluh.|angkasa|bintang|roket|A work|wide
+"Masa untuk bersara," kata Robot. Satelit itu berkelip. "Sekejap. Tinggal satu ramalan lagi."|angkasa|kelip|ding|A! talk|medium
+"Awak kata begitu semalam. Dan minggu lepas," kata Robot.|angkasa|none|gagal|A! stop|close
+"Di bawah sana ada kampung nelayan. Radio mereka lama. Mereka masih mendengar saya."|x_ak3|sinar|sayu|A think|medium
+Di bumi, Lili memusing radio berkarat. "Pak Long, ribut datang petang ini. Jangan turun ke laut."|x_kg2|none|telefon|B! talk;C stand|medium
+Pak Long menambat botnya. Petang itu ombak naik setinggi rumah. Semua orang selamat di darat.|n_ribut|kilat|ombakpecah|C stand;B stand|wide
+Robot melihat semuanya dari atas. Dia tidak menekan butang tutup.|angkasa|biru|jantung|A stop|close
+Dia membaiki panel suria satelit itu. Kemudian dia menghantar radio baharu ke kampung, dengan payung terjun.|angkasa|spark|suis|A! fix|medium
+Sebulan kemudian, radio baharu itu berbunyi. Satelit muda menyambung ramalan. "Sekarang saya boleh berehat."|x_kg2*|kelip|harpa|B! point;C clap|wide
+Malam itu Lili melambai ke satu titik cahaya. Orang yang menjaga kita tidak semestinya kita kenal.|x_kg2*|bintang|kotakmuzik|B wave;C wave|wide
+# Cerita|Kedai Yang Menjual Lima Minit|A=faris,B=tokwan,C=lili|misteri
+Di hujung lorong ada kedai pelik. Papan tandanya berbunyi, "Dijual, lima minit."|x_mt1*|kabus|kotakmuzik|A! read|wide
+Faris masuk tergesa-gesa. "Bagi saya sepuluh balang. Saya memang tak pernah cukup masa."|x_is5|laju|locengrumah|A! run;B stand|medium
+Di atas rak ada beratus-ratus balang. Setiap satu bercahaya lembut.|x_is5|kelip|kerlip|A think;B point|wide
+"Dari mana semua ini?" tanya Faris. "Dari orang yang membuangnya," jawab tuan kedai.|x_is5|none|jam|A! talk;B! talk|medium
+Faris membaca satu label. "Faris, Selasa. Menatal telefon semasa anak bercerita."|x_is5|kejut|jantung|A! read|close
+Label lain. "Faris, Rabu. Marah di jalan raya." Hampir separuh rak itu miliknya.|x_is5|kelabu|sayu|A! sad;B stand|medium
+"Berapa harganya?" bisik Faris. "Percuma. Tetapi mesti dibelanjakan dengan orang yang betul."|x_is5|sinar|bisikan|A! talk;B! give|medium
+Dia pulang dengan sebiji balang. Lili sedang melukis seorang diri. "Ayah sibuk?"|x_bl3*|none|pintu|C! talk;A walk|medium
+"Tidak. Ayah ada lima minit." Mereka melukis sampai lewat malam. Balang itu tidak juga habis.|x_bl3*|bintang|harpa|A! sit;C laugh|wide
+Esoknya, kedai itu sudah tiada. Yang tinggal hanya papan kecil, "Stok dipulangkan kepada pemiliknya."|x_mt1|kabus|kotakmuzik|A stand;C wave|wide
