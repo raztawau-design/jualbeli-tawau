@@ -1,5 +1,5 @@
 // Sentiasa ambil versi terbaru dahulu. Salinan simpanan hanya digunakan apabila tiada internet.
-const C='kh-13',OWN=['./','manifest.webmanifest','icon-192.png'];
+const C='kh-14',OWN=['./','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(OWN)).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('kh-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.pathname.endsWith('.mp4')||e.request.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;
