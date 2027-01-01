@@ -7,9 +7,9 @@ const PID='raz-ai-b9f32',KEY='AIzaSyA0vuXCMgGSxXrzMEqpyakuHCFsLayXN40',URLF=`htt
 const S={g(k){try{return localStorage['razkira_'+k]||''}catch{return''}},s(k,v){try{localStorage['razkira_'+k]=v}catch{}},d(k){try{delete localStorage['razkira_'+k]}catch{}}};
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||/Mac/.test(ua)&&navigator.maxTouchPoints>1,OS=ios?'iPhone':/Android/.test(ua)?'Android':'Komputer';
 const ID=()=>{let i=S.g('id');if(!/^[a-f0-9]{16}$/.test(i)){i=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');S.s('id',i)}return i};
-/* notis ke telefon pemilik melalui ntfy.sh. Nama saluran boleh dilihat dalam kod, jadi jangan sekali-kali hantar maklumat peribadi di sini. */
-const SAL='razai-mahkota-u2ershs';
-const telefon=j=>fetch('https://ntfy.sh/',{method:'POST',keepalive:true,body:JSON.stringify({topic:SAL,title:j==='muat'?'Raz Ai dimuat turun':'Raz Ai dipasang',message:j==='muat'?'Seseorang baru memuat turun Raz Ai ('+OS+').':'Raz Ai baru dipasang pada '+(OS==='Android'?'telefon Android':OS==='iPhone'?'iPhone':'komputer')+'.',tags:[j==='muat'?'inbox_tray':'tada'],click:'https://raztawau-design.github.io/jualbeli-tawau/raz-ai/'})}).catch(()=>{});
+/* notis ke telefon pemilik: halaman panggil fungsi razai-notis di Supabase, dan fungsi itu yang menghantar ke ntfy. Kunci di bawah ialah kunci awam (anon). Tiada maklumat peribadi dihantar. */
+const KA='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF6a3l5cWhrY3RpemNiYXl6dXNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MzUwNTUsImV4cCI6MjExNDIxMTA1NX0.UXvgUVJJ3I9ci_a-zGEIuOv6wFdQJyhJmYVRDcBmZDE';
+const telefon=j=>fetch('https://qzkyyqhkctizcbayzusp.supabase.co/functions/v1/razai-notis',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:KA,Authorization:'Bearer '+KA},body:JSON.stringify({j,os:OS})}).catch(()=>{});
 async function hantar(j){if(S.g('tuan')||S.g('siap_'+j))return;S.s('tunggu_'+j,'1');
   try{const r=await fetch(URLF+':commit?key='+KEY,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{update:{name:NM+'muat/'+ID()+'_'+j,fields:{j:{stringValue:j},os:{stringValue:OS}}},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})});
     if(r.ok)telefon(j);if(r.ok||r.status===409){S.s('siap_'+j,'1');S.d('tunggu_'+j)}}catch{}}   /* gagal: dicuba semula pada lawatan seterusnya */
