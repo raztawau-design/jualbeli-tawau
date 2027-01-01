@@ -72,4 +72,4 @@ async function papar(u){const g=++gil;$('masuk').hidden=!!u;$('keluar').hidden=!
  }catch{if(g===gil)$('ket').textContent='Keahlian tidak dapat disemak. Semak internet, kemudian buka semula halaman ini.'}}
 $('masuk').onclick=async()=>{nota('');$('masuk').disabled=true;try{await muat();const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});await auth.signInWithPopup(p)}catch(e){nota(e.message==='muat'?'Google belum dapat dimuatkan. Semak internet, kemudian cuba lagi.':/popup-closed|cancelled/.test(e.code)?'':/popup-blocked/.test(e.code)?'Telefon menyekat tetingkap Google. Benarkan pop-up, kemudian cuba lagi.':'Google tidak dapat dibuka di sini. Buka halaman ini dalam Safari atau Chrome, bukan dalam Facebook atau TikTok.')}finally{$('masuk').disabled=false}};
 $('keluar').onclick=()=>auth.signOut();muat().catch(()=>{});
-</script><script src="../raz-ai/tekan.js?v=1"></script><script src="../raz-ai/kira.js?v=2"></script></body></html>
+</script><script src="../raz-ai/tekan.js?v=1"></script><script src="../raz-ai/kira.js?v=3"></script></body></html>
