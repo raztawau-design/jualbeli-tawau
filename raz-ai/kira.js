@@ -7,9 +7,12 @@ const PID='raz-ai-b9f32',KEY='AIzaSyA0vuXCMgGSxXrzMEqpyakuHCFsLayXN40',URLF=`htt
 const S={g(k){try{return localStorage['razkira_'+k]||''}catch{return''}},s(k,v){try{localStorage['razkira_'+k]=v}catch{}},d(k){try{delete localStorage['razkira_'+k]}catch{}}};
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||/Mac/.test(ua)&&navigator.maxTouchPoints>1,OS=ios?'iPhone':/Android/.test(ua)?'Android':'Komputer';
 const ID=()=>{let i=S.g('id');if(!/^[a-f0-9]{16}$/.test(i)){i=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');S.s('id',i)}return i};
+/* notis ke telefon pemilik melalui ntfy.sh. Nama saluran boleh dilihat dalam kod, jadi jangan sekali-kali hantar maklumat peribadi di sini. */
+const SAL='razai-';
+const telefon=j=>fetch('https://ntfy.sh/',{method:'POST',keepalive:true,body:JSON.stringify({topic:SAL,title:j==='muat'?'Raz Ai dimuat turun':'Raz Ai dipasang',message:j==='muat'?'Seseorang baru memuat turun Raz Ai ('+OS+').':'Raz Ai baru dipasang pada '+(OS==='Android'?'telefon Android':OS==='iPhone'?'iPhone':'komputer')+'.',tags:[j==='muat'?'inbox_tray':'tada'],click:'https://raztawau-design.github.io/jualbeli-tawau/raz-ai/'})}).catch(()=>{});
 async function hantar(j){if(S.g('tuan')||S.g('siap_'+j))return;S.s('tunggu_'+j,'1');
   try{const r=await fetch(URLF+':commit?key='+KEY,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{update:{name:NM+'muat/'+ID()+'_'+j,fields:{j:{stringValue:j},os:{stringValue:OS}}},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})});
-    if(r.ok||r.status===409){S.s('siap_'+j,'1');S.d('tunggu_'+j)}}catch{}}   /* gagal: dicuba semula pada lawatan seterusnya */
+    if(r.ok)telefon(j);if(r.ok||r.status===409){S.s('siap_'+j,'1');S.d('tunggu_'+j)}}catch{}}   /* gagal: dicuba semula pada lawatan seterusnya */
 const dipasang=()=>{try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: minimal-ui)').matches}catch{return false}};
 const apk=document.getElementById('apk');if(apk&&!ios)apk.addEventListener('click',()=>hantar('muat'));
 if(S.g('tunggu_muat'))hantar('muat');
