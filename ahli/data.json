@@ -1,8 +1,8 @@
 {
  "_cara": "Tambah video: salin satu blok video, tukar tajuk dan masukkan ID YouTube (huruf selepas shorts/ atau watch?v=). ID kosong: video dimainkan terus daripada fail dalam halaman; jika tiada fail, dipaparkan sebagai Akan datang. Harga kosong dipaparkan sebagai Tanya admin.",
  "video": [
-  {"id": "", "fail": "cara-guna-raz-ai.mp4", "poster": "tutorial-penuh.webp", "tajuk": "Cara guna Raz Ai", "info": "2 minit 3 saat, bahasa Melayu", "gambar": "tutorial.webp",
-   "bab": [[11, "Subscribe"], [23, "Log masuk"], [37, "Projek baharu"], [41, "Pilih cerita"], [51, "Tulis skrip"], [60, "Pilih suara"], [67, "Pilih gambar"], [78, "Proses suara"], [89, "Semak gambar"], [97, "Tonton video"], [103, "Hasilkan video"], [108, "Simpan"]]}
+  {"id": "5w9SNcZUsas", "fail": "cara-guna-raz-ai.mp4", "poster": "tutorial-penuh.webp", "tajuk": "Cara guna Raz Ai", "info": "1 minit 49 saat, bahasa Melayu", "gambar": "tutorial.webp",
+   "bab": [[11, "Log masuk"], [24, "Projek baharu"], [28, "Pilih cerita"], [38, "Tulis skrip"], [47, "Pilih suara"], [54, "Pilih gambar"], [65, "Proses suara"], [76, "Semak gambar"], [84, "Tonton video"], [90, "Hasilkan video"], [95, "Simpan"]]}
  ],
  "pakej": [
   {"tempoh": "1 minggu", "harga": ""},
