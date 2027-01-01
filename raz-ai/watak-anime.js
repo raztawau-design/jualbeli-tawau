@@ -1,5 +1,7 @@
 /* Raz Ai: watak anime 3D harian, dijana oleh anime/daftar.py. Bentuk sama seperti watak100.js; terbaru dahulu. */
 window.WATAKANIME=[
+["anime-mirai-suria", "Mirai Suria", "p", "", "", ["mirai", "suria", "zz_anime-mirai-suria"], "mirai suria|mirai", "3D anime sunshine heroine girl with a honey blonde bob, a white and orange flower crown, emerald eyes, a sunny yellow top with an orange sun badge, emerald trousers and orange shoes"],
+["anime-ryota-irama", "Ryota Irama", "l", "", "", ["ryota", "irama", "zz_anime-ryota-irama"], "ryota irama|ryota", "3D anime music hero boy with spiky jet black hair and a crimson streak, white and gold headphones, steel blue eyes, a crimson hooded sweater with a golden star and grey trousers"],
 ["anime-umiko-laut", "Umiko Laut", "p", "", "", ["umiko", "laut", "zz_anime-umiko-laut"], "umiko laut|umiko", "3D anime ocean heroine girl with a dark navy high ponytail and an aqua streak, sea blue eyes, an aqua and white sailor striped top, a coral skirt and navy leggings"],
 ["anime-souta-rimba", "Souta Rimba", "l", "", "", ["souta", "rimba", "zz_anime-souta-rimba"], "souta rimba|souta", "3D anime forest ranger boy with short soft chestnut brown hair, amber eyes, a leaf green and cream jacket, brown trousers and a belt"],
 ["anime-yumi-kirana", "Yumi Kirana", "p", "", "", ["yumi", "kirana", "zz_anime-yumi-kirana"], "yumi kirana|yumi", "3D anime star heroine girl with long rose hair, violet eyes, a purple and white outfit, a short cape and boots"],
