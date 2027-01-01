@@ -86,17 +86,6 @@ Mak Teh terjatuh di dapur. Kakinya terseliuh, telefonnya jauh. Faris terus meman
 "Mujur ada orang perasan," kata Doktor Sara. "Mak cik duduk seorang diri."|x_hd4|sinar|lega|C! talk;B sit;A stand|medium
 Seminggu kemudian, pukul sebelas malam. Tap. Tap. Tap. Faris tersenyum, lalu memejamkan mata.|bilik*|kelip|langkah|A sleep|close
 Surat aduan itu dibuang. Kadang-kadang, bunyi bising cuma bermaksud, saya masih di sini.|bilik*|hati|kertas|A throw|medium
-# Seram|Anak Tangga Ke Empat Belas|A=wafi,B=paklong,C=sunyi|seram
-Tangga ke tingkat atas rumah agam itu ada tiga belas anak. Wafi sudah mengiranya.|x_mt2|kabus|langkah|A walk|wide
-"Kalau kira waktu malam, jangan kuat-kuat," pesan Pak Long, penjaga rumah itu.|x_mt2|kelabu|tegang|B! talk;A laugh|medium
-Malam itu Wafi turun mencari air. "Satu, dua, tiga," kiranya sambil menguap.|x_mt2*|suluh|langkah|A! walk|medium
-Sebelas. Dua belas. Tiga belas. Kakinya turun sekali lagi. Empat belas.|x_mt2*|gelap|jantung|A stop|low
-Anak tangga yang ini lembut. Dan ia suam.|x_mt2*|biru|nafasseram|A scared|close
-Wafi berlari naik semula tanpa menoleh. Dari bawah, ada suara berbisik. "Satu. Dua. Tiga."|x_mt2*|bayang|bisikan|A! run;C stand|wide
-Pagi esoknya, Pak Long mengira tangga bersamanya. Tiga belas. Tidak lebih.|x_mt2|none|jam|B! walk;A search|medium
-"Dahulu ada budak bermain sorok-sorok di bawah tangga ini," kata Pak Long. "Dia yang selalu mengira."|x_mt2|kenangan|eranghantu|B! talk;A scared|close
-"Dia sudah berjumpa kawannya?" tanya Wafi. Pak Long memandang ke belakang Wafi.|x_mt2|mata|tegang|A! talk;B stop|close
-"Tiga belas. Empat belas," bisik suara itu. "Jumpa."|x_mt2|kilat|kejutseram|C! point;A scared|low
 # Seram tetapi kelakar|Ponti Buka Salun Rambut|A=ponti,B=makteh,C=pocong|kelakar
 Ponti bosan menakutkan orang. Rambutnya paling panjang di kampung, jadi dia membuka salun.|x_mt1*|kelip|tada|A! cheer|wide
 Papan tandanya berbunyi, "Buka jam dua belas malam. Potongan harga untuk yang tidak menjerit."|x_mt1*|sinar|kikik|A! point|medium
