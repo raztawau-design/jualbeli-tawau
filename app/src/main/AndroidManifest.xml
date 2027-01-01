@@ -4,7 +4,7 @@
 <application android:label="@string/nama" android:icon="@mipmap/ikon" android:allowBackup="false" android:supportsRtl="true" android:theme="@android:style/Theme.Translucent.NoTitleBar">
 <meta-data android:name="asset_statements" android:resource="@string/asset_statements"/>
 <activity android:name="com.google.androidbrowserhelper.trusted.LauncherActivity" android:exported="true" android:label="@string/nama">
-<meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="https://raztawau-design.github.io/jualbeli-tawau/raz-ai/"/>
+<meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="https://raztawau-design.github.io/jualbeli-tawau/raz-ai/?dari=apk"/>
 <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/latar"/>
 <meta-data android:name="android.support.customtabs.trusted.NAVIGATION_BAR_COLOR" android:resource="@color/latar"/>
 <meta-data android:name="android.support.customtabs.trusted.SPLASH_IMAGE_DRAWABLE" android:resource="@drawable/splash"/>
