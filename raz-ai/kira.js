@@ -11,6 +11,7 @@ const ID=()=>{let i=S.g('id');if(!/^[a-f0-9]{16}$/.test(i)){i=[...crypto.getRand
 const KA='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF6a3l5cWhrY3RpemNiYXl6dXNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MzUwNTUsImV4cCI6MjExNDIxMTA1NX0.UXvgUVJJ3I9ci_a-zGEIuOv6wFdQJyhJmYVRDcBmZDE';
 const panggil=b=>fetch('https://qzkyyqhkctizcbayzusp.supabase.co/functions/v1/razai-notis',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:KA,Authorization:'Bearer '+KA},body:JSON.stringify(b)});
 const telefon=j=>panggil({j,os:OS}).catch(()=>{});
+const minta=()=>{if(!S.g('tuan'))telefon('minta')};   /* orang baharu minta kod: pemilik dapat notis, tanpa nama atau nombor */
 async function hantar(j){if(S.g('tuan')||S.g('siap_'+j))return;S.s('tunggu_'+j,'1');
   try{const r=await fetch(URLF+':commit?key='+KEY,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{update:{name:NM+'muat/'+ID()+'_'+j,fields:{j:{stringValue:j},os:{stringValue:OS}}},updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})});
     if(r.ok)telefon(j);if(r.ok||r.status===409){S.s('siap_'+j,'1');S.d('tunggu_'+j)}}catch{}}   /* gagal: dicuba semula pada lawatan seterusnya */
@@ -64,5 +65,5 @@ function pemilik(db,auth){if(jalan)return;jalan=true;S.s('tuan','1');for(const k
     e=>{H.textContent=e.code==='permission-denied'?'Kiraan belum dihidupkan. Peraturan Firebase perlu dipasang sekali.':'Kiraan terputus. Buka semula Raz Ai.'})}
   new MutationObserver(()=>{if(pt.open){senarai();setTimeout(sudah,1500)}}).observe(pt,{attributes:true,attributeFilter:['open']});
   dengar()}
-window.RZKIRA={hantar,pemilik,PRT};
+window.RZKIRA={hantar,pemilik,PRT,minta};
 })();
