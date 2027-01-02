@@ -5,10 +5,10 @@
    "bab": [[11, "Log masuk"], [24, "Projek baharu"], [28, "Pilih cerita"], [38, "Tulis skrip"], [47, "Pilih suara"], [54, "Pilih gambar"], [65, "Proses suara"], [76, "Semak gambar"], [84, "Tonton video"], [90, "Hasilkan video"], [95, "Simpan"]]}
  ],
  "pakej": [
-  {"tempoh": "1 minggu", "harga": ""},
+  {"tempoh": "1 minggu", "harga": "Percuma untuk cuba"},
   {"tempoh": "1 bulan", "harga": "Percuma"},
-  {"tempoh": "1 tahun", "harga": ""},
-  {"tempoh": "2 tahun", "harga": ""},
-  {"tempoh": "3 tahun", "harga": ""}
+  {"tempoh": "1 tahun", "harga": "RM15"},
+  {"tempoh": "2 tahun", "harga": "RM20"},
+  {"tempoh": "3 tahun", "harga": "RM25"}
  ]
 }
