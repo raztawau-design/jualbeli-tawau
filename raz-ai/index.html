@@ -9213,7 +9213,9 @@ function pemilik(){if(pasang)return;pasang=true;$('bukapantau').hidden=false;try
   {const m=x=>$('akbm').textContent=x,isi=b=>{$('akbn').value=b?.n||'';$('akba').value=b?.a||'';$('akbp').value=b?.p||'';$('akbx').hidden=!b?.a},D=()=>db.doc('tetapan/awam');
   $('akbk').ontoggle=async()=>{if(!$('akbk').open)return;try{isi((await had(D().get())).data()?.bank)}catch{m('Maklumat bank tidak dapat dibuka. Semak internet, kemudian cuba lagi.')}};
   $('akbs').onclick=async()=>{const n=$('akbn').value.trim(),a=$('akba').value.replace(/[\s-]/g,''),p=$('akbp').value.trim();if(!n)return m('Isi nama bank.');if(!/^\d{6,20}$/.test(a))return m('Semak nombor akaun. Guna nombor sahaja.');if(!p)return m('Isi nama pemilik akaun.');$('akbs').disabled=true;try{await had(D().set({bank:{n,a,p}},{merge:true}));isi({n,a,p});m('Disimpan. Semak di halaman Membership.')}catch{m('Akaun bank tidak dapat disimpan. Cuba lagi.')}finally{$('akbs').disabled=false}};
-  $('akbx').onclick=async()=>{try{await had(D().update({bank:firebase.firestore.FieldValue.delete()}));isi(null);m('Akaun bank dibuang.')}catch{m('Akaun bank tidak dapat dibuang. Cuba lagi.')}}}
+  $('akbx').onclick=async()=>{try{await had(D().update({bank:firebase.firestore.FieldValue.delete()}));isi(null);m('Akaun bank dibuang.')}catch{m('Akaun bank tidak dapat dibuang. Cuba lagi.')}};
+  /* pautan terus untuk pemilik: ?bank=1 membuka borang akaun bank */
+  if(/[?&]bank=/.test(location.search))setTimeout(()=>{if(!$('akaun').open)$('bukaakaun').click();$('akbk').open=true;setTimeout(()=>$('akbk').scrollIntoView({block:'start'}),900)},600)}
 $('akwab').onclick=async()=>{const v=$('akwa').value.trim(),t=v?tel(v):'';if(v&&!t)return ak('Nombor WhatsApp itu tidak lengkap.');try{await had(db.doc('tetapan/awam').set({wa:t},{merge:true}));wa=t;ak(t?'Nombor WhatsApp disimpan.':'Nombor WhatsApp dibuang.')}catch{ak('Nombor tidak dapat disimpan. Cuba lagi.')}}}
 /* ---------- mula ---------- */
 $('pborang').onsubmit=e=>{e.preventDefault();if(!aku)return hantar(e);IKUT(()=>hantar(e))};$('lgM').onclick=()=>$('pgoogle').click();
