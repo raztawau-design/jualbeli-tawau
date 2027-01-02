@@ -1,8 +1,8 @@
 #!/bin/sh
 # Bina laman Raz Ai untuk Cloudflare Pages: hanya raz-ai, ahli dan muat-turun. Apps lain dalam repo ini tidak disalin.
-# Tetapan Cloudflare: Build command = sh bina-laman.sh , Output directory = laman , pemboleh ubah LAMAN = alamat baharu (contoh https://nama.pages.dev)
+# Tetapan Cloudflare: Build command = sh bina-laman.sh , Output directory = laman. Jika alamat bukan raz-ai.pages.dev, tukar LAMAN di bawah.
 set -eu
-LAMAN="${LAMAN:-${CF_PAGES_URL:-}}"; LAMAN="${LAMAN%/}"
+LAMAN="${LAMAN:-https://raz-ai.pages.dev}"; LAMAN="${LAMAN%/}"
 case "$LAMAN" in https://*) ;; *) echo "LAMAN belum ditetapkan"; exit 1;; esac
 rm -rf laman; mkdir laman; cp -R raz-ai ahli muat-turun laman/
 for f in laman/raz-ai/index.html laman/ahli/index.html laman/muat-turun/index.html; do
